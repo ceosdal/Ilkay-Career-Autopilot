@@ -140,7 +140,6 @@ def build_common_answers(job: dict[str, Any], profile: dict[str, Any]) -> dict[s
     salary = clean(job.get("salary_expectation") or "open to discussion")
     language = clean(profile.get("language") or "English improving; Turkish native")
     notice = clean(profile.get("notice_period") or "immediate")
-    availability = clean(profile.get("availability") or "open to full-time remote roles")
     portfolio = clean(profile.get("portfolio_url") or "")
     github = clean(profile.get("github_url") or "")
     strengths = profile.get("strengths", [])
@@ -237,7 +236,7 @@ def build_humanized_templates(profile: dict[str, Any]) -> dict[str, str]:
             "My biggest strength is that I am both technical and product-minded, so I think about what will actually help the team, not just what looks good on paper."
         ),
         "weakness_answer": (
-            "One weakness I keep an eye on is that I can sometimes go deep on improving a system, so I keep myself focused by setting a clear scope and checking progress often."
+            "A small weakness of mine is that I can sometimes go deep on improving a system, so I keep myself focused by setting a clear scope and checking progress often."
         ),
         "closing": (
             "Thank you for considering my application. I would be happy to discuss the role and share more detail about my background."
@@ -257,7 +256,6 @@ def main() -> None:
         bundle = build_ats_bundle(packet, profile)
         answers = build_common_answers(packet, profile)
         letters = build_cover_letter(packet, profile)
-
         ats_bundles.append({**packet, **bundle})
         application_answers.append({**packet, "answers": answers})
         cover_letters.append({**packet, **letters})
