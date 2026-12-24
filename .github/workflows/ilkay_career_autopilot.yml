@@ -33,7 +33,7 @@ jobs:
 
       - name: Derleme kontrolu
         run: |
-          python -m compileall career_autopilot_engine.py
+          python -m compileall career_autopilot_engine.py career_enhancer.py
 
       - name: Testleri calistir
         run: |
@@ -58,6 +58,10 @@ jobs:
         run: |
           python career_autopilot_engine.py
 
+      - name: Kariyer metinlerini geliştir
+        run: |
+          python career_enhancer.py
+
       - name: Ciktolari artifact olarak yukle
         uses: actions/upload-artifact@v4
         with:
@@ -73,13 +77,15 @@ jobs:
             requirements.txt
             pytest.ini
             career_autopilot_engine.py
+            career_enhancer.py
             tests/test_career_autopilot.py
+            tests/test_career_enhancer.py
             tests/conftest.py
 
       - name: Kariyer ciktilarini GitHub'a kaydet
         run: |
           git config user.name "Ilkay Career Bot"
           git config user.email "bot@ilkay-career-autopilot.local"
-          git add career_profile.json career_queries.json career_blacklist.txt requirements.txt pytest.ini career_autopilot_engine.py CAREER_AUTOPILOT_SETUP.md .env.example README.md tests/test_career_autopilot.py tests/conftest.py product_outputs/career_applied.json product_outputs/career_memory.json product_outputs/career_job_feed.json product_outputs/career_job_queue.csv product_outputs/career_application_packets.json product_outputs/career_application_log.csv product_outputs/career_reply_log.csv product_outputs/career_followups.csv product_outputs/career_brief.md product_outputs/career_brief.json product_outputs/career_resume_variants.md product_outputs/career_metrics.json
+          git add career_profile.json career_queries.json career_blacklist.txt requirements.txt pytest.ini career_autopilot_engine.py career_enhancer.py CAREER_AUTOPILOT_SETUP.md .env.example README.md tests/test_career_autopilot.py tests/test_career_enhancer.py tests/conftest.py product_outputs/career_applied.json product_outputs/career_memory.json product_outputs/career_job_feed.json product_outputs/career_job_queue.csv product_outputs/career_application_packets.json product_outputs/career_application_log.csv product_outputs/career_reply_log.csv product_outputs/career_followups.csv product_outputs/career_brief.md product_outputs/career_brief.json product_outputs/career_resume_variants.md product_outputs/career_metrics.json product_outputs/career_application_answers.json product_outputs/career_application_answers.md product_outputs/career_ats_bundle.json product_outputs/career_ats_profile.md product_outputs/career_cover_letters.md product_outputs/career_question_bank.json product_outputs/career_question_bank.md product_outputs/career_humanized_response_templates.md product_outputs/career_enhancer_summary.json
           git diff --staged --quiet || git commit -m "chore: career autopilot refresh"
           git push origin HEAD:main
