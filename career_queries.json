@@ -45,7 +45,7 @@
   "rules": {
     "require_remote": true,
     "min_score": 64,
-    "max_apply_per_run": 100,
+    "max_apply_per_run": 150,
     "query_limit": 40,
     "max_results_per_query": 15,
     "prefer_benefits": true,
