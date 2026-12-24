@@ -31,6 +31,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Derleme kontrolu
+        run: |
+          python -m compileall career_autopilot_engine.py
+
+      - name: Testleri calistir
+        run: |
+          pytest -q
+
       - name: Kariyer motorunu calistir
         env:
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
@@ -46,13 +54,30 @@ jobs:
           CAREER_MIN_SCORE: '72'
           CAREER_MAX_APPS_PER_RUN: '8'
           CAREER_REQUIRE_REMOTE: '1'
+          CAREER_FOLLOWUP_DAYS: '5'
         run: |
           python career_autopilot_engine.py
+
+      - name: Ciktolari artifact olarak yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: career-autopilot-outputs
+          path: |
+            product_outputs/**
+            career_profile.json
+            career_queries.json
+            career_blacklist.txt
+            README.md
+            CAREER_AUTOPILOT_SETUP.md
+            .env.example
+            requirements.txt
+            career_autopilot_engine.py
+            tests/test_career_autopilot.py
 
       - name: Kariyer ciktilarini GitHub'a kaydet
         run: |
           git config user.name "Ilkay Career Bot"
           git config user.email "bot@ilkay-career-autopilot.local"
-          git add career_profile.json career_queries.json career_blacklist.txt requirements.txt career_autopilot_engine.py CAREER_AUTOPILOT_SETUP.md .env.example
+          git add career_profile.json career_queries.json career_blacklist.txt requirements.txt career_autopilot_engine.py CAREER_AUTOPILOT_SETUP.md .env.example README.md tests/test_career_autopilot.py product_outputs/career_applied.json product_outputs/career_memory.json product_outputs/career_job_feed.json product_outputs/career_job_queue.csv product_outputs/career_application_packets.json product_outputs/career_application_log.csv product_outputs/career_reply_log.csv product_outputs/career_followups.csv product_outputs/career_brief.md product_outputs/career_brief.json product_outputs/career_resume_variants.md product_outputs/career_metrics.json
           git diff --staged --quiet || git commit -m "chore: career autopilot refresh"
           git push origin HEAD:main
