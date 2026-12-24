@@ -51,10 +51,10 @@ jobs:
           IMAP_PASS: ${{ secrets.IMAP_PASS }}
           CAREER_AUTO_APPLY: '1'
           CAREER_DRY_RUN: '0'
-          CAREER_MIN_SCORE: '72'
-          CAREER_MAX_APPS_PER_RUN: '8'
+          CAREER_MIN_SCORE: '64'
+          CAREER_MAX_APPS_PER_RUN: '100'
           CAREER_REQUIRE_REMOTE: '1'
-          CAREER_FOLLOWUP_DAYS: '5'
+          CAREER_FOLLOWUP_DAYS: '3'
         run: |
           python career_autopilot_engine.py
 
