@@ -8,6 +8,7 @@
 - It auto-applies by SMTP when a contact email exists and the score threshold is met
 - It tracks inbox replies through IMAP and classifies them into interview / offer / rejection / received buckets
 - It writes job feed, queue, application packet, reply log, follow-up queue, brief, resume variants, and metrics into `product_outputs/`
+- `career_enhancer.py` turns the packets into ATS bundles, cover letters, humanized answer banks, and Q&A templates
 - GitHub Actions runs tests, uploads artifacts, and commits refreshed outputs back to `main`
 
 ## Workflow name
@@ -18,6 +19,7 @@
 
 ```bash
 python career_autopilot_engine.py
+python career_enhancer.py
 ```
 
 ## Required secrets
@@ -59,6 +61,15 @@ python career_autopilot_engine.py
 - `product_outputs/career_memory.json`
 - `product_outputs/career_applied.json`
 - `product_outputs/career_metrics.json`
+- `product_outputs/career_application_answers.json`
+- `product_outputs/career_application_answers.md`
+- `product_outputs/career_ats_bundle.json`
+- `product_outputs/career_ats_profile.md`
+- `product_outputs/career_cover_letters.md`
+- `product_outputs/career_question_bank.json`
+- `product_outputs/career_question_bank.md`
+- `product_outputs/career_humanized_response_templates.md`
+- `product_outputs/career_enhancer_summary.json`
 
 ## Notes
 
