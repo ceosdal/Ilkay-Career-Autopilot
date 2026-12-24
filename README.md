@@ -1,15 +1,28 @@
 # Ilkay Career Autopilot
 
-Private career automation repo for remote job search, ATS scoring, tailored application packets, salary replies, and inbox follow-up tracking.
+Private career automation repo for remote job discovery, ATS scoring, tailored application packets, salary replies, inbox follow-up tracking, and run-level metrics.
 
-## Included
+## What it does
 
-- GitHub Actions workflow for hourly runs
-- Candidate profile and query bank
-- Blacklist for unwanted roles
-- Python starter engine
-- Setup and environment examples
+- Searches remote-friendly roles from public web results and optional curated feeds
+- Scores jobs against the candidate profile and ATS fit
+- Builds tailored CV summaries, cover letters, and salary replies
+- Sends applications by SMTP when a contact email exists and the score threshold is met
+- Tracks inbox replies through IMAP and classifies them into interview / offer / rejection / received buckets
+- Writes queue, packet, reply, follow-up, brief, and metrics files into `product_outputs/`
+- Uploads artifacts and commits refreshed outputs through GitHub Actions
 
-## Important
+## Safety and quality
 
-This starter is conservative. It tails jobs and drafts materials, but does not invent experience or force a submission where there is no contact path.
+- The engine stays truthful: it tailors the materials, but does not invent experience
+- Non-email jobs stay queued for later review
+- Unit tests cover scoring, reply classification, and resume variant generation
+
+## Main files
+
+- `career_autopilot_engine.py`
+- `career_profile.json`
+- `career_queries.json`
+- `career_blacklist.txt`
+- `CAREER_AUTOPILOT_SETUP.md`
+- `.github/workflows/ilkay_career_autopilot.yml`
