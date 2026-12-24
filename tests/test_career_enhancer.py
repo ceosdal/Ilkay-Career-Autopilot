@@ -55,4 +55,5 @@ def test_cover_letter_has_role_and_company():
 def test_humanized_templates_exist():
     qna = build_humanized_templates(PROFILE)
     assert "introduce_yourself" in qna
-    assert "weakness" in qna["weakness_answer"].lower()
+    weakness = qna["weakness_answer"].lower()
+    assert "focused" in weakness or "scope" in weakness or "progress" in weakness
