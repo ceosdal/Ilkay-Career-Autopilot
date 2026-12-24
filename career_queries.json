@@ -9,16 +9,25 @@
     {"label": "Remote web developer roles", "query": "remote web developer react javascript"},
     {"label": "Remote platform roles", "query": "remote platform engineer react typescript"},
     {"label": "Remote startup roles", "query": "remote startup software engineer react typescript"},
-    {"label": "Remote english-friendly roles", "query": "remote english speaking software engineer"}
+    {"label": "Remote english-friendly roles", "query": "remote english speaking software engineer"},
+    {"label": "Remote solutions engineer roles", "query": "remote solutions engineer saas"},
+    {"label": "Remote implementation roles", "query": "remote implementation engineer saas"},
+    {"label": "Remote technical operations roles", "query": "remote technical operations engineer"},
+    {"label": "Remote product operations roles", "query": "remote product operations engineer"},
+    {"label": "Remote qa automation roles", "query": "remote qa automation engineer"},
+    {"label": "Remote data analyst roles", "query": "remote data analyst python sql"},
+    {"label": "Remote customer success engineering roles", "query": "remote customer success engineer saas"},
+    {"label": "Remote agency engineer roles", "query": "remote software engineer agency"}
   ],
   "rules": {
     "require_remote": true,
     "min_score": 72,
     "max_apply_per_run": 8,
-    "query_limit": 10,
+    "query_limit": 16,
     "max_results_per_query": 8,
     "prefer_benefits": true,
-    "prefer_currency": ["USD", "EUR"]
+    "prefer_currency": ["USD", "EUR"],
+    "followup_days": 5
   },
   "blacklist_hints": [
     "unpaid",
