@@ -237,7 +237,7 @@ def build_humanized_templates(profile: dict[str, Any]) -> dict[str, str]:
             "My biggest strength is that I am both technical and product-minded, so I think about what will actually help the team, not just what looks good on paper."
         ),
         "weakness_answer": (
-            "I can sometimes go deep on improving a system, so I keep myself focused by setting a clear scope and checking progress often."
+            "One weakness I keep an eye on is that I can sometimes go deep on improving a system, so I keep myself focused by setting a clear scope and checking progress often."
         ),
         "closing": (
             "Thank you for considering my application. I would be happy to discuss the role and share more detail about my background."
