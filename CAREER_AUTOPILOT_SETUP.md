@@ -2,11 +2,13 @@
 
 ## What runs automatically
 
-- `career_autopilot_engine.py` searches remote roles from public web results
+- `career_autopilot_engine.py` searches remote roles from public web results and optional curated feeds
 - It scores jobs against the candidate profile and ATS fit
-- It builds tailored CV summaries, cover letters, and salary replies
+- It builds tailored CV summaries, cover letters, salary replies, and follow-up text
 - It auto-applies by SMTP when a contact email exists and the score threshold is met
 - It tracks inbox replies through IMAP and classifies them into interview / offer / rejection / received buckets
+- It writes job feed, queue, application packet, reply log, follow-up queue, brief, resume variants, and metrics into `product_outputs/`
+- GitHub Actions runs tests, uploads artifacts, and commits refreshed outputs back to `main`
 
 ## Workflow name
 
@@ -36,6 +38,9 @@ python career_autopilot_engine.py
 - `CAREER_MIN_SCORE=72`
 - `CAREER_MAX_APPS_PER_RUN=8`
 - `CAREER_REQUIRE_REMOTE=1`
+- `CAREER_QUERY_LIMIT=16`
+- `CAREER_MAX_RESULTS_PER_QUERY=8`
+- `CAREER_FOLLOWUP_DAYS=5`
 
 ## Generated outputs
 
@@ -49,9 +54,11 @@ python career_autopilot_engine.py
 - `product_outputs/career_reply_log.csv`
 - `product_outputs/career_followups.csv`
 - `product_outputs/career_brief.md`
+- `product_outputs/career_brief.json`
 - `product_outputs/career_resume_variants.md`
 - `product_outputs/career_memory.json`
 - `product_outputs/career_applied.json`
+- `product_outputs/career_metrics.json`
 
 ## Notes
 
