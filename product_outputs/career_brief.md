@@ -1,12 +1,12 @@
 # Career Brief
 
-- generated_at: 2026-12-25T01:31:18.960433+00:00
+- generated_at: 2026-12-25T01:46:11.744227+00:00
 - jobs_seen: 0
 - jobs_scored: 0
 - queue_size: 0
 - applications_ready: 0
 - applications_sent: 0
 - followups_ready: 0
-- inbox_events: 0
+- inbox_events: 50
 - auto_apply: True
 - dry_run: False
