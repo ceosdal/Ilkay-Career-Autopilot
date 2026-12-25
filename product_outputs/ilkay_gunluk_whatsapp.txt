@@ -1,127 +1,127 @@
-İlkay — 7/24 Global Remote İş Listesi (25.12.2026 23:08)
-Kaynak: HN · Remotive · Jobicy · RemoteOK · Arbeitnow · v2 | Yeni: 25 | HOT: 8
+İlkay — 7/24 Global Remote İş Listesi (25.12.2026 23:21)
+Kaynak: HN · Remotive · Jobicy · RemoteOK · Arbeitnow · v2 | Yeni: 13 | HOT: 2
 
-1) [HOT] [YENİ] Canonical — Business Development Representative (Anywhere)
-   Başvur: https://jobicy.com/jobs/171502-business-development-representative-32
+1) [YENİ] Canonical — Graduate Customer Success Manager (Anywhere)
+   Başvur: https://jobicy.com/jobs/153669-graduate-customer-success-manager
    Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Canonical%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Business Development Representative role at Canonical. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+   DM: Hi! I just applied for the Graduate Customer Success Manager role at Canonical. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
 
-2) [HOT] [YENİ] HeyEla AI AG — Founder Associate Intern (AI-First Startup) (Zürich)
-   Başvur: https://www.arbeitnow.ch/jobs/companies/heyela-ai-ag/founder-associate-intern-ai-first-startup-zurich-432965
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22HeyEla%20AI%20AG%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Founder Associate Intern (AI-First Startup) role at HeyEla AI AG. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+2) [YENİ] Canonical — Alliances & Channels Leader (Anywhere)
+   Başvur: https://jobicy.com/jobs/151015-alliances-channels-leader-2
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Canonical%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Alliances & Channels Leader role at Canonical. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
 
-3) [HOT] [YENİ] LILT (Production) — Project Manager EMEA, Production (Remote)
+3) [YENİ] Gitlab — Backend Engineer, Source Code: Repository Services (Ruby) (Remote)
+   Başvur: https://job-boards.greenhouse.io/gitlab/jobs/8922427002
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Gitlab%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Backend Engineer, Source Code: Repository Services (Ruby) role at Gitlab. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+
+4) [YENİ] Gitlab — Customer Success Architect (Remote)
+   Başvur: https://job-boards.greenhouse.io/gitlab/jobs/8877426002
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Gitlab%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Customer Success Architect role at Gitlab. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+
+5) [YENİ] Palantir — Backend Software Engineer - Defense (Remote)
+   Başvur: https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c/apply
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Palantir%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Backend Software Engineer - Defense role at Palantir. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+
+6) [YENİ] Palantir — Backend Software Engineer - Defense (Remote)
+   Başvur: https://jobs.lever.co/palantir/a8174f9c-6f46-46b4-8e15-d1ff9e37c9eb/apply
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Palantir%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Backend Software Engineer - Defense role at Palantir. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+
+7) [YENİ] Lemon.io — Senior React Full-stack Developer (USA, Canada, South Africa, Morocco, Europe, APAC, Latin America (LATAM), Western Asia (Middle East))
+   Başvur: https://remotive.com/remote-jobs/software-development/senior-react-full-stack-developer-2091138
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Lemon.io%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Senior React Full-stack Developer role at Lemon.io. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+
+8) [YENİ] CrowdStrike — Implementation Engineer - Identity Threat Detection & Response (Remote, IND) (Asia)
+   Başvur: https://remoteOK.com/remote-jobs/remote-implementation-engineer-identity-threat-detection-response-remote-ind-crowdstrike-1139453
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22CrowdStrike%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Implementation Engineer - Identity Threat Detection & Response (Remote, IND) role at CrowdStrike. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+
+9) [YENİ] ShyftOff — Customer Service Representative (USA)
+   Başvur: https://remotive.com/remote-jobs/customer-service/customer-service-representative-2091171
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22ShyftOff%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Customer Service Representative role at ShyftOff. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+
+10) [YENİ] Steward Web Development — WordPress Theme & Plugin Developer (Americas, LATAM, Canada, USA timezones)
+   Başvur: https://remotive.com/remote-jobs/software-development/wordpress-theme-plugin-developer-2091179
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Steward%20Web%20Development%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the WordPress Theme & Plugin Developer role at Steward Web Development. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+
+11) [YENİ] Syneos Health — Pr Statistical Programmer(SDTM, ADAM, TLF) (Asia)
+   Başvur: https://remoteOK.com/remote-jobs/remote-pr-statistical-programmersdtm-adam-tlf-syneos-health-1139461
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Syneos%20Health%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Pr Statistical Programmer(SDTM, ADAM, TLF) role at Syneos Health. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+
+12) [YENİ] Rackspace — GCP Cloud Administrator (Asia)
+   Başvur: https://remoteOK.com/remote-jobs/remote-gcp-cloud-administrator-rackspace-1139429
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Rackspace%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the GCP Cloud Administrator role at Rackspace. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+
+13) [YENİ] Lyzr Inc. — Business Finance Manager (Bengaluru)
+   Başvur: https://remoteOK.com/remote-jobs/remote-business-finance-manager-lyzr-inc-1139406
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Lyzr%20Inc.%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Business Finance Manager role at Lyzr Inc.. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+
+14) [HOT] LILT (Production) — Project Manager EMEA, Production (Remote)
    Başvur: https://www.arbeitnow.com/jobs/companies/lilt-production/remote-project-manager-emea-production-409124
    Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22LILT%20%28Production%29%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
    DM: Hi! I just applied for the Project Manager EMEA, Production role at LILT (Production). I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
 
-4) [HOT] [YENİ] Eleve Talent — Endear - Product Manager (Remote)
+15) [HOT] Eleve Talent — Endear - Product Manager (Remote)
    Başvur: https://www.arbeitnow.com/jobs/companies/eleve-talent/remote-endear-product-manager-222971
    Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Eleve%20Talent%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
    DM: Hi! I just applied for the Endear - Product Manager role at Eleve Talent. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
 
-5) [HOT] [YENİ] Makersite GmbH — Enterprise Account Executive - FR/BNL/SE (m/f/x) (Remote job)
-   Başvur: https://www.arbeitnow.com/jobs/companies/makersite-gmbh/remote-enterprise-account-executive-fr-bnl-se-berlin-265826
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Makersite%20GmbH%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Enterprise Account Executive - FR/BNL/SE (m/f/x) role at Makersite GmbH. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+16) Coalition Technologies — Remote Office Assistant (Worldwide)
+   Başvur: https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Coalition%20Technologies%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Remote Office Assistant role at Coalition Technologies. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
 
-6) [HOT] [YENİ] Makersite GmbH — Enterprise Account Executive - UKI/Nordics (m/f/x) (Remote job)
-   Başvur: https://www.arbeitnow.com/jobs/companies/makersite-gmbh/remote-enterprise-account-executive-uki-nordics-berlin-275978
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Makersite%20GmbH%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Enterprise Account Executive - UKI/Nordics (m/f/x) role at Makersite GmbH. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+17) Vercel — Customer Support Engineer (Remote)
+   Başvur: https://job-boards.greenhouse.io/vercel/jobs/6230763004
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Vercel%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Customer Support Engineer role at Vercel. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
 
-7) [HOT] [YENİ] Maternal Newborn Health Innovations — CLINICAL ACCOUNT MANAGER (H/F) Dispositif médical innovant – Obstétrique - Nord-Est France (Remote job)
-   Başvur: https://www.arbeitnow.fr/jobs/companies/maternal-newborn-health-innovations/remote-clinical-account-manager-h-f-dispositif-medical-innovant-obstetrique-nord-est-france-annecy-274241
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Maternal%20Newborn%20Health%20Innovations%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the CLINICAL ACCOUNT MANAGER (H/F) Dispositif médical innovant – Obstétrique - Nord-Est France role at Maternal Newborn Health Innovations. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+18) Fluence International, Inc. — Full-Stack Developer (Worldwide)
+   Başvur: https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Fluence%20International%2C%20Inc.%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Full-Stack Developer role at Fluence International, Inc.. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
 
-8) [HOT] [YENİ] Maternal Newborn Health Innovations — CLINICAL ACCOUNT MANAGER (H/F) Dispositif médical innovant – Obstétrique - Ouest France (Remote job)
-   Başvur: https://www.arbeitnow.fr/jobs/companies/maternal-newborn-health-innovations/remote-clinical-account-manager-h-f-dispositif-medical-innovant-obstetrique-ouest-france-nantes-331714
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Maternal%20Newborn%20Health%20Innovations%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the CLINICAL ACCOUNT MANAGER (H/F) Dispositif médical innovant – Obstétrique - Ouest France role at Maternal Newborn Health Innovations. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+19) Windranger Labs — Mantle Squad - Global (Anywhere)
+   Başvur: https://jobicy.com/jobs/153447-mantle-squad-global
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Windranger%20Labs%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Mantle Squad - Global role at Windranger Labs. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
 
-9) [YENİ] Canonical — Software Engineer - Secure Container Images (Anywhere)
-   Başvur: https://jobicy.com/jobs/150994-software-engineer-secure-container-images
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Canonical%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Software Engineer - Secure Container Images role at Canonical. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+20) eBay — Tech Solutions Specialist (Europe)
+   Başvur: https://remoteOK.com/remote-jobs/remote-tech-solutions-specialist-ebay-1139418
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22eBay%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Tech Solutions Specialist role at eBay. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
 
-10) [YENİ] Gitlab — Backend Engineer, Trusted Agentic Development (Remote)
-   Başvur: https://job-boards.greenhouse.io/gitlab/jobs/8935315002
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Gitlab%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Backend Engineer, Trusted Agentic Development role at Gitlab. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+21) Airtable — Customer Success Manager (Remote)
+   Başvur: https://job-boards.greenhouse.io/airtable/jobs/8936208002
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Airtable%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Customer Success Manager role at Airtable. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
 
-11) [YENİ] LaBottega USA — Work from Home CSR Needed Urgently $6k Monthly (Worldwide)
-   Başvur: https://remoteOK.com/remote-jobs/remote-work-from-home-csr-needed-urgently-6k-monthly-labottega-usa-1139468
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22LaBottega%20USA%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Work from Home CSR Needed Urgently $6k Monthly role at LaBottega USA. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+22) YNAB — Relentlessly Curious Payments Operations Specialist (USA)
+   Başvur: https://remotive.com/remote-jobs/finance/relentlessly-curious-payments-operations-specialist-2091220
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22YNAB%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Relentlessly Curious Payments Operations Specialist role at YNAB. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
 
-12) [YENİ] OpsMill — IT & Security Lead (Worldwide)
-   Başvur: https://remoteOK.com/remote-jobs/remote-it-security-lead-opsmill-1139466
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22OpsMill%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the IT & Security Lead role at OpsMill. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+23) Credit Wellness, LLC — Inside Sales Contractor (Worldwide)
+   Başvur: https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Credit%20Wellness%2C%20LLC%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Inside Sales Contractor role at Credit Wellness, LLC. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
 
-13) [YENİ] Awe Inspired — Video Editor (Worldwide)
-   Başvur: https://remoteOK.com/remote-jobs/remote-video-editor-awe-inspired-1139436
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Awe%20Inspired%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Video Editor role at Awe Inspired. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+24) Unio Digital — Tier III Service Desk Engineer (Worldwide)
+   Başvur: https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Unio%20Digital%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Tier III Service Desk Engineer role at Unio Digital. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
 
-14) [YENİ] VXI Global Solutions — US Remote Patient Care Advocate (Customer Service) (USA)
-   Başvur: https://remotive.com/remote-jobs/customer-service/us-remote-patient-care-advocate-customer-service-2091168
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22VXI%20Global%20Solutions%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the US Remote Patient Care Advocate (Customer Service) role at VXI Global Solutions. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
-
-15) [YENİ] Broadcom — Solutions Engineer Management (India, Bangalore, Remote) (Asia)
-   Başvur: https://remoteOK.com/remote-jobs/remote-solutions-engineer-management-india-bangalore-remote-broadcom-1139438
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Broadcom%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Solutions Engineer Management (India, Bangalore, Remote) role at Broadcom. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
-
-16) [YENİ] Syneos Health — Talent Acquisition Specialist (Fixed term contract 12 months) - Based in Germany (Europe)
-   Başvur: https://remoteOK.com/remote-jobs/remote-talent-acquisition-specialist-fixed-term-contract-12-months-based-in-germany-syneos-health-1139423
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Syneos%20Health%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Talent Acquisition Specialist (Fixed term contract 12 months) - Based in Germany role at Syneos Health. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
-
-17) [YENİ] ClickHouse — Solutions Architect - Israel (EMEA)
-   Başvur: https://remoteOK.com/remote-jobs/remote-solutions-architect-israel-clickhouse-1139413
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22ClickHouse%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Solutions Architect - Israel role at ClickHouse. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
-
-18) [YENİ] Anthropic — Anthropic Fellows Program, ML Systems & Reinforcement Learning (Remote)
-   Başvur: https://job-boards.greenhouse.io/anthropic/jobs/5183051008
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Anthropic%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Anthropic Fellows Program, ML Systems & Reinforcement Learning role at Anthropic. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
-
-19) [YENİ] Gitlab — Backend Engineer, Source Code: Repository Services (Ruby) (Remote)
-   Başvur: https://job-boards.greenhouse.io/gitlab/jobs/8912709002
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Gitlab%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Backend Engineer, Source Code: Repository Services (Ruby) role at Gitlab. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
-
-20) [YENİ] Palantir — Backend Software Engineer - Application Development (Remote)
-   Başvur: https://jobs.lever.co/palantir/10dfc8bc-99ad-4ca2-ab76-853cb90a92c2/apply
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Palantir%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Backend Software Engineer - Application Development role at Palantir. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
-
-21) [YENİ] Palantir — Backend Software Engineer - Application Development (Remote)
-   Başvur: https://jobs.lever.co/palantir/ab7e3425-81d5-4705-a7b5-cd60c8a45cdb/apply
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Palantir%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Backend Software Engineer - Application Development role at Palantir. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
-
-22) [YENİ] Mitre Media — Tech Lead Full-Stack Rails Engineer (USA, Canada, USA timezones)
-   Başvur: https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Mitre%20Media%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Tech Lead Full-Stack Rails Engineer role at Mitre Media. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
-
-23) [YENİ] Solvative — AI/ML Engineer (Asia)
-   Başvur: https://remoteOK.com/remote-jobs/remote-ai-ml-engineer-solvative-1139508
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22Solvative%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the AI/ML Engineer role at Solvative. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
-
-24) [YENİ] BrowserStack — Associate Technical Program Manager (Asia)
-   Başvur: https://remoteOK.com/remote-jobs/remote-associate-technical-program-manager-browserstack-1139479
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22BrowserStack%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Associate Technical Program Manager role at BrowserStack. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
-
-25) [YENİ] PetVet Care Centers — Information Technology Services Support Specialist (Memphis)
-   Başvur: https://remoteOK.com/remote-jobs/remote-information-technology-services-support-specialist-petvet-care-centers-1139465
-   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22PetVet%20Care%20Centers%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
-   DM: Hi! I just applied for the Information Technology Services Support Specialist role at PetVet Care Centers. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.
+25) IAPWE — Freelance Writer (Worldwide)
+   Başvur: https://remotive.com/remote-jobs/writing/freelance-writer-1185979
+   Recruiter: https://www.google.com/search?q=site%3Alinkedin.com/in%20%22IAPWE%22%20%28%22Hiring%20Manager%22%20OR%20%22Recruiter%22%20OR%20%22Talent%22%29
+   DM: Hi! I just applied for the Freelance Writer role at IAPWE. I build AI/automation workflows (Python, GitHub Actions, LLM pipelines) and would love to connect briefly about how I can contribute right away.

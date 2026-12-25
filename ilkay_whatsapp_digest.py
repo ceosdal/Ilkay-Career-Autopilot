@@ -30,7 +30,7 @@ EXCLUDED_TERMS = (
     "senior staff", "principal ", "staff engineer", "architect-snr",
     "product lead", "interpreter", "spanish", "mandarin", "cantonese",
     "toisan", "finnish", "german based", "french speaking", "german speaking",
-    "deutsch", "m/w/d", "f/h", "cdi",
+    "deutsch", "m/w/d", "f/h", "m/f/x", "h/f", "cdi", "dispositif", "france", "french", "germany", "german", "zurich", "zürich", "berlin", "paris", "munich", "switzerland", "uk only", "us only", "nordics", "uki/", "fr/bnl", "clinical account", "medical", "obstétrique", "account executive",
 )
 
 BOOST_KEYWORDS = (
@@ -99,7 +99,7 @@ def parse_is_hot(date_val) -> bool:
 
 def is_allowed(company: str, title: str, loc: str, url: str) -> bool:
     c_low, t_low, l_low, u_low = company.lower(), title.lower(), loc.lower(), url.lower()
-    if any(b in c_low or b in u_low for b in EXCLUDED_COMPANIES):
+    if any(dom in u_low for dom in ("arbeitnow.fr/", "arbeitnow.ch/", "arbeitnow.de/")) or any(b in c_low or b in u_low for b in EXCLUDED_COMPANIES):
         return False
     if any(term in t_low or term in l_low for term in EXCLUDED_TERMS):
         return False
@@ -408,3 +408,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
