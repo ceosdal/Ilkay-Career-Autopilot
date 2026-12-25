@@ -156,6 +156,76 @@ def is_target_role(title: str) -> bool:
     return bool(TARGET_RE.search(low))
 
 
+
+# Dogrudan ATS panolari (0 yonlendirme, %100 direkt basvuru formu)
+GREENHOUSE_BOARDS = (
+    "anthropic", "openai", "scaleai", "vercel", "supabase", "zapier", "n8n",
+    "retellai", "replit", "figma", "notion", "stripe", "datadog", "cloudflare",
+    "gitlab", "airtable", "linear", "posthog", "raycast", "cohere",
+)
+
+LEVER_BOARDS = (
+    "mistral", "huggingface", "langchain", "cursor", "perplexity", "runwayml",
+    "midjourney", "elevenlabs", "sambanova", "modal", "anyscale",
+)
+
+
+def fetch_direct_ats_jobs(limit_per_board: int = 15) -> list[dict[str, Any]]:
+    import requests
+    results: list[dict[str, Any]] = []
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; IlkayCareerAutopilot/2.3)"}
+
+    for board in GREENHOUSE_BOARDS:
+        try:
+            r = requests.get(
+                f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs",
+                headers=headers,
+                timeout=10,
+            )
+            if r.status_code != 200:
+                continue
+            for j in (r.json().get("jobs") or [])[:limit_per_board]:
+                loc = (j.get("location") or {}).get("name", "")
+                if loc and "remote" not in loc.lower() and "anywhere" not in loc.lower() and "global" not in loc.lower():
+                    continue
+                results.append({
+                    "title": j.get("title", ""),
+                    "company": board.capitalize(),
+                    "url": j.get("absolute_url", ""),
+                    "apply_url": j.get("absolute_url", ""),
+                    "description": loc,
+                    "source": f"greenhouse_{board}",
+                })
+        except Exception:
+            continue
+
+    for board in LEVER_BOARDS:
+        try:
+            r = requests.get(
+                f"https://api.lever.co/v0/postings/{board}?mode=json",
+                headers=headers,
+                timeout=10,
+            )
+            if r.status_code != 200:
+                continue
+            for j in (r.json() or [])[:limit_per_board]:
+                loc = (j.get("categories") or {}).get("location", "")
+                if loc and "remote" not in loc.lower() and "anywhere" not in loc.lower():
+                    continue
+                results.append({
+                    "title": j.get("text", ""),
+                    "company": board.capitalize(),
+                    "url": j.get("hostedUrl", ""),
+                    "apply_url": j.get("applyUrl") or j.get("hostedUrl", ""),
+                    "description": j.get("descriptionPlain", "")[:1000],
+                    "source": f"lever_{board}",
+                })
+        except Exception:
+            continue
+
+    return results
+
+
 def main() -> None:
     profile = load_profile()
     queries = load_queries()
@@ -165,7 +235,7 @@ def main() -> None:
     max_apps = int(os.getenv("CAREER_MAX_APPS_PER_RUN", "100"))
     dry_run = os.getenv("CAREER_DRY_RUN", "0") == "1"
 
-    jobs = fetch_public_remote_jobs(limit_per_source=60)
+    jobs = fetch_direct_ats_jobs(limit_per_board=20) + fetch_public_remote_jobs(limit_per_source=60)
     print(f"[v2] API'lerden cekilen toplam ilan: {len(jobs)}")
 
     logs: list[dict[str, Any]] = []
