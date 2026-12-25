@@ -1,0 +1,208 @@
+﻿"""Gerçek ilan keşfi, ilana özel PDF CV üretimi ve çift kanallı (SMTP + ATS Playwright) başvuru motoru."""
+
+from __future__ import annotations
+
+import os
+import re
+from pathlib import Path
+from typing import Any
+
+import requests
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
+
+OUT_CV_DIR = Path(__file__).resolve().parent / "product_outputs" / "tailored_cvs"
+OUT_CV_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def fetch_public_remote_jobs(limit_per_source: int = 50) -> list[dict[str, Any]]:
+    """DuckDuckGo dışında ücretsiz ve açık JSON API'lerinden gerçek remote ilanları çeker."""
+    jobs: list[dict[str, Any]] = []
+    headers = {"User-Agent": "IlkayCareerAutopilot/2.0"}
+
+    # 1. Remotive API
+    try:
+        r = requests.get("https://remotive.com/api/remote-jobs", headers=headers, timeout=20)
+        if r.ok:
+            for item in r.json().get("jobs", [])[:limit_per_source]:
+                jobs.append({
+                    "title": item.get("title", ""),
+                    "company": item.get("company_name", ""),
+                    "location": item.get("candidate_required_location", "Remote"),
+                    "remote": True,
+                    "url": item.get("url", ""),
+                    "apply_url": item.get("url", ""),
+                    "description": re.sub(r"<[^>]+>", " ", item.get("description", ""))[:2000],
+                    "source": "remotive_api",
+                })
+    except Exception:
+        pass
+
+    # 2. Arbeitnow API
+    try:
+        r = requests.get("https://www.arbeitnow.com/api/job-board-api", headers=headers, timeout=20)
+        if r.ok:
+            for item in r.json().get("data", []):
+                if not item.get("remote"):
+                    continue
+                jobs.append({
+                    "title": item.get("title", ""),
+                    "company": item.get("company_name", ""),
+                    "location": item.get("location", "Remote"),
+                    "remote": True,
+                    "url": item.get("url", ""),
+                    "apply_url": item.get("url", ""),
+                    "description": re.sub(r"<[^>]+>", " ", item.get("description", ""))[:2000],
+                    "source": "arbeitnow_api",
+                })
+                if len(jobs) >= limit_per_source * 2:
+                    break
+    except Exception:
+        pass
+
+    # 3. RemoteOK API
+    try:
+        r = requests.get("https://remoteok.com/api", headers=headers, timeout=20)
+        if r.ok:
+            for item in r.json()[1 : limit_per_source + 1]:
+                jobs.append({
+                    "title": item.get("position", ""),
+                    "company": item.get("company", ""),
+                    "location": item.get("location", "Remote") or "Remote",
+                    "remote": True,
+                    "url": item.get("url", ""),
+                    "apply_url": item.get("apply_url") or item.get("url", ""),
+                    "description": re.sub(r"<[^>]+>", " ", item.get("description", ""))[:2000],
+                    "source": "remoteok_api",
+                })
+    except Exception:
+        pass
+
+    return jobs
+
+
+def tailor_summary_with_llm(job_title: str, company: str, jd: str, profile: dict[str, Any]) -> tuple[str, str]:
+    """GEMINI_API_KEY tanımlıysa iş tanımına göre abartısız özet ve ön yazı üretir."""
+    default_summary = profile.get("bio", "")
+    default_cover = (
+        f"Hello {company} team,\n\n"
+        f"I am excited to apply for the {job_title} role. My background combines software engineering, "
+        f"AI automation, and product execution with a strong remote delivery mindset.\n\n"
+        f"Portfolio: {profile.get('portfolio_url', '')}\n"
+        f"GitHub: {profile.get('github_url', '')}\n\n"
+        f"Best regards,\n{profile.get('candidate_name', 'Ilkay Yildiz')}"
+    )
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return default_summary, default_cover
+
+    try:
+        from google import genai
+        client = genai.Client(api_key=api_key)
+        prompt = (
+            f"Candidate profile: {profile}\n"
+            f"Target role: {job_title} at {company}\n"
+            f"Job description excerpt: {jd[:1500]}\n\n"
+            "Write TWO short truthful blocks (never invent skills or experience):\n"
+            "1) SUMMARY: A 2-3 sentence CV summary tailored to this role.\n"
+            "2) COVER: A concise, professional 120-word English cover letter.\n"
+            "Format strictly as:\nSUMMARY: ...\nCOVER: ..."
+        )
+        resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+        text = resp.text or ""
+        if "SUMMARY:" in text and "COVER:" in text:
+            s_part, c_part = text.split("COVER:", 1)
+            return s_part.replace("SUMMARY:", "").strip(), c_part.strip()
+    except Exception:
+        pass
+    return default_summary, default_cover
+
+
+def generate_tailored_pdf(job_id: str, job_title: str, company: str, summary: str, profile: dict[str, Any]) -> Path:
+    """Her ilan için ayrı, temiz ATS uyumlu PDF CV üretir."""
+    pdf_path = OUT_CV_DIR / f"CV_{job_id}.pdf"
+    doc = SimpleDocTemplate(str(pdf_path), pagesize=A4, rightMargin=40, leftMargin=40, topMargin=40, bottomMargin=40)
+    styles = getSampleStyleSheet()
+    title_style = ParagraphStyle("Title", parent=styles["Heading1"], fontSize=18, spaceAfter=6)
+    sub_style = ParagraphStyle("Sub", parent=styles["Heading2"], fontSize=12, spaceBefore=10, spaceAfter=4)
+    body = styles["BodyText"]
+
+    name = profile.get("candidate_name", "Ilkay Yildiz")
+    contact = f"{profile.get('location', 'Istanbul, Turkiye')} | {os.getenv('EMAIL_USER', '')} | {profile.get('github_url', '')}"
+    skills = ", ".join(profile.get("skills", []))
+    strengths = "<br/>".join(f"• {s}" for s in profile.get("strengths", []))
+
+    story = [
+        Paragraph(name, title_style),
+        Paragraph(contact, body),
+        Spacer(1, 8),
+        Paragraph(f"Target Role: {job_title} — {company}", sub_style),
+        Paragraph(summary, body),
+        Paragraph("Core Skills", sub_style),
+        Paragraph(skills, body),
+        Paragraph("Highlights", sub_style),
+        Paragraph(strengths, body),
+    ]
+    doc.build(story)
+    return pdf_path
+
+
+def apply_via_playwright(apply_url: str, pdf_path: Path, cover_letter: str, profile: dict[str, Any]) -> str:
+    """Greenhouse / Lever / Ashby gibi desteklenen ATS formlarını otomatik doldurur."""
+    if not apply_url:
+        return "skipped_no_url"
+    supported = any(d in apply_url.lower() for d in ("greenhouse.io", "lever.co", "ashbyhq.com"))
+    if not supported:
+        return "queued_manual_portal"
+
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return "error_playwright_missing"
+
+    full_name = profile.get("candidate_name", "Ilkay Yildiz")
+    parts = full_name.split(" ", 1)
+    first_name = parts[0]
+    last_name = parts[1] if len(parts) > 1 else ""
+    email = os.getenv("EMAIL_USER", "")
+    phone = os.getenv("CANDIDATE_PHONE", "")
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page()
+        try:
+            page.goto(apply_url, timeout=30000, wait_until="domcontentloaded")
+            content = page.content().lower()
+            if "captcha" in content or "hcaptcha" in content or "recaptcha" in content:
+                return "blocked_captcha"
+
+            for sel, val in [
+                ('input[name*="first_name"], input[id*="first_name"]', first_name),
+                ('input[name*="last_name"], input[id*="last_name"]', last_name),
+                ('input[name="name"]', full_name),
+                ('input[type="email"], input[name*="email"]', email),
+                ('input[type="tel"], input[name*="phone"]', phone),
+            ]:
+                loc = page.locator(sel).first
+                if val and loc.count() > 0:
+                    loc.fill(val)
+
+            file_input = page.locator('input[type="file"]').first
+            if file_input.count() > 0 and pdf_path.exists():
+                file_input.set_input_files(str(pdf_path))
+
+            textarea = page.locator('textarea[name*="cover"], textarea[id*="cover"]').first
+            if textarea.count() > 0:
+                textarea.fill(cover_letter)
+
+            submit_btn = page.locator('button[type="submit"], input[type="submit"]').first
+            if submit_btn.count() > 0:
+                submit_btn.click()
+                page.wait_for_timeout(3000)
+                return "submitted_ats"
+            return "error_no_submit_button"
+        except Exception as exc:
+            return f"error_{type(exc).__name__}"
+        finally:
+            browser.close()
