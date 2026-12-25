@@ -31,16 +31,33 @@ LOG_V2_PATH = OUT / "v2_application_log.csv"
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 # Sadece hedef rollerle eşleşen ilanlara başvur
-TARGET_KEYWORDS = (
-    "ai", "automation", "python", "software", "developer", "engineer",
-    "data", "product", "ml", "machine learning", "llm", "analyst",
-    "technical", "backend", "frontend", "full stack", "fullstack",
-    "devops", "cloud", "qa", "automation", "support engineer",
+TARGET_PATTERNS = (
+    # AI & Data
+    r"ai", r"artificial intelligence", r"ml", r"machine learning", r"llm",
+    r"genai", r"generative ai", r"prompt engineer", r"data", r"analytics", r"analyst",
+    r"bi", r"business intelligence", r"research", r"annotation", r"evaluator", r"rater",
+    # Automation / Workflow / No-Code
+    r"automation", r"automate", r"workflow", r"rpa", r"n8n", r"zapier", r"make\.com",
+    r"no-code", r"nocode", r"low-code", r"lowcode", r"process", r"integration", r"api",
+    # Software & Technical
+    r"python", r"software", r"developer", r"engineer", r"engineering", r"backend",
+    r"frontend", r"full[ -]?stack", r"devops", r"cloud", r"qa", r"quality assurance",
+    r"test", r"technical", r"web", r"app", r"mobile", r"bot",
+    # Product / Ops / Solutions / Growth
+    r"product", r"operations", r"ops", r"revops", r"solutions", r"implementation",
+    r"onboarding", r"support engineer", r"technical support", r"customer success",
+    r"account manager", r"specialist", r"coordinator", r"consultant", r"growth",
+    r"marketing automation", r"crm", r"digital transformation", r"it ", r"systems",
 )
 
-# İstenmeyen dil / bölge kalıpları (Arbeitnow FR/DE vb.)
+TARGET_RE = re.compile("|".join(TARGET_PATTERNS), re.IGNORECASE)
+
 EXCLUDED_TITLE_PATTERNS = (
     "(h/f)", "h/f", "f/h", "(f/h)", "(m/w/d)", "m/w/d",
+    "french", "italian", "german", "dutch", "spanish",
+    "responsable", "commercial", "medical", "obst?trique",
+    "nurse", "doctor", "dentist", "driver", "warehouse", "cleaner", "cook", "chef",
+)", "h/f", "f/h", "(f/h)", "(m/w/d)", "m/w/d",
     "french", "italian", "german", "dutch", "spanish",
     "responsable", "commercial", "medical", "obstétrique",
 )
@@ -140,7 +157,7 @@ def is_target_role(title: str) -> bool:
     low = title.lower()
     if any(pat in low for pat in EXCLUDED_TITLE_PATTERNS):
         return False
-    return any(kw in low for kw in TARGET_KEYWORDS)
+    return bool(TARGET_RE.search(low))
 
 
 def main() -> None:
