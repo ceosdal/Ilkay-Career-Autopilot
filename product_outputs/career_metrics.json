@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-25T12:16:38.289014+00:00",
+  "generated_at": "2026-12-25T12:31:50.603619+00:00",
   "applied_ids": [],
   "reply_counts": {
-    "interview": 21,
+    "interview": 20,
     "offer": 6,
-    "rejection": 0,
+    "rejection": 1,
     "received": 23
   }
 }
