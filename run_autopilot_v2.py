@@ -30,6 +30,21 @@ APPLIED_V2_PATH = OUT / "v2_applied_ids.json"
 LOG_V2_PATH = OUT / "v2_application_log.csv"
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
+# Sadece hedef rollerle eşleşen ilanlara başvur
+TARGET_KEYWORDS = (
+    "ai", "automation", "python", "software", "developer", "engineer",
+    "data", "product", "ml", "machine learning", "llm", "analyst",
+    "technical", "backend", "frontend", "full stack", "fullstack",
+    "devops", "cloud", "qa", "automation", "support engineer",
+)
+
+# İstenmeyen dil / bölge kalıpları (Arbeitnow FR/DE vb.)
+EXCLUDED_TITLE_PATTERNS = (
+    "(h/f)", "h/f", "f/h", "(f/h)", "(m/w/d)", "m/w/d",
+    "french", "italian", "german", "dutch", "spanish",
+    "responsable", "commercial", "medical", "obstétrique",
+)
+
 
 def make_job_id(title: str, company: str, url: str) -> str:
     raw = f"{title.strip().lower()}|{company.strip().lower()}|{url.strip().lower()}"
@@ -121,6 +136,13 @@ def is_blacklisted(text: str, blacklist: set[str]) -> bool:
     return any(term in low for term in blacklist if term)
 
 
+def is_target_role(title: str) -> bool:
+    low = title.lower()
+    if any(pat in low for pat in EXCLUDED_TITLE_PATTERNS):
+        return False
+    return any(kw in low for kw in TARGET_KEYWORDS)
+
+
 def main() -> None:
     profile = load_profile()
     queries = load_queries()
@@ -135,6 +157,7 @@ def main() -> None:
 
     logs: list[dict[str, Any]] = []
     processed = 0
+    skipped_role = 0
 
     for job in jobs:
         if processed >= max_apps:
@@ -151,6 +174,10 @@ def main() -> None:
 
         job_id = make_job_id(title, company, raw_url)
         if job_id in applied:
+            continue
+
+        if not is_target_role(title):
+            skipped_role += 1
             continue
 
         if is_blacklisted(f"{title} {company} {desc}", blacklist):
@@ -202,7 +229,7 @@ def main() -> None:
 
     append_log_rows(logs)
     save_applied_v2(applied)
-    print(f"[v2] Islenen ilan sayisi: {processed} | Toplam kayitli basvuru: {len(applied)}")
+    print(f"[v2] Rol filtresiyle elenen: {skipped_role} | Islenen: {processed} | Toplam kayitli basvuru: {len(applied)}")
 
 
 if __name__ == "__main__":
