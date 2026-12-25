@@ -1,7 +1,9 @@
-﻿"""Gerçek ilan keşfi, ilana özel PDF CV üretimi ve çift kanallı (SMTP + ATS Playwright) başvuru motoru."""
+"""Gerçek ilan keşfi, ilana özel PDF CV üretimi ve çift kanallı (SMTP + ATS Playwright) başvuru motoru."""
 
 from __future__ import annotations
 
+import csv
+import json
 import os
 import re
 from pathlib import Path
@@ -14,8 +16,15 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 
-OUT_CV_DIR = Path(__file__).resolve().parent / "product_outputs" / "tailored_cvs"
+ROOT = Path(__file__).resolve().parent
+OUT_CV_DIR = ROOT / "product_outputs" / "tailored_cvs"
+MANUAL_REVIEW_DIR = ROOT / "product_outputs" / "manual_review"
 OUT_CV_DIR.mkdir(parents=True, exist_ok=True)
+MANUAL_REVIEW_DIR.mkdir(parents=True, exist_ok=True)
+
+MANUAL_REVIEW_CSV = ROOT / "product_outputs" / "manual_review_queue.csv"
+MANUAL_REVIEW_MD = MANUAL_REVIEW_DIR / "manual_review.md"
+
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 ATS_DOMAINS = (
     "greenhouse.io",
@@ -90,7 +99,7 @@ def fetch_public_remote_jobs(limit_per_source: int = 50) -> list[dict[str, Any]]
     try:
         r = requests.get("https://remoteok.com/api", headers=headers, timeout=20)
         if r.ok:
-            for item in r.json()[1 : limit_per_source + 1]:
+            for item in r.json()[1: limit_per_source + 1]:
                 jobs.append({
                     "title": item.get("position", ""),
                     "company": item.get("company", ""),
@@ -210,7 +219,81 @@ def generate_tailored_pdf(job_id: str, job_title: str, company: str, summary: st
         Paragraph(strengths, body),
     ]
     doc.build(story)
+
+    meta_path = pdf_path.with_name(f"{pdf_path.stem}.meta.json")
+    meta_path.write_text(
+        json.dumps(
+            {
+                "job_id": job_id,
+                "job_title": job_title,
+                "company": company,
+                "summary": summary,
+                "candidate_name": name,
+                "email": os.getenv("EMAIL_USER", ""),
+                "github_url": profile.get("github_url", ""),
+                "portfolio_url": profile.get("portfolio_url", ""),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
     return pdf_path
+
+
+def _load_job_meta(pdf_path: Path) -> dict[str, Any]:
+    meta_path = pdf_path.with_name(f"{pdf_path.stem}.meta.json")
+    if not meta_path.exists():
+        return {}
+    try:
+        payload = json.loads(meta_path.read_text(encoding="utf-8"))
+        return payload if isinstance(payload, dict) else {}
+    except Exception:
+        return {}
+
+
+def _append_manual_review(
+    job_meta: dict[str, Any],
+    apply_url: str,
+    resume_url: str,
+    screenshot_path: Path,
+    reason: str,
+) -> None:
+    MANUAL_REVIEW_DIR.mkdir(parents=True, exist_ok=True)
+
+    row = {
+        "job_id": str(job_meta.get("job_id", "")),
+        "job_title": str(job_meta.get("job_title", "")),
+        "company": str(job_meta.get("company", "")),
+        "apply_url": apply_url,
+        "resume_url": resume_url,
+        "screenshot": str(screenshot_path),
+        "reason": reason,
+    }
+
+    csv_exists = MANUAL_REVIEW_CSV.exists()
+    with MANUAL_REVIEW_CSV.open("a", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(row.keys()))
+        if not csv_exists:
+            writer.writeheader()
+        writer.writerow(row)
+
+    if not MANUAL_REVIEW_MD.exists():
+        MANUAL_REVIEW_MD.write_text("# Manual Review Queue\n\n", encoding="utf-8")
+
+    title = row["job_title"] or "Untitled role"
+    company = row["company"] or "Unknown company"
+    markdown_line = (
+        f"- **{company} — {title}** | "
+        f"[continue application]({resume_url}) | "
+        f"[apply page]({apply_url}) | "
+        f"screenshot: `{screenshot_path}` | "
+        f"reason: `{reason}`\n"
+    )
+    with MANUAL_REVIEW_MD.open("a", encoding="utf-8") as f:
+        f.write(markdown_line)
+
+    print(f"[manual-review] {company} | {title} | continue={resume_url} | screenshot={screenshot_path}")
 
 
 def _has_visible_captcha(page) -> bool:
@@ -228,7 +311,12 @@ def _has_visible_captcha(page) -> bool:
     return False
 
 
-def apply_via_playwright(apply_url: str, pdf_path: Path, cover_letter: str, profile: dict[str, Any]) -> str:
+def apply_via_playwright(
+    apply_url: str,
+    pdf_path: Path,
+    cover_letter: str,
+    profile: dict[str, Any],
+) -> str:
     """Desteklenen ATS formlarını otomatik doldurur ve gönderir."""
     if not apply_url:
         return "skipped_no_url"
@@ -239,6 +327,9 @@ def apply_via_playwright(apply_url: str, pdf_path: Path, cover_letter: str, prof
         from playwright.sync_api import sync_playwright
     except ImportError:
         return "error_playwright_missing"
+
+    job_meta = _load_job_meta(pdf_path)
+    job_id = str(job_meta.get("job_id") or pdf_path.stem.replace("CV_", ""))
 
     full_name = profile.get("candidate_name", "Ilkay Yildiz")
     parts = full_name.split(" ", 1)
@@ -255,7 +346,20 @@ def apply_via_playwright(apply_url: str, pdf_path: Path, cover_letter: str, prof
             page.wait_for_timeout(1500)
 
             if _has_visible_captcha(page):
-                return "blocked_captcha"
+                resume_url = page.url or apply_url
+                screenshot_path = MANUAL_REVIEW_DIR / f"{job_id}_captcha.png"
+                try:
+                    page.screenshot(path=str(screenshot_path), full_page=True)
+                except Exception:
+                    pass
+                _append_manual_review(
+                    job_meta=job_meta,
+                    apply_url=apply_url,
+                    resume_url=resume_url,
+                    screenshot_path=screenshot_path,
+                    reason="captcha_detected",
+                )
+                return "manual_review_needed"
 
             # Form yoksa önce "Apply" / "Apply to Position" butonuna tıkla (Breezy, Recruitee, Ashby vb.)
             if page.locator('input[type="file"], input[type="email"]').count() == 0:
@@ -267,7 +371,20 @@ def apply_via_playwright(apply_url: str, pdf_path: Path, cover_letter: str, prof
                     page.wait_for_timeout(2000)
 
             if _has_visible_captcha(page):
-                return "blocked_captcha"
+                resume_url = page.url or apply_url
+                screenshot_path = MANUAL_REVIEW_DIR / f"{job_id}_captcha.png"
+                try:
+                    page.screenshot(path=str(screenshot_path), full_page=True)
+                except Exception:
+                    pass
+                _append_manual_review(
+                    job_meta=job_meta,
+                    apply_url=apply_url,
+                    resume_url=resume_url,
+                    screenshot_path=screenshot_path,
+                    reason="captcha_detected_after_click",
+                )
+                return "manual_review_needed"
 
             for sel, val in [
                 ('input[name*="first_name"], input[id*="first_name"]', first_name),
