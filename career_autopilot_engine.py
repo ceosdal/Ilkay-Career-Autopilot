@@ -229,6 +229,49 @@ def normalize_entry(entry: Any) -> str:
     return clean(entry)
 
 
+def profile_value(profile: Any, key: str, default: Any = None) -> Any:
+    if profile is None:
+        return default
+    if isinstance(profile, dict):
+        return profile.get(key, default)
+    if hasattr(profile, "keys"):
+        try:
+            return profile[key]
+        except Exception:
+            try:
+                return profile.get(key, default)
+            except Exception:
+                return default
+    try:
+        return getattr(profile, key)
+    except Exception:
+        return default
+
+
+def profile_list(profile: Any, key: str) -> list[Any]:
+    value = profile_value(profile, key, [])
+    if value is None:
+        return []
+    if isinstance(value, str):
+        parts = [clean(part) for part in re.split(r"[;,\n]+", value) if clean(part)]
+        return parts or ([clean(value)] if clean(value) else [])
+    if isinstance(value, (list, tuple, set)):
+        return [item for item in value if clean(item)]
+    if hasattr(value, "keys"):
+        try:
+            return [value[k] for k in value.keys() if clean(value[k])]
+        except Exception:
+            return [clean(value)] if clean(value) else []
+    return [value] if clean(value) else []
+
+
+def profile_skill_string(profile: Any, limit: int = 8) -> str:
+    skills = profile_list(profile, "skills")
+    if not skills:
+        return ""
+    return ", ".join(clean(skill) for skill in skills[:limit] if clean(skill))
+
+
 # ---------- profile / settings ----------
 
 def load_profile() -> dict[str, Any]:
@@ -394,130 +437,39 @@ def extract_apply_links(base_url: str, html: str) -> list[str]:
     base_domain = _site_domain(base_url)
     links: list[str] = []
     for a in soup.find_all("a", href=True):
-        href = a.get("href", "")
+        href = urljoin(base_url, a["href"])
+        href = href.split("#", 1)[0]
+        if not href.startswith("http"):
+            continue
+        if base_domain and _site_domain(href) not in {base_domain, f"www.{base_domain}"}:
+            continue
         text = clean(a.get_text(" ", strip=True)).lower()
-        if not href:
-            continue
-        if not any(k in href.lower() or k in text for k in ("apply", "careers", "jobs", "submit", "hire", "join")):
-            continue
-        abs_url = urljoin(base_url, href)
-        if _site_domain(abs_url) != base_domain:
-            continue
-        links.append(abs_url)
-    deduped: list[str] = []
+        if any(k in text for k in ("apply", "career", "jobs", "job", "submit", "application", "submit application")):
+            links.append(href)
     seen: set[str] = set()
+    unique_links: list[str] = []
     for link in links:
-        if link in seen:
-            continue
-        seen.add(link)
-        deduped.append(link)
-    return deduped[:3]
+        if link not in seen:
+            seen.add(link)
+            unique_links.append(link)
+    return unique_links[:8]
 
 
-def discover_jobs(profile: dict[str, Any], queries: dict[str, Any]) -> list[Job]:
-    session = requests.Session()
-    discovered: list[Job] = []
-    query_bank = queries.get("job_queries", [])[: int(queries.get("rules", {}).get("query_limit", 16))]
-    per_query = int(queries.get("rules", {}).get("max_results_per_query", 8))
+# ---------- scoring / ranking ----------
 
-    for q in query_bank:
-        if not q:
-            continue
-        try:
-            results = search_duckduckgo(session, q, per_query)
-        except Exception:
-            results = []
-        for result in results:
-            title = result.get("title", "")
-            url = result.get("url", "")
-            snippet = result.get("snippet", "")
-            text = f"{title} {snippet}"
-            discovered.append(
-                Job(
-                    job_id=hash_id(title, url, q),
-                    title=title or "Untitled role",
-                    company=guess_company(title, url),
-                    location=guess_location(text),
-                    remote=guess_remote(text) == "remote",
-                    currency=guess_currency(text, profile),
-                    source=result.get("search_url", "duckduckgo"),
-                    url=url,
-                    description=snippet,
-                    snippet=snippet,
-                    apply_url=url,
-                    contact_email=next(iter(extract_emails(text)), None),
-                )
-            )
-    return discovered
-
-
-def jobs_from_feed() -> list[Job]:
-    if not FEED_PATH.exists():
-        return []
-    raw = read_json(FEED_PATH, [])
-    jobs: list[Job] = []
-    if isinstance(raw, list):
-        for item in raw:
-            if not isinstance(item, dict):
-                continue
-            try:
-                jobs.append(Job(**item))
-            except TypeError:
-                jobs.append(
-                    Job(
-                        job_id=clean(item.get("job_id") or hash_id(str(item))),
-                        title=clean(item.get("title") or item.get("role") or "Untitled role"),
-                        company=clean(item.get("company") or item.get("org") or "Unknown Company"),
-                        location=clean(item.get("location") or ""),
-                        remote=bool(item.get("remote", True)),
-                        currency=item.get("currency"),
-                        salary_min=item.get("salary_min"),
-                        salary_max=item.get("salary_max"),
-                        contact_email=item.get("contact_email"),
-                        source=clean(item.get("source") or "feed"),
-                        url=item.get("url"),
-                        description=clean(item.get("description") or ""),
-                        snippet=clean(item.get("snippet") or item.get("description") or ""),
-                        apply_url=item.get("apply_url"),
-                    )
-                )
-    return jobs
-
-
-# ---------- scoring / text generation ----------
-
-def score_job(
-    job: Job,
-    profile: dict[str, Any],
-    blacklist: set[str] | None = None,
-    queries: dict[str, Any] | None = None,
-) -> int:
-    blacklist = blacklist or set()
-    queries = queries or {"rules": {}}
+def score_job(job: Job, profile: dict[str, Any], rules: dict[str, Any]) -> int:
     text = f"{job.title} {job.company} {job.location} {job.description} {job.snippet}".lower()
-    if any(word in text for word in blacklist):
-        return 0
-
-    rules = queries.get("rules", {}) if isinstance(queries, dict) else {}
-    require_remote = bool(profile.get("remote_only")) or bool(rules.get("require_remote", False))
-
-    if require_remote and not job.remote and not any(h in text for h in REMOTE_HINTS):
-        return 0
-
     score = 0
-    if job.remote or any(h in text for h in REMOTE_HINTS):
-        score += 30
-
-    if any(role.lower() in job.title.lower() for role in profile.get("target_roles", [])):
-        score += 20
-    else:
-        for role in profile.get("target_roles", []):
-            score += int(similarity(job.title, role) * 10)
-
-    for skill in profile.get("skills", []):
-        if skill and skill.lower() in text:
-            score += 4
-
+    if job.remote:
+        score += 25
+    if any(h in text for h in REMOTE_HINTS):
+        score += 15
+    if any(h in text for h in ("react", "typescript", "javascript", "automation", "ai", "product", "workflow")):
+        score += 15
+    if similarity(text, " ".join(profile.get("skills", []))) > 0.1:
+        score += 15
+    if any(role.lower() in text for role in profile.get("target_roles", [])):
+        score += 10
     if job.contact_email:
         score += 10
     if job.currency in profile.get("preferred_currencies", []):
@@ -534,8 +486,10 @@ def score_job(
 
 
 def build_salary_expectation(job: Job, profile: dict[str, Any]) -> str:
-    currency = job.currency or (profile.get("preferred_currencies") or ["USD"])[0]
-    prefs = profile.get("salary_preferences", {}).get(currency, {})
+    currencies = profile_list(profile, "preferred_currencies") or ["USD"]
+    currency = job.currency or clean(currencies[0] if currencies else "USD") or "USD"
+    salary_preferences = profile_value(profile, "salary_preferences", {})
+    prefs = salary_preferences.get(currency, {}) if isinstance(salary_preferences, dict) else {}
     target = prefs.get("target") or prefs.get("floor") or 3000
     return f"{target} {currency}"
 
@@ -552,10 +506,10 @@ def classify_reply(subject: str, body: str) -> str:
 
 
 def build_resume_variants(profile: dict[str, Any]) -> str:
-    name = profile.get("candidate_name", "Candidate")
-    skills = ", ".join(profile.get("skills", [])[:8])
-    portfolio = profile.get("portfolio_url", "")
-    github = profile.get("github_url", "")
+    name = profile_value(profile, "candidate_name", "Candidate")
+    skills = profile_skill_string(profile, limit=8)
+    portfolio = profile_value(profile, "portfolio_url", "")
+    github = profile_value(profile, "github_url", "")
     sections = [
         f"# Resume Variants for {name}",
         "",
@@ -579,7 +533,7 @@ def build_cover_letter(job: Job, profile: dict[str, Any]) -> str:
         f"I am excited to apply for {role}. My background combines software, automation, product, and growth work, "
         f"with a strong bias toward shipping quickly and learning fast. I focus on clear execution, remote collaboration, "
         f"and measurable outcomes.\n\n"
-        f"Best,\n{profile.get('candidate_name', 'İlkay Yıldız')}"
+        f"Best,\n{profile_value(profile, 'candidate_name', 'İlkay Yıldız')}"
     )
 
 
@@ -698,145 +652,3 @@ def build_followup_queue(applications: list[dict[str, Any]], days: int) -> list[
             continue
         if dt <= cutoff and row.get("status") != "sent":
             queue.append({
-                "job_id": row.get("job_id"),
-                "company": row.get("company"),
-                "title": row.get("title"),
-                "followup_reason": "no reply after wait period",
-                "followup_subject": f"Follow-up: {row.get('title', '')} at {row.get('company', '')}",
-            })
-    return queue
-
-
-# ---------- orchestration ----------
-
-def build_application_packet(job: Job, profile: dict[str, Any], score: int) -> dict[str, Any]:
-    return {
-        "job_id": job.job_id,
-        "company": job.company,
-        "title": job.title,
-        "location": job.location,
-        "remote": job.remote,
-        "currency": job.currency,
-        "score": score,
-        "contact_email": job.contact_email,
-        "url": job.url,
-        "apply_url": job.apply_url,
-        "salary_expectation": build_salary_expectation(job, profile),
-        "cover_letter": build_cover_letter(job, profile),
-        "salary_reply": build_salary_reply(job, profile),
-        "status": "queued_for_email_send" if job.contact_email else "queued_for_review",
-        "generated_at": iso(),
-    }
-
-
-def main() -> None:
-    profile = load_profile()
-    queries = load_queries()
-    blacklist = load_blacklist(queries)
-    applied_ids = load_applied()
-    memory = load_memory()
-
-    jobs = jobs_from_feed()
-    if not jobs:
-        jobs = discover_jobs(profile, queries)
-
-    write_json(FEED_PATH, [job.to_row() for job in jobs])
-
-    scored_jobs: list[tuple[int, Job]] = []
-    for job in jobs:
-        score = score_job(job, profile, blacklist=blacklist, queries=queries)
-        if score <= 0:
-            continue
-        if job.job_id in applied_ids:
-            continue
-        scored_jobs.append((score, job))
-
-    scored_jobs.sort(key=lambda x: x[0], reverse=True)
-
-    min_score = int(os.getenv("CAREER_MIN_SCORE", queries.get("rules", {}).get("min_score", 72)))
-    max_apply = int(os.getenv("CAREER_MAX_APPS_PER_RUN", queries.get("rules", {}).get("max_apply_per_run", 8)))
-    followup_days = int(os.getenv("CAREER_FOLLOWUP_DAYS", queries.get("rules", {}).get("followup_days", 5)))
-    auto_apply = os.getenv("CAREER_AUTO_APPLY", "1") == "1"
-    dry_run = os.getenv("CAREER_DRY_RUN", "0") == "1"
-
-    queue_rows: list[dict[str, Any]] = []
-    applications: list[dict[str, Any]] = []
-    reply_rows: list[dict[str, Any]] = []
-    applied_this_run: set[str] = set()
-
-    for score, job in scored_jobs:
-        queue_rows.append({**job.to_row(), "score": score})
-        packet = build_application_packet(job, profile, score)
-
-        if auto_apply and not dry_run and score >= min_score and job.contact_email and len(applications) < max_apply:
-            sent = send_email(job.contact_email, f"Application: {job.title}", f"{packet['cover_letter']}\n\nSalary expectation: {packet['salary_expectation']}")
-            packet["email_sent"] = sent
-            packet["status"] = "sent" if sent else "queued_for_email_send"
-            packet["applied_at"] = iso()
-            applications.append(packet)
-            applied_this_run.add(job.job_id)
-            if sent:
-                reply_rows.append({
-                    "job_id": job.job_id,
-                    "company": job.company,
-                    "title": job.title,
-                    "reply_kind": "salary",
-                    "reply_text": packet["salary_reply"],
-                })
-        else:
-            packet["status"] = "queued_for_review"
-            applications.append(packet)
-
-    inbox_events = scan_inbox()
-    reply_rows.extend(
-        {
-            "subject": item.get("subject", ""),
-            "sender": item.get("sender", ""),
-            "classification": item.get("classification", "received"),
-            "body": item.get("body", ""),
-        }
-        for item in inbox_events
-    )
-
-    followups = build_followup_queue(applications, followup_days)
-    brief = {
-        "generated_at": iso(),
-        "jobs_seen": len(jobs),
-        "jobs_scored": len(scored_jobs),
-        "queue_size": len(queue_rows),
-        "applications_ready": len(applications),
-        "applications_sent": sum(1 for a in applications if a.get("status") == "sent"),
-        "followups_ready": len(followups),
-        "inbox_events": len(inbox_events),
-        "auto_apply": auto_apply,
-        "dry_run": dry_run,
-    }
-    metrics = {
-        "generated_at": iso(),
-        "applied_ids": sorted(applied_this_run),
-        "reply_counts": {
-            "interview": sum(1 for r in inbox_events if r.get("classification") == "interview"),
-            "offer": sum(1 for r in inbox_events if r.get("classification") == "offer"),
-            "rejection": sum(1 for r in inbox_events if r.get("classification") == "rejection"),
-            "received": sum(1 for r in inbox_events if r.get("classification") == "received"),
-        },
-    }
-
-    write_json(PACKETS_PATH, applications)
-    write_json(BRIEF_JSON, brief)
-    write_json(METRICS_JSON, metrics)
-    write_json(APPLIED_PATH, {"generated_at": iso(), "applied_ids": sorted(set(applied_ids) | applied_this_run)})
-    write_json(MEMORY_PATH, {**memory, "last_run": iso(), "recent_jobs": queue_rows[:20], "recent_ids": [row.get("job_id") for row in queue_rows[:20]]})
-    write_text(BRIEF_MD, "# Career Brief\n\n" + "\n".join(f"- {k}: {v}" for k, v in brief.items()))
-    write_text(RESUME_MD, build_resume_variants(profile))
-    write_csv(QUEUE_CSV, queue_rows)
-    write_csv(APPLICATION_LOG, [{"job_id": a.get("job_id"), "company": a.get("company"), "title": a.get("title"), "score": a.get("score"), "status": a.get("status"), "applied_at": a.get("applied_at", "")} for a in applications])
-    write_csv(REPLY_LOG, [{"job_id": r.get("job_id", ""), "company": r.get("company", ""), "title": r.get("title", ""), "reply_kind": r.get("reply_kind", r.get("classification", "")), "reply_text": r.get("reply_text", r.get("body", ""))} for r in reply_rows])
-    write_csv(FOLLOWUP_CSV, followups)
-
-    save_applied(set(applied_ids) | applied_this_run)
-    save_memory({**memory, "last_run": iso(), "recent_jobs": queue_rows[:20], "recent_ids": [row.get("job_id") for row in queue_rows[:20]]})
-
-
-if __name__ == "__main__":
-    main()
