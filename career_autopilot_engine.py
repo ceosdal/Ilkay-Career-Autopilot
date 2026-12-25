@@ -156,6 +156,7 @@ class Job:
 
 
 # ---------- IO helpers ----------
+
 def now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -272,6 +273,7 @@ def profile_skill_string(profile: Any, limit: int = 8) -> str:
 
 
 # ---------- profile / settings ----------
+
 def load_profile() -> dict[str, Any]:
     profile = dict(DEFAULT_PROFILE)
     payload = read_json(PROFILE_PATH, {})
@@ -339,6 +341,7 @@ def save_memory(memory: dict[str, Any]) -> None:
 
 
 # ---------- web discovery ----------
+
 def _extract_result_url(href: str) -> str:
     if not href:
         return ""
@@ -453,8 +456,13 @@ def extract_apply_links(base_url: str, html: str) -> list[str]:
 
 
 # ---------- scoring / ranking ----------
-def score_job(job: Job, profile: dict[str, Any], rules: dict[str, Any]) -> int:
+def score_job(job: Job, profile: dict[str, Any], rules: dict[str, Any] | None = None, **kwargs: Any) -> int:
+    if rules is None:
+        rules = kwargs.get("queries", {}).get("rules", {}) if isinstance(kwargs.get("queries"), dict) else {}
+    blacklist = kwargs.get("blacklist", set())
     text = f"{job.title} {job.company} {job.location} {job.description} {job.snippet}".lower()
+    if any(token in text for token in blacklist):
+        return 0
     score = 0
     if job.remote:
         score += 25
@@ -618,60 +626,3 @@ def scan_inbox() -> list[dict[str, Any]]:
                 status, msg_data = mail.fetch(raw_id, "(RFC822)")
                 if status != "OK" or not msg_data:
                     continue
-                raw_msg = msg_data[0][1]
-                msg = message_from_bytes(raw_msg)
-                subject = decode_mime(msg.get("Subject", ""))
-                sender = decode_mime(msg.get("From", ""))
-                body = extract_email_body(msg)
-                results.append({
-                    "subject": subject,
-                    "sender": sender,
-                    "body": body,
-                    "classification": classify_reply(subject, body),
-                })
-    except Exception:
-        return []
-    return results
-
-
-def build_followup_queue(applications: list[dict[str, Any]], days: int) -> list[dict[str, Any]]:
-    cutoff = now() - timedelta(days=days)
-    queue: list[dict[str, Any]] = []
-    for row in applications:
-        applied_at = row.get("applied_at")
-        if not applied_at:
-            continue
-        try:
-            dt = datetime.fromisoformat(applied_at)
-        except Exception:
-            continue
-        if dt <= cutoff and row.get("status") != "sent":
-            queue.append({
-                "job_id": row.get("job_id", ""),
-                "company": row.get("company", ""),
-                "role": row.get("title", ""),
-                "applied_at": applied_at,
-                "followup_due": (dt + timedelta(days=days)).isoformat(),
-                "contact_email": row.get("contact_email", ""),
-                "source": row.get("source", ""),
-                "url": row.get("url", ""),
-            })
-    return queue
-
-
-def build_job_record(job: Job, score: int, profile: dict[str, Any]) -> dict[str, Any]:
-    return {
-        **job.to_row(),
-        "score": score,
-        "salary_expectation": build_salary_expectation(job, profile),
-    }
-
-
-def main() -> None:
-    profile = load_profile()
-    resume = build_resume_variants(profile)
-    write_text(RESUME_MD, resume)
-
-
-if __name__ == "__main__":
-    main()
