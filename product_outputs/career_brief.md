@@ -1,6 +1,6 @@
 # Career Brief
 
-- generated_at: 2026-12-25T00:16:04.180680+00:00
+- generated_at: 2026-12-25T00:31:15.816326+00:00
 - jobs_seen: 0
 - jobs_scored: 0
 - queue_size: 0
