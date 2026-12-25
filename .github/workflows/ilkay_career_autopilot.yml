@@ -84,6 +84,7 @@ jobs:
       - name: Kariyer metinlerini gelistir
         run: |
           python career_enhancer.py
+          python ilkay_whatsapp_digest.py
 
       - name: Ciktolari artifact olarak yukle
         uses: actions/upload-artifact@v4
@@ -99,3 +100,4 @@ jobs:
           git add product_outputs/ auto_apply_worker.py run_autopilot_v2.py career_profile.json requirements.txt .github/workflows/ilkay_career_autopilot.yml .env.example
           git diff --staged --quiet || git commit -m "chore: career autopilot refresh"
           git push origin HEAD:main
+
