@@ -170,6 +170,41 @@ LEVER_BOARDS = (
 )
 
 
+
+def fetch_trulyremotework_jobs(limit: int = 30) -> list[dict[str, Any]]:
+    import re
+    import requests
+    results: list[dict[str, Any]] = []
+    try:
+        headers = {"User-Agent": "Mozilla/5.0"}
+        resp = requests.get("https://trulyremotework.com/", headers=headers, timeout=20)
+        if resp.status_code != 200:
+            return results
+        html = resp.text
+        # Ilandaki dis basvuru veya detay linklerini yakala
+        links = re.findall(r'href="(https?://[^"]+)"', html)
+        seen = set()
+        ats_keywords = ("breezy.hr", "lever.co", "workable.com", "ashbyhq.com", "greenhouse.io", "trulyremotework.com/jobs")
+        for url in links:
+            if url in seen:
+                continue
+            low = url.lower()
+            if any(k in low for k in ats_keywords):
+                seen.add(url)
+                results.append({
+                    "id": f"trw_{abs(hash(url))}",
+                    "title": "Remote Role",
+                    "company": "TrulyRemoteWork",
+                    "url": url,
+                    "source": "trulyremotework",
+                    "location": "Remote",
+                })
+            if len(results) >= limit:
+                break
+    except Exception as exc:
+        print(f"[v2] trulyremotework fetch error: {exc}")
+    return results
+
 def fetch_direct_ats_jobs(limit_per_board: int = 15) -> list[dict[str, Any]]:
     import requests
     results: list[dict[str, Any]] = []
@@ -235,7 +270,11 @@ def main() -> None:
     max_apps = int(os.getenv("CAREER_MAX_APPS_PER_RUN", "100"))
     dry_run = os.getenv("CAREER_DRY_RUN", "0") == "1"
 
-    jobs = fetch_direct_ats_jobs(limit_per_board=25) + fetch_public_remote_jobs(limit_per_source=60)
+    jobs = (
+        fetch_direct_ats_jobs(limit_per_board=25)
+        + fetch_public_remote_jobs(limit_per_source=60)
+        + fetch_trulyremotework_jobs(limit=30)
+    )
     jobs = [j for j in jobs if str(j.get('source', '')).lower() != 'remoteok_api']
     print(f"[v2] API'lerden cekilen toplam ilan: {len(jobs)}")
 
