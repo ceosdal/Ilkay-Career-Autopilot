@@ -1,62 +1,23 @@
-İlkay — Günlük Uygun İş İlanları (25.12.2026)
-Tıklayıp doğrudan inceleyebilir / onaylayabilirsin:
+İlkay — Günlük Çeşitli Global Remote İş İlanları (25.12.2026)
+(Ruby Labs hariç · Şirket başına maks. 2 ilan)
 
-1) Anthropic — Anthropic Fellows Program, ML Systems & Reinforcement Learning (Remote)
-https://job-boards.greenhouse.io/anthropic/jobs/5183051008
-
-2) Vercel — Customer Support Engineer (Remote)
+1) Vercel — Customer Support Engineer (Remote)
 https://job-boards.greenhouse.io/vercel/jobs/6230763004
 
-3) Gitlab — Associate Backend Engineer (Remote)
+2) Gitlab — Associate Backend Engineer (Remote)
 https://job-boards.greenhouse.io/gitlab/jobs/8955474002
 
-4) Gitlab — Backend Engineer (Go), Primitives: Workflow Engine (Remote)
-https://job-boards.greenhouse.io/gitlab/jobs/8962191002
-
-5) Gitlab — Backend Engineer, Source Code: Repository Services (Ruby) (Remote)
-https://job-boards.greenhouse.io/gitlab/jobs/8912709002
-
-6) Gitlab — Backend Engineer, Source Code: Repository Services (Ruby) (Remote)
-https://job-boards.greenhouse.io/gitlab/jobs/8922427002
-
-7) Gitlab — Backend Engineer, Trusted Agentic Development (Remote)
+3) Gitlab — Backend Engineer, Trusted Agentic Development (Remote)
 https://job-boards.greenhouse.io/gitlab/jobs/8935315002
 
-8) Gitlab — Candidate Experience Specialist, Contractor (AMER) (Remote)
-https://job-boards.greenhouse.io/gitlab/jobs/8782471002
+4) Palantir — Backend Software Engineer - Data Connectors (Remote)
+https://jobs.lever.co/palantir/9aadca04-df88-4b46-95d8-c3b2628b30b0/apply
 
-9) Gitlab — Candidate Experience Specialist, Contractor (AUS) (Remote)
-https://job-boards.greenhouse.io/gitlab/jobs/8948002002
-
-10) Gitlab — Counsel, Senior Compliance Specialist (Remote)
-https://job-boards.greenhouse.io/gitlab/jobs/8981301002
-
-11) Gitlab — Customer Success Architect (Remote)
-https://job-boards.greenhouse.io/gitlab/jobs/8877426002
-
-12) Airtable — Customer Success Manager (Remote)
+5) Airtable — Customer Success Manager (Remote)
 https://job-boards.greenhouse.io/airtable/jobs/8936208002
 
-13) Anthropic — Anthropic Fellows Program, ML Systems & Reinforcement Learning (Remote)
+6) Palantir — Backend Software Engineer - Application Development (Remote)
+https://jobs.lever.co/palantir/10dfc8bc-99ad-4ca2-ab76-853cb90a92c2/apply
+
+7) Anthropic — Anthropic Fellows Program, ML Systems & Reinforcement Learning (Remote)
 https://job-boards.greenhouse.io/anthropic/jobs/5183051008
-
-14) Vercel — Customer Support Engineer (Remote)
-https://job-boards.greenhouse.io/vercel/jobs/6230763004
-
-15) Gitlab — Associate Backend Engineer (Remote)
-https://job-boards.greenhouse.io/gitlab/jobs/8955474002
-
-16) Gitlab — Backend Engineer (Go), Primitives: Workflow Engine (Remote)
-https://job-boards.greenhouse.io/gitlab/jobs/8962191002
-
-17) Gitlab — Backend Engineer, Source Code: Repository Services (Ruby) (Remote)
-https://job-boards.greenhouse.io/gitlab/jobs/8912709002
-
-18) Gitlab — Backend Engineer, Source Code: Repository Services (Ruby) (Remote)
-https://job-boards.greenhouse.io/gitlab/jobs/8922427002
-
-19) Gitlab — Backend Engineer, Trusted Agentic Development (Remote)
-https://job-boards.greenhouse.io/gitlab/jobs/8935315002
-
-20) Gitlab — Candidate Experience Specialist, Contractor (AMER) (Remote)
-https://job-boards.greenhouse.io/gitlab/jobs/8782471002

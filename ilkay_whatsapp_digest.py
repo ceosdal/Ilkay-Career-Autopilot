@@ -1,5 +1,6 @@
 ﻿import csv
 import json
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
@@ -7,6 +8,30 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "product_outputs"
 WA_PATH = OUT / "ilkay_gunluk_whatsapp.txt"
 ONAY_MD_PATH = OUT / "ilkay_onay_listesi.md"
+
+MAX_PER_COMPANY = 2
+MAX_WA_ITEMS = 25
+
+EXCLUDED_COMPANIES = (
+    "ruby labs", "rubylabs",
+)
+
+EXCLUDED_TERMS = (
+    "(amer)", "(aus)", "us only", "usa only", "canada only",
+    "counsel", "lawyer", "attorney", "compliance specialist",
+    "chief ", "vp ", "vice president", "director of",
+)
+
+BOOST_KEYWORDS = (
+    "ai", "llm", "agent", "automation", "python", "data",
+    "support engineer", "customer support", "solutions", "product",
+    "operations", "growth", "marketing", "analyst", "qa",
+    "evaluator", "trainer", "associate", "specialist", "engineer",
+)
+
+GLOBAL_HINTS = (
+    "worldwide", "anywhere", "global", "emea", "international", "remote",
+)
 
 
 def extract_list(raw) -> list[dict]:
@@ -44,12 +69,10 @@ def load_items() -> list[dict]:
 
 
 def pick_first(d: dict, keys: tuple[str, ...], default: str = "") -> str:
-    # Birebir anahtar eslesmesi
     for k in keys:
         v = d.get(k)
         if v not in (None, ""):
             return str(v).strip()
-    # Kucuk/buyuk harf duyarsiz eslesme
     lower_map = {str(k).strip().lower(): v for k, v in d.items() if k is not None}
     for k in keys:
         v = lower_map.get(k.lower())
@@ -58,78 +81,95 @@ def pick_first(d: dict, keys: tuple[str, ...], default: str = "") -> str:
     return default
 
 
+def is_allowed(company: str, title: str, url: str) -> bool:
+    c_low = company.lower()
+    t_low = title.lower()
+    u_low = url.lower()
+    if any(b in c_low or b in u_low for b in EXCLUDED_COMPANIES):
+        return False
+    if any(term in t_low for term in EXCLUDED_TERMS):
+        return False
+    return True
+
+
+def score_item(item: dict, company: str, title: str, loc: str) -> float:
+    base = 0.0
+    raw_s = pick_first(item, ("score", "match_score", "fit_score", "total_score", "priority"), "")
+    if raw_s:
+        try:
+            base = float(raw_s.replace("%", "").strip())
+        except Exception:
+            base = 0.0
+    blob = f"{company} {title} {loc}".lower()
+    for kw in BOOST_KEYWORDS:
+        if kw in blob:
+            base += 5
+    for hint in GLOBAL_HINTS:
+        if hint in blob:
+            base += 2
+    return base
+
+
 def main() -> None:
-    items = load_items()
+    raw_items = load_items()
+    cleaned = []
+    seen_urls = set()
 
-    def get_score(x: dict) -> float:
-        raw_s = pick_first(
-            x,
-            ("score", "match_score", "fit_score", "total_score", "priority", "rank_score"),
-            "",
-        )
-        if raw_s:
-            try:
-                return float(raw_s.replace("%", "").strip())
-            except Exception:
-                pass
-        return 0.0
+    for item in raw_items:
+        title = pick_first(item, ("title", "job_title", "role", "role_title", "position", "name"), "")
+        company = pick_first(item, ("company", "company_name", "organization", "employer"), "Şirket")
+        loc = pick_first(item, ("location", "job_location", "region", "country"), "Remote")
+        url = pick_first(item, ("apply_url", "url", "job_url", "link", "application_url"), "")
+        if not url or url in seen_urls:
+            continue
+        if not is_allowed(company, title, url):
+            continue
+        seen_urls.add(url)
+        cleaned.append({
+            "score": score_item(item, company, title, loc),
+            "company": company,
+            "title": title or "Remote Pozisyon",
+            "loc": loc,
+            "url": url,
+        })
 
-    items.sort(key=get_score, reverse=True)
+    cleaned.sort(key=lambda x: x["score"], reverse=True)
+
+    # Sirket basina en fazla MAX_PER_COMPANY ilan sec
+    diversified = []
+    company_counts: Counter[str] = Counter()
+    for entry in cleaned:
+        key = entry["company"].strip().lower()
+        if company_counts[key] >= MAX_PER_COMPANY:
+            continue
+        company_counts[key] += 1
+        diversified.append(entry)
+
     today = datetime.now().strftime("%d.%m.%Y")
-
     wa_lines = [
-        f"İlkay — Günlük Uygun İş İlanları ({today})",
-        "Tıklayıp doğrudan inceleyebilir / onaylayabilirsin:",
+        f"İlkay — Günlük Çeşitli Global Remote İş İlanları ({today})",
+        f"(Ruby Labs hariç · Şirket başına maks. {MAX_PER_COMPANY} ilan)",
         "",
     ]
     md_lines = [
-        f"# İlkay Yıldız — Başvuru Onay Listesi ({today})",
+        f"# İlkay Yıldız — Global Remote Başvuru Onay Listesi ({today})",
         "",
-        f"Toplam sıralanan ilan: **{len(items)}**",
+        f"Toplam farklı/çeşitli ilan: **{len(diversified)}** (toplam {len(company_counts)} farklı şirket · Ruby Labs hariç)",
         "",
-        "| Puan | Şirket | Pozisyon | Lokasyon | Başvuru Linki |",
-        "|---:|---|---|---|---|",
+        "| Şirket | Pozisyon | Lokasyon | Başvuru Linki |",
+        "|---|---|---|---|",
     ]
 
-    count_wa = 0
-    for item in items:
-        title = pick_first(
-            item,
-            ("title", "job_title", "role", "role_title", "position", "position_title", "name"),
-            "Pozisyon Belirtilmemiş",
-        )
-        company = pick_first(
-            item,
-            ("company", "company_name", "organization", "employer"),
-            "Şirket",
-        )
-        loc = pick_first(
-            item,
-            ("location", "job_location", "region", "country"),
-            "Remote",
-        )
-        url = pick_first(
-            item,
-            ("apply_url", "url", "job_url", "link", "application_url"),
-            "",
-        )
-        if not url:
-            continue
-
-        score = get_score(item)
-        score_str = f"{int(score)}" if score.is_integer() else f"{score:.1f}"
-        score_label = f"[{score_str} puan] " if score > 0 else ""
-
-        md_lines.append(f"| {score_str} | {company} | {title} | {loc} | [Başvur]({url}) |")
-        if count_wa < 20:
-            count_wa += 1
-            wa_lines.append(f"{count_wa}) {score_label}{company} — {title} ({loc})")
-            wa_lines.append(url)
+    for i, entry in enumerate(diversified, 1):
+        md_lines.append(f"| {entry['company']} | {entry['title']} | {entry['loc']} | [Başvur]({entry['url']}) |")
+        if i <= MAX_WA_ITEMS:
+            wa_lines.append(f"{i}) {entry['company']} — {entry['title']} ({entry['loc']})")
+            wa_lines.append(entry["url"])
             wa_lines.append("")
 
     WA_PATH.write_text("\n".join(wa_lines).strip() + "\n", encoding="utf-8")
     ONAY_MD_PATH.write_text("\n".join(md_lines).strip() + "\n", encoding="utf-8")
-    print(f"[ilkay_digest] wa={count_wa} md_total={len(items)}")
+    print(f"[ilkay_digest] diversified={len(diversified)} unique_companies={len(company_counts)} wa={min(len(diversified), MAX_WA_ITEMS)}")
 
 
 if __name__ == "__main__":
