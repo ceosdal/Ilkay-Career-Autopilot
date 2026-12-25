@@ -156,7 +156,6 @@ class Job:
 
 
 # ---------- IO helpers ----------
-
 def now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -273,7 +272,6 @@ def profile_skill_string(profile: Any, limit: int = 8) -> str:
 
 
 # ---------- profile / settings ----------
-
 def load_profile() -> dict[str, Any]:
     profile = dict(DEFAULT_PROFILE)
     payload = read_json(PROFILE_PATH, {})
@@ -341,7 +339,6 @@ def save_memory(memory: dict[str, Any]) -> None:
 
 
 # ---------- web discovery ----------
-
 def _extract_result_url(href: str) -> str:
     if not href:
         return ""
@@ -456,7 +453,6 @@ def extract_apply_links(base_url: str, html: str) -> list[str]:
 
 
 # ---------- scoring / ranking ----------
-
 def score_job(job: Job, profile: dict[str, Any], rules: dict[str, Any]) -> int:
     text = f"{job.title} {job.company} {job.location} {job.description} {job.snippet}".lower()
     score = 0
@@ -546,7 +542,6 @@ def build_salary_reply(job: Job, profile: dict[str, Any]) -> str:
 
 
 # ---------- mail / follow-up ----------
-
 def send_email(to_email: str, subject: str, body: str) -> bool:
     smtp_host = os.getenv("SMTP_HOST", "")
     smtp_port = int(os.getenv("SMTP_PORT", "587"))
@@ -652,3 +647,31 @@ def build_followup_queue(applications: list[dict[str, Any]], days: int) -> list[
             continue
         if dt <= cutoff and row.get("status") != "sent":
             queue.append({
+                "job_id": row.get("job_id", ""),
+                "company": row.get("company", ""),
+                "role": row.get("title", ""),
+                "applied_at": applied_at,
+                "followup_due": (dt + timedelta(days=days)).isoformat(),
+                "contact_email": row.get("contact_email", ""),
+                "source": row.get("source", ""),
+                "url": row.get("url", ""),
+            })
+    return queue
+
+
+def build_job_record(job: Job, score: int, profile: dict[str, Any]) -> dict[str, Any]:
+    return {
+        **job.to_row(),
+        "score": score,
+        "salary_expectation": build_salary_expectation(job, profile),
+    }
+
+
+def main() -> None:
+    profile = load_profile()
+    resume = build_resume_variants(profile)
+    write_text(RESUME_MD, resume)
+
+
+if __name__ == "__main__":
+    main()
