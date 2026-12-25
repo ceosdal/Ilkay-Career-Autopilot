@@ -1,11 +1,4 @@
-﻿"""İlkay Kariyer Otopilotu v2 çalıştırıcısı.
-
-Mevcut career_autopilot_engine.py çıktılarını bozmadan:
-1. Remotive, Arbeitnow ve RemoteOK API'lerinden taze remote ilanları çeker.
-2. Her ilan için Gemini (varsa) ile özet + ön yazı ve ReportLab ile gerçek PDF CV üretir.
-3. E-posta varsa PDF CV ekli SMTP mail atar; Greenhouse/Lever/Ashby ise Playwright ile form doldurur.
-4. Tüm sonuçları product_outputs/v2_application_log.csv ve v2_applied_ids.json dosyalarına kaydeder.
-"""
+﻿"""İlkay Kariyer Otopilotu v2 çalıştırıcısı."""
 
 from __future__ import annotations
 
@@ -24,6 +17,7 @@ from auto_apply_worker import (
     apply_via_playwright,
     fetch_public_remote_jobs,
     generate_tailored_pdf,
+    resolve_apply_target,
     tailor_summary_with_llm,
 )
 from career_autopilot_engine import load_blacklist, load_profile, load_queries
@@ -148,25 +142,27 @@ def main() -> None:
 
         title = (job.get("title") or "").strip()
         company = (job.get("company") or "").strip()
-        url = (job.get("apply_url") or job.get("url") or "").strip()
+        raw_url = (job.get("apply_url") or job.get("url") or "").strip()
         desc = (job.get("description") or "").strip()
         source = job.get("source", "api")
 
-        if not title or not url:
+        if not title or not raw_url:
             continue
 
-        job_id = make_job_id(title, company, url)
+        job_id = make_job_id(title, company, raw_url)
         if job_id in applied:
             continue
 
         if is_blacklisted(f"{title} {company} {desc}", blacklist):
             continue
 
+        # Gerçek ATS linkini veya mailto e-postasını çöz
+        resolved_url, mailto_email = resolve_apply_target(raw_url)
+        emails = EMAIL_RE.findall(desc)
+        contact_email = mailto_email or (emails[0].lower() if emails else "")
+
         summary, cover_letter = tailor_summary_with_llm(title, company, desc, profile)
         pdf_path = generate_tailored_pdf(job_id, title, company, summary, profile)
-
-        emails = EMAIL_RE.findall(desc)
-        contact_email = emails[0].lower() if emails else ""
 
         channel = "none"
         status = "skipped"
@@ -185,7 +181,7 @@ def main() -> None:
             status = "submitted_email" if ok else "error_smtp_send"
         else:
             channel = "ats_playwright"
-            status = apply_via_playwright(url, pdf_path, cover_letter, profile)
+            status = apply_via_playwright(resolved_url, pdf_path, cover_letter, profile)
 
         if status in ("submitted_email", "submitted_ats", "simulated"):
             applied.add(job_id)
@@ -198,7 +194,7 @@ def main() -> None:
             "source": source,
             "channel": channel,
             "status": status,
-            "apply_url": url,
+            "apply_url": resolved_url or raw_url,
             "contact_email": contact_email,
             "pdf_path": str(pdf_path.relative_to(ROOT)),
         })
