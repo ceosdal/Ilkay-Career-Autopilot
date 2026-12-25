@@ -1,23 +1,92 @@
-İlkay — Günlük Çeşitli Global Remote İş İlanları (25.12.2026)
-(Ruby Labs hariç · Şirket başına maks. 2 ilan)
+İlkay — 7/24 Global Remote İş Listesi (25.12.2026 23:06)
+Kaynak: Remotive · Jobicy · RemoteOK · Arbeitnow · v2 | Yeni: 30 | Ruby Labs hariç
 
-1) Vercel — Customer Support Engineer (Remote)
+1) [YENİ] Canonical — Associate Linux Support Engineer (Anywhere)
+https://jobicy.com/jobs/151014-associate-linux-support-engineer
+
+2) [YENİ] Lattice — Head of Product Marketing (Worldwide)
+https://remoteOK.com/remote-jobs/remote-head-of-product-marketing-lattice-1139492
+
+3) [YENİ] Language Services Associates — International Audio/Video Remote Spanish Interpreter (Anywhere)
+https://jobicy.com/jobs/155758-international-audio-video-remote-spanish-interpreter
+
+4) [YENİ] Language Services Associates — International Audio/Video Remote Toisan and Mandarin or Cantonese Interpreter (Anywhere)
+https://jobicy.com/jobs/155762-international-audio-video-remote-toisan-and-mandarin-or-cantonese-interpreter
+
+5) [YENİ] Canonical — Distributed Systems Testing Software Engineer, Python / Go (Anywhere)
+https://jobicy.com/jobs/151013-distributed-systems-testing-software-engineer-python-go
+
+6) [YENİ] Vercel — Customer Support Engineer (Remote)
 https://job-boards.greenhouse.io/vercel/jobs/6230763004
 
-2) Gitlab — Associate Backend Engineer (Remote)
+7) [YENİ] Orion Innovation — 206840 - Data Architect-Snr (Anywhere)
+https://jobicy.com/jobs/170902-206840-data-architect-snr
+
+8) [YENİ] Supabase — Product Lead - Infrastructure (Anywhere)
+https://jobicy.com/jobs/153453-product-lead-infrastructure
+
+9) [YENİ] Coalition Technologies — Remote Office Assistant (Worldwide)
+https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495
+
+10) [YENİ] Fluence International, Inc. — Full-Stack Developer (Worldwide)
+https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165
+
+11) [YENİ] Welo Global — Finnish Tech Linguistic Tester (Anywhere)
+https://jobicy.com/jobs/146757-finnish-tech-linguistic-tester
+
+12) [YENİ] Windranger Labs — Mantle Squad - Global (Anywhere)
+https://jobicy.com/jobs/153447-mantle-squad-global
+
+13) [YENİ] eBay — Tech Solutions Specialist (Europe)
+https://remoteOK.com/remote-jobs/remote-tech-solutions-specialist-ebay-1139418
+
+14) [YENİ] Kyra — Junior Campaign Manager, Influencer Marketing, CPG (Freelance, German Based) (Remote)
+https://www.arbeitnow.com/jobs/companies/kyra/remote-junior-campaign-manager-influencer-marketing-cpg-freelance-german-based-100307
+
+15) [YENİ] Gitlab — Associate Backend Engineer (Remote)
 https://job-boards.greenhouse.io/gitlab/jobs/8955474002
 
-3) Gitlab — Backend Engineer, Trusted Agentic Development (Remote)
-https://job-boards.greenhouse.io/gitlab/jobs/8935315002
+16) [YENİ] Gitlab — Backend Engineer (Go), Primitives: Workflow Engine (Remote)
+https://job-boards.greenhouse.io/gitlab/jobs/8962191002
 
-4) Palantir — Backend Software Engineer - Data Connectors (Remote)
-https://jobs.lever.co/palantir/9aadca04-df88-4b46-95d8-c3b2628b30b0/apply
-
-5) Airtable — Customer Success Manager (Remote)
+17) [YENİ] Airtable — Customer Success Manager (Remote)
 https://job-boards.greenhouse.io/airtable/jobs/8936208002
 
-6) Palantir — Backend Software Engineer - Application Development (Remote)
-https://jobs.lever.co/palantir/10dfc8bc-99ad-4ca2-ab76-853cb90a92c2/apply
+18) [YENİ] Palantir — Backend Software Engineer - Data Connectors (Remote)
+https://jobs.lever.co/palantir/9aadca04-df88-4b46-95d8-c3b2628b30b0/apply
 
-7) Anthropic — Anthropic Fellows Program, ML Systems & Reinforcement Learning (Remote)
-https://job-boards.greenhouse.io/anthropic/jobs/5183051008
+19) [YENİ] YNAB — Relentlessly Curious Payments Operations Specialist (USA)
+https://remotive.com/remote-jobs/finance/relentlessly-curious-payments-operations-specialist-2091220
+
+20) [YENİ] Credit Wellness, LLC — Inside Sales Contractor (Worldwide)
+https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540
+
+21) [YENİ] Unio Digital — Tier III Service Desk Engineer (Worldwide)
+https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045
+
+22) [YENİ] IAPWE — Freelance Writer (Worldwide)
+https://remotive.com/remote-jobs/writing/freelance-writer-1185979
+
+23) [YENİ] Coalition Technologies — Freelance Copywriter (Worldwide)
+https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306
+
+24) [YENİ] Superside — Account Director (Anywhere)
+https://jobicy.com/jobs/151032-account-director
+
+25) [YENİ] Superside — Conceptual Copywriter (Anywhere)
+https://jobicy.com/jobs/153612-conceptual-copywriter
+
+26) [YENİ] FirstPrinciples — Senior Engineering Manager (Anywhere)
+https://jobicy.com/jobs/170195-senior-engineering-manager-4
+
+27) [YENİ] Softgic — Atlassian Administrator 1726 (Anywhere)
+https://jobicy.com/jobs/146254-atlassian-administrator-1726
+
+28) [YENİ] Supabase — Software Engineer - Auth (Anywhere)
+https://jobicy.com/jobs/153449-software-engineer-auth
+
+29) [YENİ] Lattice — Creative Director (Worldwide)
+https://remoteOK.com/remote-jobs/remote-creative-director-lattice-1139491
+
+30) [YENİ] SailPoint — Sr. Sales Commission Analyst (North America)
+https://remoteOK.com/remote-jobs/remote-sr-sales-commission-analyst-sailpoint-1139473
