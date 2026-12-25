@@ -34,13 +34,13 @@ jobs:
 
       - name: Derleme kontrolu
         run: |
-          python -m compileall career_autopilot_engine.py career_enhancer.py auto_apply_worker.py
+          python -m compileall career_autopilot_engine.py career_enhancer.py auto_apply_worker.py run_autopilot_v2.py
 
       - name: Testleri calistir
         run: |
           pytest -q
 
-      - name: Kariyer motorunu calistir
+      - name: Kariyer motorunu calistir (v1)
         env:
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
           EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
@@ -61,6 +61,19 @@ jobs:
         run: |
           python career_autopilot_engine.py
 
+      - name: Gercek basvuru motorunu calistir (v2 API + PDF + Playwright)
+        env:
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CANDIDATE_PHONE: ${{ secrets.CANDIDATE_PHONE }}
+          CAREER_DRY_RUN: '0'
+          CAREER_MAX_APPS_PER_RUN: '100'
+        run: |
+          python run_autopilot_v2.py
+
       - name: Kariyer metinlerini gelistir
         run: |
           python career_enhancer.py
@@ -76,6 +89,6 @@ jobs:
         run: |
           git config user.name "Ilkay Career Bot"
           git config user.email "bot@ilkay-career-autopilot.local"
-          git add product_outputs/ auto_apply_worker.py requirements.txt .github/workflows/ilkay_career_autopilot.yml
-          git diff --staged --quiet || git commit -m "feat: add API discovery, tailored PDF CVs, and Playwright ATS auto-apply"
+          git add product_outputs/ auto_apply_worker.py run_autopilot_v2.py requirements.txt .github/workflows/ilkay_career_autopilot.yml
+          git diff --staged --quiet || git commit -m "chore: career autopilot v2 refresh"
           git push origin HEAD:main
