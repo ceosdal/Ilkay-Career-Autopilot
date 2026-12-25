@@ -1,49 +1,227 @@
 {
   "candidate_name": "İlkay Yıldız",
-  "location": "Türkiye / Europe-Istanbul",
-  "timezone_offset_hours": 3,
-  "remote_only": true,
-  "preferred_currencies": ["USD", "EUR"],
-  "salary_preferences": {
-    "USD": {"floor": 2500, "target": 3500, "ceiling": 5000},
-    "EUR": {"floor": 2200, "target": 3200, "ceiling": 4600}
-  },
-  "portfolio_url": "https://sites.google.com/view/ilkay-yildiz-portfolio/full-page-embed",
+  "candidate_name_ascii": "Ilkay Yildiz",
+  "email": "xilkayyildiz@gmail.com",
+  "phone": "+90 542 728 41 58",
+  "linkedin_url": "https://www.linkedin.com/in/ilkayyildizofficial/",
   "github_url": "https://github.com/ceosdal",
-  "linkedin_url": "",
+  "portfolio_url": "https://sites.google.com/view/ilkay-yildiz-portfolio/full-page-embed",
+  "location": "Istanbul, Turkey",
+  "city": "Istanbul",
+  "country": "Turkey",
+  "based_in": "Turkey",
+  "visa_sponsorship": "Yes",
+  "work_authorization": "Legally authorized to work in Turkey",
+  "previously_worked_here": "No",
+  "ever_interviewed_here": "No",
+  "ever_applied_here": "No",
+  "subject_to_employment_restrictions": "No",
+  "non_compete": "No",
+  "convicted": "No",
+  "education_level": "Associate",
+  "english_level": "Fluent / Professional / Advanced",
+  "heard_about_role_options": [
+    "LinkedIn",
+    "Company Website",
+    "Careers"
+  ],
+  "privacy_terms_options": [
+    "Acknowledge",
+    "Confirm",
+    "Agree",
+    "Yes"
+  ],
+  "remote_only": true,
   "availability": "open to full-time remote roles",
   "notice_period": "immediate",
   "language": "English improving; Turkish native",
+  "preferred_currencies": [
+    "USD",
+    "EUR"
+  ],
+  "salary_preferences": {
+    "USD": {
+      "floor": 2500,
+      "target": 3500,
+      "ceiling": 5000
+    },
+    "EUR": {
+      "floor": 2200,
+      "target": 3200,
+      "ceiling": 4600
+    }
+  },
   "target_roles": [
     "Frontend Engineer",
     "Full Stack Engineer",
     "Product Engineer",
     "Automation Engineer",
     "AI Automation Engineer",
-    "Growth Engineer"
+    "Growth Engineer",
+    "Junior Software Engineer",
+    "Data & Workflow Systems"
   ],
-  "skills": [
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "TypeScript",
-    "React",
-    "Git",
-    "GitHub",
-    "Figma",
-    "AI tools",
-    "PLC",
-    "TwinCAT",
-    "Arduino",
-    "CAD",
-    "automation",
-    "workflow design"
+  "headline": "Junior Software Engineer | Python | SQL | Web Development | Data & Workflow Systems",
+  "profile_summary": "Software- and data-focused builder with hands-on experience across Python, SQL, JavaScript, TypeScript, React, Node.js, and structured systems work. Built 100+ AI workflows across 1,000+ documents, reduced one recurring manual process from 2 hours to 7 minutes, and handled high-volume evaluation and research work with measurable accuracy. Enjoys programming, data-heavy problem solving, workflow automation, and turning ambiguous technical needs into clear, maintainable systems.",
+  "work_experience": [
+    {
+      "date": "Nov 2023 – Oct 2026",
+      "title": "Founder & Product Lead",
+      "company": "Velrix AI - AI Business Operating System / B2B SaaS",
+      "bullets": [
+        "Built and documented 100+ AI workflows automating classification, extraction, and retrieval across 1,000+ documents.",
+        "Reduced a recurring manual workflow from 2 hours to 7 minutes through workflow redesign and automation.",
+        "Designed reliable handoffs between AI-assisted and deterministic steps, cutting workflow friction and rework."
+      ]
+    },
+    {
+      "date": "Mar 2022 – Nov 2026",
+      "title": "Freelance Finance & Operations Support",
+      "company": "Freelance",
+      "bullets": [
+        "Reconciled invoices across 20–30 client accounts each month, keeping books accurate and current.",
+        "Streamlined financial tracking workflows, cutting manual reconciliation effort by 25+ hours per month.",
+        "Built standardized documentation and follow-up routines that keep records consistent across all accounts."
+      ]
+    },
+    {
+      "date": "Jul 2024 – Dec 2025",
+      "title": "Search Quality Analyst",
+      "company": "Yandex Search Rating",
+      "bullets": [
+        "Evaluated 400+ search results daily with 95% accuracy against strict QA guidelines.",
+        "Investigated ambiguous datasets and edge cases, validating relevance and quality for borderline results.",
+        "Maintained structured documentation that kept evaluation decisions consistent across the team."
+      ]
+    },
+    {
+      "date": "Jul 2025 – Aug 2025",
+      "title": "Business Development / GTM Research Intern",
+      "company": "TNC Group",
+      "bullets": [
+        "Analyzed 50+ companies across 20+ industries through structured market and competitor research.",
+        "Synthesized large information sources into concise, decision-ready business insights."
+      ]
+    },
+    {
+      "date": "Sep 2023 – Jun 2025",
+      "title": "Founder & GTM Lead",
+      "company": "Velrix Media",
+      "bullets": [
+        "Led digital operations for 100+ business clients, running campaigns and deliverables on schedule across every account.",
+        "Built standardized documentation and reusable workflow templates, cutting rework and keeping project tracking consistent.",
+        "Streamlined client communication with repeatable frameworks adopted across 100+ accounts, improving on-time delivery."
+      ]
+    },
+    {
+      "date": "Nov 2023 – Feb 2024",
+      "title": "University Laboratory Assistant",
+      "company": "Istanbul Gedik University",
+      "bullets": [
+        "Coordinated laboratory sessions for 100+ students, keeping procedures accurate and safety compliant.",
+        "Operated and maintained 20+ laboratory devices with organized technical documentation, minimizing equipment downtime."
+      ]
+    }
   ],
+  "education": [
+    {
+      "date": "Sep 2022 – Feb 2026",
+      "title": "Associate Degree in Mechatronics",
+      "company": "Istanbul Gedik University · Istanbul",
+      "bullets": [
+        "Specialization in robotics and industrial automation",
+        "Control systems and embedded systems work"
+      ]
+    },
+    {
+      "date": "Sep 2017 – Jun 2021",
+      "title": "High School Diploma",
+      "company": "Mathematics & Science Track, Fevzi Cakmak Anatolian High School",
+      "bullets": []
+    }
+  ],
+  "skills": {
+    "Programming & Web": [
+      "Python",
+      "SQL",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Node.js",
+      "HTML",
+      "CSS"
+    ],
+    "Data & Systems": [
+      "PostgreSQL",
+      "MongoDB",
+      "Document Intelligence",
+      "Retrieval Systems",
+      "Structured Outputs",
+      "Human Review"
+    ],
+    "Engineering Habits": [
+      "Git",
+      "GitHub",
+      "Debugging",
+      "Problem-Solving",
+      "Documentation",
+      "Process Improvement"
+    ],
+    "Research & Execution": [
+      "Market Research",
+      "Competitor Research",
+      "Synthesis",
+      "Task Breakdown",
+      "Deadlines"
+    ],
+    "Collaboration": [
+      "Client Communication",
+      "Operations Support",
+      "Follow-Up Routines",
+      "Clear Writing"
+    ]
+  },
+  "selected_projects": [
+    {
+      "date": "Present",
+      "title": "AI Workflow Automation Platform",
+      "bullets": [
+        "Built intelligent workflows for document ingestion, classification, extraction, summarization, indexing, and retrieval."
+      ]
+    },
+    {
+      "date": "Present",
+      "title": "Data Processing & Structured Information Systems",
+      "bullets": [
+        "Designed structured workflows for handling large document collections and reusable datasets."
+      ]
+    },
+    {
+      "date": "Present",
+      "title": "Front-End and Back-End Product Development",
+      "bullets": [
+        "Built web applications and workflow interfaces using HTML, CSS, JavaScript, TypeScript, React, Node.js, and Python."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "K■vanç Mutlu",
+      "title": "Technical Reference",
+      "contact": "kivancmutlu@yandex.com"
+    }
+  ],
+  "additional_information": [
+    "References available upon request.",
+    "Strong ownership mindset, documentation discipline, and ability to work across ambiguous systems.",
+    "Comfortable with unfamiliar codebases, debugging issues, and building reliable workflows with measurable outcomes."
+  ],
+  "bio": "Founder of Velrix AI and Velrix Media. Mechatronics background with software, automation, product, and growth experience. Strong remote contributor for engineering and automation-heavy roles.",
+  "summary": "Software- and data-focused builder with hands-on experience across Python, SQL, JavaScript, TypeScript, React, Node.js, and structured systems work.",
   "strengths": [
     "builds and ships systems quickly",
     "strong product thinking around operations and growth",
     "comfortable with automation, integrations, and iterative delivery",
     "wants a positive remote environment with room to improve English"
-  ],
-  "bio": "Founder of Velrix AI and Velrix Media. Mechatronics background with software, automation, product, and growth experience. Strong remote contributor for engineering and automation-heavy roles."
+  ]
 }
