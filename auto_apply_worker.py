@@ -213,6 +213,21 @@ def generate_tailored_pdf(job_id: str, job_title: str, company: str, summary: st
     return pdf_path
 
 
+def _has_visible_captcha(page) -> bool:
+    """Sadece ekranda gercekten gorunur bir captcha challenge/iframe varsa True doner."""
+    try:
+        sel = 'iframe[src*="recaptcha" i], iframe[src*="hcaptcha" i], iframe[src*="turnstile" i], .g-recaptcha:visible, .h-captcha:visible'
+        loc = page.locator(sel)
+        for i in range(min(loc.count(), 5)):
+            el = loc.nth(i)
+            box = el.bounding_box()
+            if box and box["width"] > 100 and box["height"] > 40:
+                return True
+    except Exception:
+        pass
+    return False
+
+
 def apply_via_playwright(apply_url: str, pdf_path: Path, cover_letter: str, profile: dict[str, Any]) -> str:
     """Desteklenen ATS formlarını otomatik doldurur ve gönderir."""
     if not apply_url:
@@ -239,8 +254,7 @@ def apply_via_playwright(apply_url: str, pdf_path: Path, cover_letter: str, prof
             page.goto(apply_url, timeout=30000, wait_until="domcontentloaded")
             page.wait_for_timeout(1500)
 
-            content = page.content().lower()
-            if "captcha" in content or "hcaptcha" in content or "recaptcha" in content:
+            if _has_visible_captcha(page):
                 return "blocked_captcha"
 
             # Form yoksa önce "Apply" / "Apply to Position" butonuna tıkla (Breezy, Recruitee, Ashby vb.)
@@ -252,8 +266,7 @@ def apply_via_playwright(apply_url: str, pdf_path: Path, cover_letter: str, prof
                     apply_btn.click()
                     page.wait_for_timeout(2000)
 
-            content = page.content().lower()
-            if "captcha" in content or "hcaptcha" in content or "recaptcha" in content:
+            if _has_visible_captcha(page):
                 return "blocked_captcha"
 
             for sel, val in [
