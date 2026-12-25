@@ -342,7 +342,7 @@ def apply_via_playwright(
         browser = p.chromium.launch(headless=True)
         page = browser.new_page()
         try:
-            url_lower = url.lower()
+            url_lower = apply_url.lower()
             if '/hiring-process' in url_lower or url_lower.rstrip('/').endswith('.recruitee.com'):
                 return 'skipped_non_form_url'
             page.goto(apply_url, timeout=60000, wait_until="domcontentloaded")
