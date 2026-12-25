@@ -55,13 +55,9 @@ TARGET_RE = re.compile("|".join(TARGET_PATTERNS), re.IGNORECASE)
 EXCLUDED_TITLE_PATTERNS = (
     "(h/f)", "h/f", "f/h", "(f/h)", "(m/w/d)", "m/w/d",
     "french", "italian", "german", "dutch", "spanish",
-    "responsable", "commercial", "medical", "obst?trique",
+    "responsable", "commercial", "medical", "obstetrique", "obst?trique",
     "nurse", "doctor", "dentist", "driver", "warehouse", "cleaner", "cook", "chef",
-)", "h/f", "f/h", "(f/h)", "(m/w/d)", "m/w/d",
-    "french", "italian", "german", "dutch", "spanish",
-    "responsable", "commercial", "medical", "obstétrique",
 )
-
 
 def make_job_id(title: str, company: str, url: str) -> str:
     raw = f"{title.strip().lower()}|{company.strip().lower()}|{url.strip().lower()}"
