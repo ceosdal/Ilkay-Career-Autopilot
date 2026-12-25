@@ -10,11 +10,12 @@ permissions:
 
 concurrency:
   group: ilkay-career-autopilot
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   run-career:
     runs-on: ubuntu-latest
+    timeout-minutes: 55
     steps:
       - name: Repo cek
         uses: actions/checkout@v4
@@ -40,7 +41,7 @@ jobs:
         run: |
           pytest -q
 
-      - name: Kariyer motorunu calistir (v1)
+      - name: Kariyer motorunu calistir (v1 dry-run)
         env:
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
           EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
@@ -52,8 +53,8 @@ jobs:
           IMAP_PASS: ${{ secrets.IMAP_PASS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CANDIDATE_PHONE: ${{ secrets.CANDIDATE_PHONE }}
-          CAREER_AUTO_APPLY: '1'
-          CAREER_DRY_RUN: '0'
+          CAREER_AUTO_APPLY: '0'
+          CAREER_DRY_RUN: '1'
           CAREER_MIN_SCORE: '60'
           CAREER_MAX_APPS_PER_RUN: '100'
           CAREER_REQUIRE_REMOTE: '1'
@@ -67,10 +68,16 @@ jobs:
           EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          IMAP_HOST: ${{ secrets.IMAP_HOST }}
+          IMAP_PORT: ${{ secrets.IMAP_PORT }}
+          IMAP_USER: ${{ secrets.IMAP_USER }}
+          IMAP_PASS: ${{ secrets.IMAP_PASS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CANDIDATE_PHONE: ${{ secrets.CANDIDATE_PHONE }}
           CAREER_DRY_RUN: '0'
           CAREER_MAX_APPS_PER_RUN: '100'
+          HEADLESS: '1'
+          EMAIL_OTP_TIMEOUT_SECS: '180'
         run: |
           python run_autopilot_v2.py
 
@@ -89,6 +96,6 @@ jobs:
         run: |
           git config user.name "Ilkay Career Bot"
           git config user.email "bot@ilkay-career-autopilot.local"
-          git add product_outputs/ auto_apply_worker.py run_autopilot_v2.py requirements.txt .github/workflows/ilkay_career_autopilot.yml
-          git diff --staged --quiet || git commit -m "chore: career autopilot v2 refresh"
+          git add product_outputs/ auto_apply_worker.py run_autopilot_v2.py career_profile.json requirements.txt .github/workflows/ilkay_career_autopilot.yml .env.example
+          git diff --staged --quiet || git commit -m "chore: career autopilot refresh"
           git push origin HEAD:main
