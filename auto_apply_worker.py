@@ -28,8 +28,16 @@ ATS_DOMAINS = (
     "personio.de",
     "personio.com",
     "teamtailor.com",
-    "join.com",
+    "bamboohr.com",
+    "pinpointhq.com",
     "applytojob.com",
+    "jazzhr.com",
+    "jobvite.com",
+    "myworkdayjobs.com",
+    "icims.com",
+    "rippling.com",
+    "dover.com",
+    "gem.com",
 )
 
 
