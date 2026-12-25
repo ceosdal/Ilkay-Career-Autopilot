@@ -235,7 +235,8 @@ def main() -> None:
     max_apps = int(os.getenv("CAREER_MAX_APPS_PER_RUN", "100"))
     dry_run = os.getenv("CAREER_DRY_RUN", "0") == "1"
 
-    jobs = fetch_direct_ats_jobs(limit_per_board=20) + fetch_public_remote_jobs(limit_per_source=60)
+    jobs = fetch_direct_ats_jobs(limit_per_board=25) + fetch_public_remote_jobs(limit_per_source=60)
+    jobs = [j for j in jobs if str(j.get('source', '')).lower() != 'remoteok_api']
     print(f"[v2] API'lerden cekilen toplam ilan: {len(jobs)}")
 
     logs: list[dict[str, Any]] = []
