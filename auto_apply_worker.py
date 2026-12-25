@@ -17,13 +17,26 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 OUT_CV_DIR = Path(__file__).resolve().parent / "product_outputs" / "tailored_cvs"
 OUT_CV_DIR.mkdir(parents=True, exist_ok=True)
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-ATS_DOMAINS = ("greenhouse.io", "lever.co", "ashbyhq.com", "workable.com", "breezy.hr", "recruitee.com")
+ATS_DOMAINS = (
+    "greenhouse.io",
+    "lever.co",
+    "ashbyhq.com",
+    "workable.com",
+    "breezy.hr",
+    "recruitee.com",
+    "smartrecruiters.com",
+    "personio.de",
+    "personio.com",
+    "teamtailor.com",
+    "join.com",
+    "applytojob.com",
+)
 
 
 def fetch_public_remote_jobs(limit_per_source: int = 50) -> list[dict[str, Any]]:
     """Ücretsiz ve açık JSON API'lerinden gerçek remote ilanları çeker."""
     jobs: list[dict[str, Any]] = []
-    headers = {"User-Agent": "IlkayCareerAutopilot/2.1"}
+    headers = {"User-Agent": "IlkayCareerAutopilot/2.2"}
 
     # 1. Remotive API
     try:
@@ -94,7 +107,7 @@ def resolve_apply_target(url: str) -> tuple[str, str]:
     if any(d in low_url for d in ATS_DOMAINS):
         return url, ""
 
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; IlkayCareerAutopilot/2.1)"}
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; IlkayCareerAutopilot/2.2)"}
     try:
         r = requests.get(url, headers=headers, timeout=15, allow_redirects=True)
         final_url = r.url or url
@@ -102,8 +115,10 @@ def resolve_apply_target(url: str) -> tuple[str, str]:
             return final_url, ""
 
         soup = BeautifulSoup(r.text, "html.parser")
+        candidates: list[str] = []
         for a in soup.find_all("a", href=True):
             href = a["href"].strip()
+            text = (a.get_text(" ", strip=True) or "").lower()
             if href.lower().startswith("mailto:"):
                 mail = href[7:].split("?")[0].strip()
                 if EMAIL_RE.match(mail):
@@ -111,6 +126,14 @@ def resolve_apply_target(url: str) -> tuple[str, str]:
             abs_href = urljoin(final_url, href)
             if any(d in abs_href.lower() for d in ATS_DOMAINS):
                 return abs_href, ""
+            if "apply" in text and abs_href.startswith("http") and abs_href != final_url:
+                candidates.append(abs_href)
+
+        # İlk Apply linkini bir kez daha takip et
+        if candidates:
+            r2 = requests.get(candidates[0], headers=headers, timeout=12, allow_redirects=True)
+            if any(d in (r2.url or "").lower() for d in ATS_DOMAINS):
+                return r2.url, ""
     except Exception:
         pass
     return url, ""
@@ -206,6 +229,21 @@ def apply_via_playwright(apply_url: str, pdf_path: Path, cover_letter: str, prof
         page = browser.new_page()
         try:
             page.goto(apply_url, timeout=30000, wait_until="domcontentloaded")
+            page.wait_for_timeout(1500)
+
+            content = page.content().lower()
+            if "captcha" in content or "hcaptcha" in content or "recaptcha" in content:
+                return "blocked_captcha"
+
+            # Form yoksa önce "Apply" / "Apply to Position" butonuna tıkla (Breezy, Recruitee, Ashby vb.)
+            if page.locator('input[type="file"], input[type="email"]').count() == 0:
+                apply_btn = page.locator(
+                    'a:has-text("Apply"), button:has-text("Apply"), a:has-text("Apply to Position")'
+                ).first
+                if apply_btn.count() > 0:
+                    apply_btn.click()
+                    page.wait_for_timeout(2000)
+
             content = page.content().lower()
             if "captcha" in content or "hcaptcha" in content or "recaptcha" in content:
                 return "blocked_captcha"
@@ -213,7 +251,7 @@ def apply_via_playwright(apply_url: str, pdf_path: Path, cover_letter: str, prof
             for sel, val in [
                 ('input[name*="first_name"], input[id*="first_name"]', first_name),
                 ('input[name*="last_name"], input[id*="last_name"]', last_name),
-                ('input[name="name"]', full_name),
+                ('input[name="name"], input[placeholder*="Full name" i]', full_name),
                 ('input[type="email"], input[name*="email"]', email),
                 ('input[type="tel"], input[name*="phone"]', phone),
             ]:
@@ -225,11 +263,13 @@ def apply_via_playwright(apply_url: str, pdf_path: Path, cover_letter: str, prof
             if file_input.count() > 0 and pdf_path.exists():
                 file_input.set_input_files(str(pdf_path))
 
-            textarea = page.locator('textarea[name*="cover"], textarea[id*="cover"]').first
+            textarea = page.locator('textarea[name*="cover"], textarea[id*="cover"], textarea').first
             if textarea.count() > 0:
                 textarea.fill(cover_letter)
 
-            submit_btn = page.locator('button[type="submit"], input[type="submit"]').first
+            submit_btn = page.locator(
+                'button[type="submit"], input[type="submit"], button:has-text("Submit Application"), button:has-text("Submit")'
+            ).first
             if submit_btn.count() > 0:
                 submit_btn.click()
                 page.wait_for_timeout(3000)
