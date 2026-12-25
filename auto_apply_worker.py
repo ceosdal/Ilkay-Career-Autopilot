@@ -289,7 +289,7 @@ def apply_via_playwright(apply_url: str, pdf_path: Path, cover_letter: str, prof
                 textarea.fill(cover_letter)
 
             submit_btn = page.locator(
-                'button[type="submit"], input[type="submit"], button:has-text("Submit Application"), button:has-text("Submit")'
+                'button[type="submit"], input[type="submit"], button:has-text("Submit Application"), button:has-text("Submit application"), button:has-text("Submit my application"), button:has-text("Send Application"), button:has-text("Apply Now"), button:has-text("Submit"), a:has-text("Submit Application")'
             ).first
             if submit_btn.count() > 0:
                 submit_btn.click()
