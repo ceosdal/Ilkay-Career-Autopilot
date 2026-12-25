@@ -6,20 +6,24 @@ import os
 import re
 from pathlib import Path
 from typing import Any
+from urllib.parse import urljoin
 
 import requests
+from bs4 import BeautifulSoup
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 
 OUT_CV_DIR = Path(__file__).resolve().parent / "product_outputs" / "tailored_cvs"
 OUT_CV_DIR.mkdir(parents=True, exist_ok=True)
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+ATS_DOMAINS = ("greenhouse.io", "lever.co", "ashbyhq.com", "workable.com", "breezy.hr", "recruitee.com")
 
 
 def fetch_public_remote_jobs(limit_per_source: int = 50) -> list[dict[str, Any]]:
-    """DuckDuckGo dışında ücretsiz ve açık JSON API'lerinden gerçek remote ilanları çeker."""
+    """Ücretsiz ve açık JSON API'lerinden gerçek remote ilanları çeker."""
     jobs: list[dict[str, Any]] = []
-    headers = {"User-Agent": "IlkayCareerAutopilot/2.0"}
+    headers = {"User-Agent": "IlkayCareerAutopilot/2.1"}
 
     # 1. Remotive API
     try:
@@ -80,6 +84,36 @@ def fetch_public_remote_jobs(limit_per_source: int = 50) -> list[dict[str, Any]]
         pass
 
     return jobs
+
+
+def resolve_apply_target(url: str) -> tuple[str, str]:
+    """İlan sayfasına gidip gerçek ATS linkini veya e-posta adresini bulur."""
+    if not url:
+        return "", ""
+    low_url = url.lower()
+    if any(d in low_url for d in ATS_DOMAINS):
+        return url, ""
+
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; IlkayCareerAutopilot/2.1)"}
+    try:
+        r = requests.get(url, headers=headers, timeout=15, allow_redirects=True)
+        final_url = r.url or url
+        if any(d in final_url.lower() for d in ATS_DOMAINS):
+            return final_url, ""
+
+        soup = BeautifulSoup(r.text, "html.parser")
+        for a in soup.find_all("a", href=True):
+            href = a["href"].strip()
+            if href.lower().startswith("mailto:"):
+                mail = href[7:].split("?")[0].strip()
+                if EMAIL_RE.match(mail):
+                    return final_url, mail
+            abs_href = urljoin(final_url, href)
+            if any(d in abs_href.lower() for d in ATS_DOMAINS):
+                return abs_href, ""
+    except Exception:
+        pass
+    return url, ""
 
 
 def tailor_summary_with_llm(job_title: str, company: str, jd: str, profile: dict[str, Any]) -> tuple[str, str]:
@@ -149,11 +183,10 @@ def generate_tailored_pdf(job_id: str, job_title: str, company: str, summary: st
 
 
 def apply_via_playwright(apply_url: str, pdf_path: Path, cover_letter: str, profile: dict[str, Any]) -> str:
-    """Greenhouse / Lever / Ashby gibi desteklenen ATS formlarını otomatik doldurur."""
+    """Desteklenen ATS formlarını otomatik doldurur ve gönderir."""
     if not apply_url:
         return "skipped_no_url"
-    supported = any(d in apply_url.lower() for d in ("greenhouse.io", "lever.co", "ashbyhq.com"))
-    if not supported:
+    if not any(d in apply_url.lower() for d in ATS_DOMAINS):
         return "queued_manual_portal"
 
     try:
