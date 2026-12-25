@@ -1,4 +1,8 @@
-﻿"""İlkay Kariyer Otopilotu v2 çalıştırıcısı."""
+"""Ilkay Career Autopilot v2 runner.
+
+This runner discovers jobs, deduplicates by canonical URL and job fingerprint,
+creates tailored PDFs, and submits via email or ATS Playwright.
+"""
 
 from __future__ import annotations
 
@@ -13,8 +17,11 @@ from email.message import EmailMessage
 from pathlib import Path
 from typing import Any
 
+import requests
+
 from auto_apply_worker import (
     apply_via_playwright,
+    canonicalize_url,
     fetch_public_remote_jobs,
     generate_tailored_pdf,
     resolve_apply_target,
@@ -26,30 +33,28 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "product_outputs"
 OUT.mkdir(parents=True, exist_ok=True)
 
-APPLIED_V2_PATH = OUT / "v2_applied_ids.json"
-LOG_V2_PATH = OUT / "v2_application_log.csv"
+APPLIED_PATH = OUT / "applied_urls.json"
+LOG_PATH = OUT / "v2_application_log.csv"
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
-# Sadece hedef rollerle eşleşen ilanlara başvur
 TARGET_PATTERNS = (
     # AI & Data
-    r"ai", r"artificial intelligence", r"ml", r"machine learning", r"llm",
+    r"\bai\b", r"artificial intelligence", r"\bml\b", r"machine learning", r"\bllm\b",
     r"genai", r"generative ai", r"prompt engineer", r"data", r"analytics", r"analyst",
-    r"bi", r"business intelligence", r"research", r"annotation", r"evaluator", r"rater",
+    r"\bbi\b", r"business intelligence", r"research", r"annotation", r"evaluator", r"rater",
     # Automation / Workflow / No-Code
-    r"automation", r"automate", r"workflow", r"rpa", r"n8n", r"zapier", r"make\.com",
+    r"automation", r"automate", r"workflow", r"\brpa\b", r"n8n", r"zapier", r"make\.com",
     r"no-code", r"nocode", r"low-code", r"lowcode", r"process", r"integration", r"api",
     # Software & Technical
     r"python", r"software", r"developer", r"engineer", r"engineering", r"backend",
-    r"frontend", r"full[ -]?stack", r"devops", r"cloud", r"qa", r"quality assurance",
+    r"frontend", r"full[ -]?stack", r"devops", r"cloud", r"\bqa\b", r"quality assurance",
     r"test", r"technical", r"web", r"app", r"mobile", r"bot",
     # Product / Ops / Solutions / Growth
-    r"product", r"operations", r"ops", r"revops", r"solutions", r"implementation",
+    r"product", r"operations", r"\bops\b", r"revops", r"solutions", r"implementation",
     r"onboarding", r"support engineer", r"technical support", r"customer success",
     r"account manager", r"specialist", r"coordinator", r"consultant", r"growth",
     r"marketing automation", r"crm", r"digital transformation", r"it ", r"systems",
 )
-
 TARGET_RE = re.compile("|".join(TARGET_PATTERNS), re.IGNORECASE)
 
 EXCLUDED_TITLE_PATTERNS = (
@@ -59,34 +64,89 @@ EXCLUDED_TITLE_PATTERNS = (
     "nurse", "doctor", "dentist", "driver", "warehouse", "cleaner", "cook", "chef",
 )
 
+GREENHOUSE_BOARDS = (
+    "anthropic", "openai", "scaleai", "vercel", "supabase", "zapier", "n8n",
+    "retellai", "replit", "figma", "notion", "stripe", "datadog", "cloudflare",
+    "gitlab", "airtable", "linear", "posthog", "raycast", "cohere",
+)
+LEVER_BOARDS = (
+    "palantir", "mistral", "netlify", "plaid", "benchling",
+    "webflow", "postman", "retool", "scale", "shieldai",
+)
+
+
+def now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def iso() -> str:
+    return now().isoformat()
+
+
+def clean(value: Any) -> str:
+    return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+def read_json(path: Path, default: Any) -> Any:
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def write_json(path: Path, payload: Any) -> None:
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def make_job_id(title: str, company: str, url: str) -> str:
-    raw = f"{title.strip().lower()}|{company.strip().lower()}|{url.strip().lower()}"
+    raw = f"{title.strip().lower()}|{company.strip().lower()}|{canonicalize_url(url).lower()}"
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
 
 
-def load_applied_v2() -> set[str]:
-    if not APPLIED_V2_PATH.exists():
-        return set()
-    try:
-        data = json.loads(APPLIED_V2_PATH.read_text(encoding="utf-8"))
-        return set(data.get("applied_ids", []))
-    except Exception:
-        return set()
+def load_applied_state() -> dict[str, Any]:
+    data = read_json(APPLIED_PATH, {})
+    if not isinstance(data, dict):
+        data = {}
+    data.setdefault("updated_at", iso())
+    data.setdefault("submitted_urls", [])
+    data.setdefault("submitted_job_ids", [])
+    data.setdefault("submitted_emails", [])
+    data.setdefault("manual_review_urls", [])
+    return data
 
 
-def save_applied_v2(applied: set[str]) -> None:
-    APPLIED_V2_PATH.write_text(
-        json.dumps(
-            {
-                "updated_at": datetime.now(timezone.utc).isoformat(),
-                "total": len(applied),
-                "applied_ids": sorted(applied),
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
+def save_applied_state(data: dict[str, Any]) -> None:
+    data["updated_at"] = iso()
+    write_json(APPLIED_PATH, data)
+
+
+def mark_submitted(applied: dict[str, Any], url: str, job_id: str, email: str | None = None) -> None:
+    canonical = canonicalize_url(url)
+    for candidate in {url, canonical}:
+        if candidate and candidate not in applied["submitted_urls"]:
+            applied["submitted_urls"].append(candidate)
+    if job_id and job_id not in applied["submitted_job_ids"]:
+        applied["submitted_job_ids"].append(job_id)
+    if email and email not in applied["submitted_emails"]:
+        applied["submitted_emails"].append(email)
+
+
+def is_applied(applied: dict[str, Any], url: str, job_id: str, email: str | None = None) -> bool:
+    canon = canonicalize_url(url)
+    submitted_urls = set(applied.get("submitted_urls", []))
+    submitted_jobs = set(applied.get("submitted_job_ids", []))
+    submitted_emails = set(applied.get("submitted_emails", []))
+    if canon and canon in submitted_urls:
+        return True
+    if url and url in submitted_urls:
+        return True
+    if job_id and job_id in submitted_jobs:
+        return True
+    if email and email in submitted_emails:
+        return True
+    return False
 
 
 def send_email_with_pdf(to_email: str, subject: str, body: str, pdf_path: Path) -> bool:
@@ -94,7 +154,7 @@ def send_email_with_pdf(to_email: str, subject: str, body: str, pdf_path: Path) 
     smtp_port = int(os.getenv("SMTP_PORT", "587"))
     email_user = os.getenv("EMAIL_USER", "")
     email_pass = os.getenv("EMAIL_PASS", "")
-    if not (smtp_host and email_user and email_pass):
+    if not (smtp_host and email_user and email_pass and to_email):
         return False
 
     msg = EmailMessage()
@@ -124,7 +184,7 @@ def send_email_with_pdf(to_email: str, subject: str, body: str, pdf_path: Path) 
 def append_log_rows(rows: list[dict[str, Any]]) -> None:
     if not rows:
         return
-    file_exists = LOG_V2_PATH.exists()
+    file_exists = LOG_PATH.exists()
     fieldnames = [
         "timestamp",
         "job_id",
@@ -134,10 +194,11 @@ def append_log_rows(rows: list[dict[str, Any]]) -> None:
         "channel",
         "status",
         "apply_url",
+        "canonical_apply_url",
         "contact_email",
         "pdf_path",
     ]
-    with LOG_V2_PATH.open("a", encoding="utf-8", newline="") as f:
+    with LOG_PATH.open("a", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         if not file_exists:
             writer.writeheader()
@@ -156,24 +217,7 @@ def is_target_role(title: str) -> bool:
     return bool(TARGET_RE.search(low))
 
 
-
-# Dogrudan ATS panolari (0 yonlendirme, %100 direkt basvuru formu)
-GREENHOUSE_BOARDS = (
-    "anthropic", "openai", "scaleai", "vercel", "supabase", "zapier", "n8n",
-    "retellai", "replit", "figma", "notion", "stripe", "datadog", "cloudflare",
-    "gitlab", "airtable", "linear", "posthog", "raycast", "cohere",
-)
-
-LEVER_BOARDS = (
-    "mistral", "huggingface", "langchain", "cursor", "perplexity", "runwayml",
-    "midjourney", "elevenlabs", "sambanova", "modal", "anyscale",
-)
-
-
-
 def fetch_trulyremotework_jobs(limit: int = 30) -> list[dict[str, Any]]:
-    import re
-    import requests
     results: list[dict[str, Any]] = []
     try:
         headers = {"User-Agent": "Mozilla/5.0"}
@@ -181,7 +225,6 @@ def fetch_trulyremotework_jobs(limit: int = 30) -> list[dict[str, Any]]:
         if resp.status_code != 200:
             return results
         html = resp.text
-        # Ilandaki dis basvuru veya detay linklerini yakala
         links = re.findall(r'href="(https?://[^"]+)"', html)
         seen = set()
         ats_keywords = ("breezy.hr", "lever.co", "workable.com", "ashbyhq.com", "greenhouse.io", "trulyremotework.com/jobs")
@@ -196,64 +239,25 @@ def fetch_trulyremotework_jobs(limit: int = 30) -> list[dict[str, Any]]:
                     "title": "Remote Role",
                     "company": "TrulyRemoteWork",
                     "url": url,
+                    "apply_url": url,
+                    "description": "Remote role surfaced from TrulyRemoteWork",
                     "source": "trulyremotework",
                     "location": "Remote",
                 })
             if len(results) >= limit:
                 break
-    except Exception as exc:
-        print(f"[v2] trulyremotework fetch error: {exc}")
+    except Exception:
+        pass
     return results
 
-
-LEVER_BOARDS = (
-    "palantir", "mistral", "netlify", "plaid", "benchling",
-    "webflow", "postman", "retool", "scale", "shieldai",
-)
-
-def fetch_lever_jobs(limit_per_board: int = 15) -> list[dict[str, Any]]:
-    import requests
-    results: list[dict[str, Any]] = []
-    headers = {"User-Agent": "Mozilla/5.0"}
-    for board in LEVER_BOARDS:
-        try:
-            r = requests.get(
-                f"https://api.lever.co/v0/postings/{board}?mode=json",
-                headers=headers,
-                timeout=10,
-            )
-            if r.status_code != 200:
-                continue
-            for j in r.json()[:limit_per_board]:
-                apply_url = j.get("applyUrl") or j.get("hostedUrl") or ""
-                if not apply_url:
-                    continue
-                cats = j.get("categories") or {}
-                results.append({
-                    "id": f"lever_{board}_{j.get('id', '')}",
-                    "title": j.get("text", ""),
-                    "company": board.capitalize(),
-                    "url": apply_url,
-                    "apply_url": apply_url,
-                    "description": cats.get("location", ""),
-                    "source": f"lever_{board}",
-                })
-        except Exception:
-            continue
-    return results
 
 def fetch_direct_ats_jobs(limit_per_board: int = 15) -> list[dict[str, Any]]:
-    import requests
     results: list[dict[str, Any]] = []
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; IlkayCareerAutopilot/2.3)"}
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; IlkayCareerAutopilot/3.0)"}
 
     for board in GREENHOUSE_BOARDS:
         try:
-            r = requests.get(
-                f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs",
-                headers=headers,
-                timeout=10,
-            )
+            r = requests.get(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs", headers=headers, timeout=12)
             if r.status_code != 200:
                 continue
             for j in (r.json().get("jobs") or [])[:limit_per_board]:
@@ -267,17 +271,14 @@ def fetch_direct_ats_jobs(limit_per_board: int = 15) -> list[dict[str, Any]]:
                     "apply_url": j.get("absolute_url", ""),
                     "description": loc,
                     "source": f"greenhouse_{board}",
+                    "location": loc or "Remote",
                 })
         except Exception:
             continue
 
     for board in LEVER_BOARDS:
         try:
-            r = requests.get(
-                f"https://api.lever.co/v0/postings/{board}?mode=json",
-                headers=headers,
-                timeout=10,
-            )
+            r = requests.get(f"https://api.lever.co/v0/postings/{board}?mode=json", headers=headers, timeout=12)
             if r.status_code != 200:
                 continue
             for j in (r.json() or [])[:limit_per_board]:
@@ -291,6 +292,7 @@ def fetch_direct_ats_jobs(limit_per_board: int = 15) -> list[dict[str, Any]]:
                     "apply_url": j.get("applyUrl") or j.get("hostedUrl", ""),
                     "description": j.get("descriptionPlain", "")[:1000],
                     "source": f"lever_{board}",
+                    "location": loc or "Remote",
                 })
         except Exception:
             continue
@@ -298,43 +300,68 @@ def fetch_direct_ats_jobs(limit_per_board: int = 15) -> list[dict[str, Any]]:
     return results
 
 
+def fetch_ashby_jobs(limit_per_board: int = 15) -> list[dict[str, Any]]:
+    return []
+
+
+def _select_remote_jobs(jobs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    seen: set[str] = set()
+    deduped: list[dict[str, Any]] = []
+    for job in jobs:
+        key = canonicalize_url(job.get("apply_url") or job.get("url") or "") or f"{clean(job.get('title'))}|{clean(job.get('company'))}"
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(job)
+    return deduped
+
+
 def main() -> None:
     profile = load_profile()
     queries = load_queries()
     blacklist = load_blacklist(queries)
-    applied = load_applied_v2()
+    applied = load_applied_state()
 
-    max_apps = int(os.getenv("CAREER_MAX_APPS_PER_RUN", "100"))
+    max_apps = int(os.getenv("CAREER_MAX_APPS_PER_RUN", str(queries.get("rules", {}).get("max_apply_per_run", 8))))
     dry_run = os.getenv("CAREER_DRY_RUN", "0") == "1"
 
     jobs = (
         fetch_direct_ats_jobs(limit_per_board=25)
         + fetch_public_remote_jobs(limit_per_source=60)
         + fetch_trulyremotework_jobs(limit=30)
-        + fetch_lever_jobs(limit_per_board=15)
+        + fetch_ashby_jobs(limit_per_board=15)
     )
-    jobs = [j for j in jobs if str(j.get('source', '')).lower() != 'remoteok_api']
-    print(f"[v2] API'lerden cekilen toplam ilan: {len(jobs)}")
+    jobs = [j for j in jobs if str(j.get("source", "")).lower() != "remoteok_api"]
+    jobs = _select_remote_jobs(jobs)
+    print(f"[v2] API'lerden çekilen toplam ilan: {len(jobs)}")
 
     logs: list[dict[str, Any]] = []
     processed = 0
     skipped_role = 0
+    success_count = 0
+
+    ats_domains = (
+        "greenhouse.io", "lever.co", "ashbyhq.com", "workable.com", "breezy.hr", "recruitee.com",
+        "smartrecruiters.com", "personio.de", "personio.com", "teamtailor.com", "bamboohr.com",
+        "pinpointhq.com", "applytojob.com", "jazzhr.com", "jobvite.com", "myworkdayjobs.com",
+        "icims.com", "rippling.com", "dover.com", "gem.com",
+    )
 
     for job in jobs:
         if processed >= max_apps:
             break
 
-        title = (job.get("title") or "").strip()
-        company = (job.get("company") or "").strip()
-        raw_url = (job.get("apply_url") or job.get("url") or "").strip()
-        desc = (job.get("description") or "").strip()
-        source = job.get("source", "api")
+        title = clean(job.get("title") or "")
+        company = clean(job.get("company") or "")
+        raw_url = clean(job.get("apply_url") or job.get("url") or "")
+        desc = clean(job.get("description") or "")
+        source = clean(job.get("source") or "api")
 
         if not title or not raw_url:
             continue
 
         job_id = make_job_id(title, company, raw_url)
-        if job_id in applied:
+        if is_applied(applied, raw_url, job_id):
             continue
 
         if not is_target_role(title):
@@ -344,7 +371,6 @@ def main() -> None:
         if is_blacklisted(f"{title} {company} {desc}", blacklist):
             continue
 
-        # Gerçek ATS linkini veya mailto e-postasını çöz
         resolved_url, mailto_email = resolve_apply_target(raw_url)
         emails = EMAIL_RE.findall(desc)
         contact_email = mailto_email or (emails[0].lower() if emails else "")
@@ -354,28 +380,40 @@ def main() -> None:
 
         channel = "none"
         status = "skipped"
+        canonical_url = canonicalize_url(resolved_url or raw_url)
 
         if dry_run:
             channel = "dry_run"
             status = "simulated"
+        elif any(d in (resolved_url or raw_url).lower() for d in ats_domains):
+            channel = "ats_playwright"
+            status = apply_via_playwright(resolved_url or raw_url, pdf_path, cover_letter, profile)
         elif contact_email:
             channel = "email_smtp_pdf"
             ok = send_email_with_pdf(
                 contact_email,
-                f"Application: {title} - {profile.get('candidate_name', 'Ilkay Yildiz')}",
+                f"Application: {title} - {profile.get('candidate_name_ascii', profile.get('candidate_name', 'Ilkay Yildiz'))}",
                 cover_letter,
                 pdf_path,
             )
             status = "submitted_email" if ok else "error_smtp_send"
         else:
-            channel = "ats_playwright"
-            status = apply_via_playwright(resolved_url, pdf_path, cover_letter, profile)
+            channel = "manual_review"
+            status = "queued_manual_portal"
 
         if status in ("submitted_email", "submitted_ats", "simulated"):
-            applied.add(job_id)
+            mark_submitted(applied, resolved_url or raw_url, job_id, contact_email if status == "submitted_email" else None)
+            save_applied_state(applied)
+            success_count += 1
+        elif status in ("manual_review_needed", "manual_review_needed_email_code"):
+            manual_urls = set(applied.get("manual_review_urls", []))
+            manual_key = canonicalize_url(resolved_url or raw_url) or raw_url
+            if manual_key and manual_key not in manual_urls:
+                applied["manual_review_urls"].append(manual_key)
+                save_applied_state(applied)
 
         logs.append({
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": now().isoformat(),
             "job_id": job_id,
             "company": company,
             "title": title,
@@ -383,14 +421,18 @@ def main() -> None:
             "channel": channel,
             "status": status,
             "apply_url": resolved_url or raw_url,
+            "canonical_apply_url": canonical_url,
             "contact_email": contact_email,
             "pdf_path": str(pdf_path.relative_to(ROOT)),
         })
         processed += 1
 
     append_log_rows(logs)
-    save_applied_v2(applied)
-    print(f"[v2] Rol filtresiyle elenen: {skipped_role} | Islenen: {processed} | Toplam kayitli basvuru: {len(applied)}")
+    save_applied_state(applied)
+    print(
+        f"[v2] Rol filtresiyle elenen: {skipped_role} | İşlenen: {processed} | "
+        f"Başarılı: {success_count} | Kayıtlı başvuru URL: {len(applied['submitted_urls'])}"
+    )
 
 
 if __name__ == "__main__":
