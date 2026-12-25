@@ -205,6 +205,43 @@ def fetch_trulyremotework_jobs(limit: int = 30) -> list[dict[str, Any]]:
         print(f"[v2] trulyremotework fetch error: {exc}")
     return results
 
+
+LEVER_BOARDS = (
+    "palantir", "mistral", "netlify", "plaid", "benchling",
+    "webflow", "postman", "retool", "scale", "shieldai",
+)
+
+def fetch_lever_jobs(limit_per_board: int = 15) -> list[dict[str, Any]]:
+    import requests
+    results: list[dict[str, Any]] = []
+    headers = {"User-Agent": "Mozilla/5.0"}
+    for board in LEVER_BOARDS:
+        try:
+            r = requests.get(
+                f"https://api.lever.co/v0/postings/{board}?mode=json",
+                headers=headers,
+                timeout=10,
+            )
+            if r.status_code != 200:
+                continue
+            for j in r.json()[:limit_per_board]:
+                apply_url = j.get("applyUrl") or j.get("hostedUrl") or ""
+                if not apply_url:
+                    continue
+                cats = j.get("categories") or {}
+                results.append({
+                    "id": f"lever_{board}_{j.get('id', '')}",
+                    "title": j.get("text", ""),
+                    "company": board.capitalize(),
+                    "url": apply_url,
+                    "apply_url": apply_url,
+                    "description": cats.get("location", ""),
+                    "source": f"lever_{board}",
+                })
+        except Exception:
+            continue
+    return results
+
 def fetch_direct_ats_jobs(limit_per_board: int = 15) -> list[dict[str, Any]]:
     import requests
     results: list[dict[str, Any]] = []
@@ -274,6 +311,7 @@ def main() -> None:
         fetch_direct_ats_jobs(limit_per_board=25)
         + fetch_public_remote_jobs(limit_per_source=60)
         + fetch_trulyremotework_jobs(limit=30)
+        + fetch_lever_jobs(limit_per_board=15)
     )
     jobs = [j for j in jobs if str(j.get('source', '')).lower() != 'remoteok_api']
     print(f"[v2] API'lerden cekilen toplam ilan: {len(jobs)}")
