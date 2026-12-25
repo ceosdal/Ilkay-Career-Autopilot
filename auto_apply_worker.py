@@ -251,7 +251,7 @@ def apply_via_playwright(apply_url: str, pdf_path: Path, cover_letter: str, prof
         browser = p.chromium.launch(headless=True)
         page = browser.new_page()
         try:
-            page.goto(apply_url, timeout=30000, wait_until="domcontentloaded")
+            page.goto(apply_url, timeout=60000, wait_until="domcontentloaded")
             page.wait_for_timeout(1500)
 
             if _has_visible_captcha(page):
