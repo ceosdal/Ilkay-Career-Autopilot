@@ -43,17 +43,35 @@ def load_items() -> list[dict]:
     return []
 
 
+def pick_first(d: dict, keys: tuple[str, ...], default: str = "") -> str:
+    # Birebir anahtar eslesmesi
+    for k in keys:
+        v = d.get(k)
+        if v not in (None, ""):
+            return str(v).strip()
+    # Kucuk/buyuk harf duyarsiz eslesme
+    lower_map = {str(k).strip().lower(): v for k, v in d.items() if k is not None}
+    for k in keys:
+        v = lower_map.get(k.lower())
+        if v not in (None, ""):
+            return str(v).strip()
+    return default
+
+
 def main() -> None:
     items = load_items()
 
     def get_score(x: dict) -> float:
-        for k in ("score", "match_score", "fit_score", "priority"):
-            v = x.get(k)
-            if v not in (None, ""):
-                try:
-                    return float(v)
-                except Exception:
-                    pass
+        raw_s = pick_first(
+            x,
+            ("score", "match_score", "fit_score", "total_score", "priority", "rank_score"),
+            "",
+        )
+        if raw_s:
+            try:
+                return float(raw_s.replace("%", "").strip())
+            except Exception:
+                pass
         return 0.0
 
     items.sort(key=get_score, reverse=True)
@@ -75,18 +93,37 @@ def main() -> None:
 
     count_wa = 0
     for item in items:
-        title = str(item.get("title") or item.get("role") or item.get("position") or "").strip()
-        company = str(item.get("company") or item.get("organization") or "").strip()
-        loc = str(item.get("location") or "Remote").strip()
-        url = str(item.get("apply_url") or item.get("url") or item.get("link") or "").strip()
-        score = get_score(item)
-        score_str = f"{int(score)}" if score.is_integer() else f"{score:.1f}"
+        title = pick_first(
+            item,
+            ("title", "job_title", "role", "role_title", "position", "position_title", "name"),
+            "Pozisyon Belirtilmemiş",
+        )
+        company = pick_first(
+            item,
+            ("company", "company_name", "organization", "employer"),
+            "Şirket",
+        )
+        loc = pick_first(
+            item,
+            ("location", "job_location", "region", "country"),
+            "Remote",
+        )
+        url = pick_first(
+            item,
+            ("apply_url", "url", "job_url", "link", "application_url"),
+            "",
+        )
         if not url:
             continue
+
+        score = get_score(item)
+        score_str = f"{int(score)}" if score.is_integer() else f"{score:.1f}"
+        score_label = f"[{score_str} puan] " if score > 0 else ""
+
         md_lines.append(f"| {score_str} | {company} | {title} | {loc} | [Başvur]({url}) |")
         if count_wa < 20:
             count_wa += 1
-            wa_lines.append(f"{count_wa}) [{score_str} puan] {company} — {title} ({loc})")
+            wa_lines.append(f"{count_wa}) {score_label}{company} — {title} ({loc})")
             wa_lines.append(url)
             wa_lines.append("")
 
