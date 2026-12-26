@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import csv
 import json
-import os
 import re
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
@@ -25,6 +24,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 PROFILE_PATH = ROOT / "career_profile.json"
 QUERIES_PATH = ROOT / "career_queries.json"
+BLACKLIST_PATH = ROOT / "career_blacklist.txt"
 APPLIED_PATH = OUT / "career_applied.json"
 FEED_PATH = OUT / "career_job_feed.json"
 QUEUE_CSV = OUT / "career_job_queue.csv"
@@ -191,10 +191,21 @@ def load_queries() -> dict[str, Any]:
     jobs = payload.get("job_queries") or payload.get("jobs") or DEFAULT_QUERIES["job_queries"]
     jobs = [clean(j if isinstance(j, str) else j.get("query") or j.get("label") or "") for j in jobs]
     jobs = [j for j in jobs if j]
-    return {
-        "job_queries": jobs,
-        "rules": {**DEFAULT_QUERIES["rules"], **rules},
-    }
+    return {"job_queries": jobs, "rules": {**DEFAULT_QUERIES["rules"], **rules}}
+
+
+def load_blacklist(queries: dict[str, Any] | None = None) -> set[str]:
+    items: set[str] = set()
+    if isinstance(queries, dict):
+        for item in queries.get("blacklist_hints", []) or []:
+            if clean(item):
+                items.add(clean(item).lower())
+    if BLACKLIST_PATH.exists():
+        for line in BLACKLIST_PATH.read_text(encoding="utf-8").splitlines():
+            item = clean(line).lower()
+            if item:
+                items.add(item)
+    return items
 
 
 def load_applied() -> set[str]:
