@@ -400,122 +400,56 @@ def guess_remote(text: str) -> str:
 
 def guess_currency(text: str, profile: dict[str, Any]) -> str:
     blob = text.lower()
-    if "€" in blob or "eur" in blob or "euro" in blob:
+    if "€" in text or "eur" in blob:
         return "EUR"
-    if "$" in blob or "usd" in blob or "dollar" in blob:
+    if "$" in text or "usd" in blob or "us$" in blob:
         return "USD"
-    prefs = profile.get("preferred_currencies") or ["USD", "EUR"]
-    return prefs[0] if prefs else "USD"
+    if "₺" in text or "try" in blob or "tl" in blob:
+        return "TRY"
+    currencies = profile.get("preferred_currencies", [])
+    return currencies[0] if currencies else "USD"
 
 
-def guess_company(title: str, url: str) -> str:
-    if title:
-        parts = re.split(r"\s+[|\-–—]\s+", title)
-        if parts:
-            return clean(parts[0])[:120]
-    domain = _site_domain(url)
-    if domain:
-        return domain.split(".")[0].replace("-", " ").title()
-    return "Unknown Company"
+def extract_salary_numbers(text: str) -> tuple[int | None, int | None]:
+    nums = [int(x.replace(",", "").replace(".", "")) for x in re.findall(r"(?:\$|€|£|₺)?\s?(\d{2,6}(?:[.,]\d{3})?)", text)]
+    if not nums:
+        return None, None
+    if len(nums) == 1:
+        return nums[0], nums[0]
+    return min(nums), max(nums)
 
 
-def guess_location(text: str) -> str:
-    blob = text.lower()
-    hints = ["remote", "turkey", "istanbul", "europe", "uk", "germany", "netherlands", "spain", "france", "poland"]
-    for hint in hints:
-        if hint in blob:
-            return hint.title()
-    return ""
+def parse_contact_email(text: str) -> str | None:
+    m = EMAIL_RE.search(text or "")
+    return m.group(0) if m else None
 
 
-def extract_emails(text: str) -> list[str]:
-    return sorted({m.group(0).lower() for m in EMAIL_RE.finditer(text or "")})
+# ---------- scoring / tailoring ----------
+
+def profile_to_text(profile: Any) -> str:
+    if isinstance(profile, dict):
+        chunks: list[str] = []
+        for k, v in profile.items():
+            if isinstance(v, (str, int, float, bool)):
+                chunks.append(f"{k}: {v}")
+            elif isinstance(v, (list, tuple, set)):
+                chunks.append(f"{k}: {', '.join(clean(x) for x in v if clean(x))}")
+        return "\n".join(chunks)
+    return clean(profile)
 
 
-def extract_apply_links(base_url: str, html: str) -> list[str]:
-    soup = BeautifulSoup(html, "html.parser")
-    base_domain = _site_domain(base_url)
-    links: list[str] = []
-    for a in soup.find_all("a", href=True):
-        href = urljoin(base_url, a["href"])
-        href = href.split("#", 1)[0]
-        if not href.startswith("http"):
-            continue
-        if base_domain and _site_domain(href) not in {base_domain, f"www.{base_domain}"}:
-            continue
-        text = clean(a.get_text(" ", strip=True)).lower()
-        if any(k in text for k in ("apply", "career", "jobs", "job", "submit", "application", "submit application")):
-            links.append(href)
-    seen: set[str] = set()
-    unique_links: list[str] = []
-    for link in links:
-        if link not in seen:
-            seen.add(link)
-            unique_links.append(link)
-    return unique_links[:8]
+def skills_preview(profile: Any, limit: int = 8) -> str:
+    return profile_skill_string(profile, limit=limit)
 
 
-# ---------- scoring / ranking ----------
-def score_job(job: Job, profile: dict[str, Any], rules: dict[str, Any] | None = None, **kwargs: Any) -> int:
-    if rules is None:
-        rules = kwargs.get("queries", {}).get("rules", {}) if isinstance(kwargs.get("queries"), dict) else {}
-    blacklist = kwargs.get("blacklist", set())
-    text = f"{job.title} {job.company} {job.location} {job.description} {job.snippet}".lower()
-    if any(token in text for token in blacklist):
-        return 0
-    score = 0
-    if job.remote:
-        score += 25
-    if any(h in text for h in REMOTE_HINTS):
-        score += 15
-    if any(h in text for h in ("react", "typescript", "javascript", "automation", "ai", "product", "workflow")):
-        score += 15
-    if similarity(text, " ".join(profile.get("skills", []))) > 0.1:
-        score += 15
-    if any(role.lower() in text for role in profile.get("target_roles", [])):
-        score += 10
-    if job.contact_email:
-        score += 10
-    if job.currency in profile.get("preferred_currencies", []):
-        score += 8
-    if job.salary_max:
-        prefs = profile.get("salary_preferences", {}).get(job.currency or "", {})
-        target = prefs.get("target")
-        if target and job.salary_max >= target:
-            score += 10
-    if rules.get("prefer_benefits") and any(token in text for token in ("benefit", "equity", "equipment", "laptop", "learning budget", "pto", "vacation")):
-        score += 6
+def build_resume_variants(job: Job, profile: Any) -> str:
+    portfolio = clean(profile_value(profile, "portfolio_url", DEFAULT_PROFILE["portfolio_url"]))
+    github = clean(profile_value(profile, "github_url", DEFAULT_PROFILE["github_url"]))
+    candidate_name = clean(profile_value(profile, "candidate_name", DEFAULT_PROFILE["candidate_name"]))
+    skills = skills_preview(profile, limit=8)
 
-    return min(score, 100)
-
-
-def build_salary_expectation(job: Job, profile: dict[str, Any]) -> str:
-    currencies = profile_list(profile, "preferred_currencies") or ["USD"]
-    currency = job.currency or clean(currencies[0] if currencies else "USD") or "USD"
-    salary_preferences = profile_value(profile, "salary_preferences", {})
-    prefs = salary_preferences.get(currency, {}) if isinstance(salary_preferences, dict) else {}
-    target = prefs.get("target") or prefs.get("floor") or 3000
-    return f"{target} {currency}"
-
-
-def classify_reply(subject: str, body: str) -> str:
-    blob = f"{subject} {body}".lower()
-    if any(k in blob for k in ("interview", "schedule", "call", "screen", "meet")):
-        return "interview"
-    if any(k in blob for k in ("offer", "compensation", "contract sent", "welcome aboard")):
-        return "offer"
-    if any(k in blob for k in ("reject", "rejected", "not selected", "unfortunately", "sorry")):
-        return "rejection"
-    return "received"
-
-
-def build_resume_variants(profile: dict[str, Any]) -> str:
-    name = profile_value(profile, "candidate_name", "Candidate")
-    skills = profile_skill_string(profile, limit=8)
-    portfolio = profile_value(profile, "portfolio_url", "")
-    github = profile_value(profile, "github_url", "")
     sections = [
-        f"# Resume Variants for {name}",
+        f"# {candidate_name} — Tailored Resume Notes",
         "",
         "## Product engineer",
         f"- Strong product thinking\n- Integrations and automation\n- Portfolio: {portfolio}",
