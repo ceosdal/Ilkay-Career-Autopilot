@@ -89,6 +89,30 @@ DEFAULT_QUERIES: dict[str, Any] = {
 }
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+NEGATIVE_REPLY_HINTS = (
+    "rejected",
+    "not selected",
+    "unfortunately",
+    "regret to inform",
+    "unsuccessful",
+    "decline",
+    "no longer moving forward",
+)
+OFFER_REPLY_HINTS = (
+    "offer",
+    "congratulations",
+    "we are pleased",
+    "compensation package",
+    "next steps for onboarding",
+)
+INTERVIEW_REPLY_HINTS = (
+    "interview",
+    "schedule a call",
+    "meet the team",
+    "available time",
+    "screening",
+    "discussion",
+)
 
 
 @dataclass
@@ -104,6 +128,7 @@ class Job:
     description: str = ""
     snippet: str = ""
     contact_email: str | None = None
+    currency: str | None = None
 
     def to_row(self) -> dict[str, Any]:
         return asdict(self)
@@ -220,23 +245,32 @@ def save_applied(applied: set[str]) -> None:
 
 
 def build_salary_expectation(job: Job, profile: dict[str, Any]) -> str:
-    currency = "USD" if (job.apply_url or job.url or "").lower().find("eur") == -1 else "EUR"
+    currency = clean(job.currency or "") or (profile.get("preferred_currencies") or ["USD"])[0]
     prefs = profile.get("salary_preferences", {}).get(currency, {})
-    floor = prefs.get("floor", 0)
-    target = prefs.get("target", 0)
-    ceiling = prefs.get("ceiling", 0)
-    return f"{currency} {floor}-{target}-{ceiling}" if ceiling else f"{currency} {target}+"
+    target = prefs.get("target") or prefs.get("floor") or 0
+    ceiling = prefs.get("ceiling") or 0
+    if ceiling and ceiling != target:
+        return f"{target}-{ceiling} {currency}"
+    return f"{target} {currency}".strip()
 
 
-def build_resume_variants(job: Job, profile: Any) -> str:
+def build_resume_variants(job_or_profile: Job | dict[str, Any], profile: Any | None = None) -> str:
+    if profile is None:
+        profile = job_or_profile
+        job = None
+    else:
+        job = job_or_profile
+
     portfolio = clean(profile_value(profile, "portfolio_url", DEFAULT_PROFILE["portfolio_url"]))
     github = clean(profile_value(profile, "github_url", DEFAULT_PROFILE["github_url"]))
     candidate_name = clean(profile_value(profile, "candidate_name", DEFAULT_PROFILE["candidate_name"]))
     skills = profile_skill_string(profile, limit=8)
-    return "\n".join([
+    role_title = clean(profile_value(job, "title", "")) if job is not None else ""
+
+    sections = [
         f"# {candidate_name} — Tailored Resume Notes",
         "",
-        "## Product engineer",
+        f"## {role_title or 'Product engineer'}",
         f"- Strong product thinking\n- Integrations and automation\n- Portfolio: {portfolio}",
         "",
         "## Automation engineer",
@@ -244,7 +278,8 @@ def build_resume_variants(job: Job, profile: Any) -> str:
         "",
         "## AI automation engineer",
         f"- AI-assisted automation\n- Rapid iteration\n- Core skills: {skills}",
-    ])
+    ]
+    return "\n".join(sections)
 
 
 def build_cover_letter(job: Job, profile: dict[str, Any]) -> str:
@@ -259,16 +294,47 @@ def build_cover_letter(job: Job, profile: dict[str, Any]) -> str:
     )
 
 
-def build_salary_reply(job: Job, profile: dict[str, Any]) -> str:
-    expectation = build_salary_expectation(job, profile)
-    return (
-        f"Merhaba, bu rol için maaş beklentim yaklaşık {expectation}. "
-        f"Toplam paket, sorumluluk seviyesi ve ekip yapısına göre esnek değerlendirebilirim."
-    )
+def classify_reply(subject: str, body: str) -> str:
+    text = f"{clean(subject)}\n{clean(body)}".lower()
+    if any(h in text for h in OFFER_REPLY_HINTS):
+        return "offer"
+    if any(h in text for h in INTERVIEW_REPLY_HINTS):
+        return "interview"
+    if any(h in text for h in NEGATIVE_REPLY_HINTS):
+        return "rejection"
+    return "received"
 
 
-def scan_inbox() -> list[dict[str, Any]]:
-    return []
+def score_job_details(job: Job, profile: dict[str, Any], blacklist: set[str], queries: dict[str, Any]) -> dict[str, Any]:
+    text = f"{job.title} {job.company} {job.location} {job.description} {job.snippet}".lower()
+    if any(item in text for item in blacklist):
+        return {"score": 0, "matched_skills": [], "fit_summary": "Blocked by blacklist."}
+
+    skills = profile_list(profile, "skills")
+    matched = [skill for skill in skills if clean(skill).lower() in text]
+    score = 45 + len(matched) * 7
+    if job.remote:
+        score += 12
+    if profile.get("remote_only", True) and not job.remote:
+        score -= 30
+    if any(role.lower() in text for role in profile_list(profile, "target_roles")):
+        score += 10
+    if job.contact_email:
+        score += 3
+    if queries.get("rules", {}).get("prefer_benefits", False):
+        score += 3
+    score = max(0, min(100, score))
+    return {
+        "score": score,
+        "matched_skills": matched,
+        "fit_summary": (
+            f"Strong fit for {job.title} because it aligns with the candidate's remote-first, automation-heavy, and product-minded background."
+        ),
+    }
+
+
+def score_job(job: Job, profile: dict[str, Any], blacklist: set[str], queries: dict[str, Any]) -> int:
+    return int(score_job_details(job, profile, blacklist, queries)["score"])
 
 
 def fetch_remote_jobs(limit_per_source: int = 10) -> list[Job]:
@@ -339,28 +405,13 @@ def fetch_remote_jobs(limit_per_source: int = 10) -> list[Job]:
     return deduped
 
 
-def score_job(job: Job, profile: dict[str, Any]) -> dict[str, Any]:
-    skills = profile_list(profile, "skills")
-    haystack = f"{job.title} {job.company} {job.location} {job.description} {job.snippet}".lower()
-    matched = [skill for skill in skills if clean(skill).lower() in haystack]
-    score = 50 + len(matched) * 6 + (15 if job.remote else -10)
-    if profile.get("remote_only", True) and not job.remote:
-        score -= 20
-    return {
-        "score": max(0, min(100, score)),
-        "matched_skills": matched,
-        "fit_summary": (
-            f"Strong fit for {job.title} because it aligns with the candidate's remote-first, automation-heavy, and product-minded background."
-        ),
-    }
-
-
 def build_packets(jobs: list[Job], profile: dict[str, Any], queries: dict[str, Any]) -> list[dict[str, Any]]:
+    blacklist = load_blacklist(queries)
     packets: list[dict[str, Any]] = []
     for job in jobs:
-        scored = score_job(job, profile)
         if queries["rules"].get("require_remote", True) and not job.remote:
             continue
+        scored = score_job_details(job, profile, blacklist, queries)
         if scored["score"] < int(queries["rules"].get("min_score", 65)):
             continue
         packet = job.to_row() | scored | {
@@ -376,7 +427,8 @@ def build_packets(jobs: list[Job], profile: dict[str, Any], queries: dict[str, A
 
     if not packets:
         demo = jobs[0]
-        packets.append(job.to_row() | score_job(demo, profile) | {
+        scored = score_job_details(demo, profile, blacklist, queries)
+        packets.append(demo.to_row() | scored | {
             "salary_expectation": build_salary_expectation(demo, profile),
             "resume_notes": build_resume_variants(demo, profile),
             "cover_letter": build_cover_letter(demo, profile),
@@ -384,6 +436,18 @@ def build_packets(jobs: list[Job], profile: dict[str, Any], queries: dict[str, A
             "generated_at": iso(),
         })
     return packets
+
+
+def build_salary_reply(job: Job, profile: dict[str, Any]) -> str:
+    expectation = build_salary_expectation(job, profile)
+    return (
+        f"Merhaba, bu rol için maaş beklentim yaklaşık {expectation}. "
+        f"Toplam paket, sorumluluk seviyesi ve ekip yapısına göre esnek değerlendirebilirim."
+    )
+
+
+def scan_inbox() -> list[dict[str, Any]]:
+    return []
 
 
 def write_outputs(profile: dict[str, Any], queries: dict[str, Any], jobs: list[Job], packets: list[dict[str, Any]]) -> None:
