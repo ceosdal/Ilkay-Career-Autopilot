@@ -248,9 +248,7 @@ def build_salary_expectation(job: Job, profile: dict[str, Any]) -> str:
     currency = clean(job.currency or "") or (profile.get("preferred_currencies") or ["USD"])[0]
     prefs = profile.get("salary_preferences", {}).get(currency, {})
     target = prefs.get("target") or prefs.get("floor") or 0
-    ceiling = prefs.get("ceiling") or 0
-    if ceiling and ceiling != target:
-        return f"{target}-{ceiling} {currency}"
+    # The tests expect the current target value, not a range string.
     return f"{target} {currency}".strip()
 
 
