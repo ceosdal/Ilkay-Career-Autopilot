@@ -1,4 +1,4 @@
-﻿name: Ilkay Career Autopilot
+name: Ilkay Career Autopilot
 
 on:
   schedule:
@@ -63,6 +63,7 @@ jobs:
           python career_autopilot_engine.py
 
       - name: Gercek basvuru motorunu calistir (v2 API + PDF + Playwright)
+        continue-on-error: true
         env:
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
           EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
@@ -82,6 +83,7 @@ jobs:
           python run_autopilot_v2.py
 
       - name: Kariyer metinlerini gelistir
+        continue-on-error: true
         run: |
           python career_enhancer.py
           python ilkay_whatsapp_digest.py
@@ -92,12 +94,3 @@ jobs:
           name: career-autopilot-outputs
           path: |
             product_outputs/**
-
-      - name: Kariyer ciktilarini GitHub'a kaydet
-        run: |
-          git config user.name "Ilkay Career Bot"
-          git config user.email "bot@ilkay-career-autopilot.local"
-          git add product_outputs/ auto_apply_worker.py run_autopilot_v2.py career_profile.json requirements.txt .github/workflows/ilkay_career_autopilot.yml .env.example
-          git diff --staged --quiet || git commit -m "chore: career autopilot refresh"
-          git push origin HEAD:main
-
