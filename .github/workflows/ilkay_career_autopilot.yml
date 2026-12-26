@@ -1,4 +1,4 @@
-name: Ilkay Career Autopilot
+﻿name: Ilkay Career Autopilot
 
 on:
   schedule:
@@ -94,3 +94,4 @@ jobs:
           name: career-autopilot-outputs
           path: |
             product_outputs/**
+
