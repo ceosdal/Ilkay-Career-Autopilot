@@ -478,6 +478,10 @@ def sync_onay_listesi_md() -> None:
         "defense", "clearance", "us only", "usa only", "united states only",
         "canada only", "uk only", "singapore", "netherlands", "south korea",
         "japan", "germany only", "france only", "spain only", "brazil only",
+        "us remote", "usa remote", "us based", "us-based", "usa based",
+        "german based", "germany based", "uk based", "uk-based", "canada based",
+        "eu only", "eu-only", "eea only", "apac only", "latam only", "americas only",
+        "north america only", "australia only", "berlin", "munich", "london",
         "principal ", "staff ", "vp ", "vice president", "director", "head of",
     )
     # 2) Ilkay'in profiline ve gelisimine en uygun pozitif sinyaller
