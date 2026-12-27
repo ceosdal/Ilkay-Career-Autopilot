@@ -430,7 +430,7 @@ def fetch_extra_remote_sources(limit_per_source: int = 40) -> list[dict[str, Any
 
 
 def sync_onay_listesi_md() -> None:
-    """v2_application_log.csv icindeki tum ilanlari product_outputs/ilkay_onay_listesi.md tablosuna yazar."""
+    """v2_application_log.csv icindeki ilanlari worldwide + sirket basina 1 ilan + profile uygunluk sirasiyla ilkay_onay_listesi.md tablosuna yazar."""
     from datetime import datetime
     from urllib.parse import quote_plus
 
@@ -439,16 +439,15 @@ def sync_onay_listesi_md() -> None:
     if not log_file.exists():
         return
 
-    rows: list[dict[str, str]] = []
     with log_file.open("r", encoding="utf-8", errors="ignore", newline="") as f:
         sample = list(csv.reader(f))
-
     if not sample:
         return
 
     header = [c.strip().lower() for c in sample[0]]
     has_header = any(k in header for k in ("company", "title", "url", "job_id", "timestamp"))
 
+    raw_rows: list[dict[str, str]] = []
     if has_header:
         for raw in sample[1:]:
             if not raw:
@@ -460,14 +459,13 @@ def sync_onay_listesi_md() -> None:
             ts = d.get("timestamp") or d.get("ts") or ""
             src = d.get("source") or ""
             if comp and title and url:
-                rows.append({"ts": ts, "company": comp, "title": title, "source": src, "url": url})
+                raw_rows.append({"ts": ts, "company": comp, "title": title, "source": src, "url": url})
     else:
-        # Basliksiz CSV fallback: timestamp, job_id, company, title, source, method, status, url, ...
         for raw in sample:
             if len(raw) >= 8 and raw[2].strip() and raw[3].strip():
                 url = (raw[8].strip() if len(raw) > 8 and raw[8].strip().startswith("http") else raw[7].strip())
                 if url.startswith("http"):
-                    rows.append({
+                    raw_rows.append({
                         "ts": raw[0].strip(),
                         "company": raw[2].strip(),
                         "title": raw[3].strip(),
@@ -475,22 +473,64 @@ def sync_onay_listesi_md() -> None:
                         "url": url,
                     })
 
-    rows.reverse()
-    companies = {r["company"].lower() for r in rows if r["company"]}
-    now_str = datetime.now().strftime("%d.%m.%Y %H:%M")
+    # 1) Istenmeyen roller ve bolge kisitlari (Turkiye'den remote uyumu icin)
+    ban_words = (
+        "defense", "clearance", "us only", "usa only", "united states only",
+        "canada only", "uk only", "singapore", "netherlands", "south korea",
+        "japan", "germany only", "france only", "spain only", "brazil only",
+        "principal ", "staff ", "vp ", "vice president", "director", "head of",
+    )
+    # 2) Ilkay'in profiline ve gelisimine en uygun pozitif sinyaller
+    boost_words = (
+        "ai", "automation", "workflow", "operations", "ops", "associate", "junior",
+        "graduate", "fellow", "intern", "entry", "support", "specialist", "analyst",
+        "growth", "python", "sql", "data", "product", "customer success", "no-code",
+        "developer", "engineer", "technical",
+    )
 
-    # UTF-8 guvenli Turkce basliklar (Windows pipe bozulmasina karsi escape ile)
+    def score_row(r: dict[str, str]) -> int:
+        t = (r["title"] + " " + r["source"]).lower()
+        s = 0
+        for w in boost_words:
+            if w in t:
+                s += 3
+        if "senior" in t:
+            s -= 5
+        if r["source"] in ("jobicy_api", "himalayas_api", "remoteok_api", "remotive_api", "arbeitnow_api"):
+            s += 4
+        return s
+
+    # En yeniler once, sonra sirket basina KESINLIKLE MAKSIMUM 1 ILAN
+    raw_rows.reverse()
+    seen_companies: set[str] = set()
+    filtered_rows: list[dict[str, str]] = []
+
+    for r in raw_rows:
+        comp_key = r["company"].strip().lower()
+        if not comp_key or comp_key in seen_companies:
+            continue
+        blob = (r["title"] + " " + r["company"]).lower()
+        if any(b in blob for b in ban_words):
+            continue
+        seen_companies.add(comp_key)
+        r["score"] = str(score_row(r))
+        filtered_rows.append(r)
+
+    # En yuksek uyum puani + en guncel tarih siralamasi
+    filtered_rows.sort(key=lambda x: (int(x["score"]), x["ts"]), reverse=True)
+
+    now_str = datetime.now().strftime("%d.%m.%Y %H:%M")
     baslik = "\u0130lkay Y\u0131ld\u0131z \u2014 7/24 Global Remote Onay & Outreach Listesi"
     lines = [
         f"# {baslik} ({now_str})",
         "",
-        f"Toplam farkl\u0131 ilan: **{len(rows)}** ({len(companies)} farkl\u0131 \u015firket)",
+        f"\u015eirket ba\u015f\u0131na **1 ilan** kural\u0131 aktif \u00b7 Toplam farkl\u0131 \u015firket: **{len(filtered_rows)}** (T\u00fcm kaynaklar: Jobicy, Himalayas, RemoteOK, Remotive, Arbeitnow, Greenhouse, Lever, Ashby)",
         "",
-        "| Tarih | \u015eirket | Pozisyon | Kaynak | Ba\u015fvuru | Recruiter |",
-        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+        "| Puan | Tarih | \u015eirket | Pozisyon | Kaynak | Ba\u015fvuru | Recruiter |",
+        "| :---: | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
 
-    for r in rows[:60]:
+    for r in filtered_rows[:50]:
         ts = r["ts"][:16].replace("T", " ")
         comp = r["company"].replace("|", " ")
         title = r["title"].replace("|", " ")
@@ -498,7 +538,7 @@ def sync_onay_listesi_md() -> None:
         url = r["url"]
         li_q = quote_plus(f"{comp} recruiter OR talent acquisition")
         li_url = f"https://www.linkedin.com/search/results/people/?keywords={li_q}"
-        lines.append(f"| {ts} | **{comp}** | {title} | `{src}` | [Ba\u015fvur]({url}) | [LinkedIn Ara]({li_url}) |")
+        lines.append(f"| **{r['score']}** | {ts} | **{comp}** | {title} | `{src}` | [Ba\u015fvur]({url}) | [LinkedIn Ara]({li_url}) |")
 
     md_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
