@@ -1,4 +1,4 @@
-# İlkay Yıldız — 7/24 Global Remote Onay & Outreach Listesi (27.12.2026 14:45)
+# İlkay Yıldız — 7/24 Global Remote Onay & Outreach Listesi (27.12.2026 11:46)
 
 Şirket başına **1 ilan** kuralı aktif · Toplam farklı şirket: **64** (Tüm kaynaklar: Jobicy, Himalayas, RemoteOK, Remotive, Arbeitnow, Greenhouse, Lever, Ashby)
 
