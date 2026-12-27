@@ -441,35 +441,64 @@ def sync_onay_listesi_md() -> None:
 
     rows: list[dict[str, str]] = []
     with log_file.open("r", encoding="utf-8", errors="ignore", newline="") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            if row.get("company") and row.get("title") and (row.get("url") or row.get("resolved_url")):
-                rows.append(row)
+        sample = list(csv.reader(f))
 
-    # En yenisi en ustte
+    if not sample:
+        return
+
+    header = [c.strip().lower() for c in sample[0]]
+    has_header = any(k in header for k in ("company", "title", "url", "job_id", "timestamp"))
+
+    if has_header:
+        for raw in sample[1:]:
+            if not raw:
+                continue
+            d = {header[i]: raw[i].strip() for i in range(min(len(header), len(raw)))}
+            comp = d.get("company") or ""
+            title = d.get("title") or d.get("role") or ""
+            url = d.get("resolved_url") or d.get("url") or d.get("apply_url") or ""
+            ts = d.get("timestamp") or d.get("ts") or ""
+            src = d.get("source") or ""
+            if comp and title and url:
+                rows.append({"ts": ts, "company": comp, "title": title, "source": src, "url": url})
+    else:
+        # Basliksiz CSV fallback: timestamp, job_id, company, title, source, method, status, url, ...
+        for raw in sample:
+            if len(raw) >= 8 and raw[2].strip() and raw[3].strip():
+                url = (raw[8].strip() if len(raw) > 8 and raw[8].strip().startswith("http") else raw[7].strip())
+                if url.startswith("http"):
+                    rows.append({
+                        "ts": raw[0].strip(),
+                        "company": raw[2].strip(),
+                        "title": raw[3].strip(),
+                        "source": raw[4].strip() if len(raw) > 4 else "",
+                        "url": url,
+                    })
+
     rows.reverse()
-
-    companies = {clean(r.get("company")).lower() for r in rows if r.get("company")}
+    companies = {r["company"].lower() for r in rows if r["company"]}
     now_str = datetime.now().strftime("%d.%m.%Y %H:%M")
 
+    # UTF-8 guvenli Turkce basliklar (Windows pipe bozulmasina karsi escape ile)
+    baslik = "\u0130lkay Y\u0131ld\u0131z \u2014 7/24 Global Remote Onay & Outreach Listesi"
     lines = [
-        f"# ?lkay Y?ld?z ? 7/24 Global Remote Onay & Outreach Listesi ({now_str})",
+        f"# {baslik} ({now_str})",
         "",
-        f"Toplam farkl? ilan: **{len(rows)}** ({len(companies)} farkl? ?irket)",
+        f"Toplam farkl\u0131 ilan: **{len(rows)}** ({len(companies)} farkl\u0131 \u015firket)",
         "",
-        "| Tarih | ?irket | Pozisyon | Kaynak | Ba?vuru | Recruiter |",
+        "| Tarih | \u015eirket | Pozisyon | Kaynak | Ba\u015fvuru | Recruiter |",
         "| :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
 
     for r in rows[:60]:
-        ts = clean(r.get("timestamp"))[:16].replace("T", " ")
-        comp = clean(r.get("company")).replace("|", " ")
-        title = clean(r.get("title")).replace("|", " ")
-        src = clean(r.get("source")).replace("|", " ")
-        url = clean(r.get("resolved_url") or r.get("url"))
+        ts = r["ts"][:16].replace("T", " ")
+        comp = r["company"].replace("|", " ")
+        title = r["title"].replace("|", " ")
+        src = r["source"].replace("|", " ")
+        url = r["url"]
         li_q = quote_plus(f"{comp} recruiter OR talent acquisition")
         li_url = f"https://www.linkedin.com/search/results/people/?keywords={li_q}"
-        lines.append(f"| {ts} | **{comp}** | {title} | `{src}` | [Ba?vur]({url}) | [LinkedIn Ara]({li_url}) |")
+        lines.append(f"| {ts} | **{comp}** | {title} | `{src}` | [Ba\u015fvur]({url}) | [LinkedIn Ara]({li_url}) |")
 
     md_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
