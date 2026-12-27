@@ -331,11 +331,109 @@ def _select_remote_jobs(jobs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return deduped
 
 
+
+def load_seen_from_log() -> tuple[set[str], set[str]]:
+    """v2_application_log.csv icindeki tum gorulmus URL ve job_id'leri yukler."""
+    seen_urls: set[str] = set()
+    seen_ids: set[str] = set()
+    if LOG_CSV.exists():
+        try:
+            with LOG_CSV.open("r", encoding="utf-8", errors="ignore", newline="") as f:
+                reader = csv.DictReader(f)
+                for row in reader:
+                    jid = clean(row.get("job_id"))
+                    if jid:
+                        seen_ids.add(jid)
+                    for k in ("url", "resolved_url"):
+                        u = clean(row.get(k))
+                        if u:
+                            seen_urls.add(u)
+        except Exception:
+            pass
+    return seen_urls, seen_ids
+
+
+def fetch_extra_remote_sources(limit_per_source: int = 40) -> list[dict[str, Any]]:
+    """Jobicy, Himalayas ve RemoteOK gibi farkli sirketlerin dustugu acik API kaynaklarini tarar."""
+    out: list[dict[str, Any]] = []
+    headers = {"User-Agent": "IlkayCareerAutopilot/2.0 (+remote-job-discovery)"}
+
+    # 1) Jobicy API (global remote)
+    try:
+        r = requests.get(f"https://jobicy.com/api/v2/remote-jobs?count={min(limit_per_source, 50)}", headers=headers, timeout=15)
+        if r.ok:
+            for j in r.json().get("jobs", []):
+                url = clean(j.get("url"))
+                title = clean(j.get("jobTitle"))
+                company = clean(j.get("companyName")) or "Unknown"
+                if url and title:
+                    out.append({
+                        "title": title,
+                        "company": company,
+                        "url": url,
+                        "description": clean(j.get("jobExcerpt") or j.get("jobDescription"))[:1200],
+                        "source": "jobicy_api",
+                        "location": clean(j.get("jobGeo")) or "Remote Worldwide",
+                    })
+    except Exception:
+        pass
+
+    # 2) Himalayas API (startup & tech remote)
+    try:
+        r = requests.get(f"https://himalayas.app/jobs/api?limit={min(limit_per_source, 50)}", headers=headers, timeout=15)
+        if r.ok:
+            for j in r.json().get("jobs", []):
+                url = clean(j.get("applicationLink") or j.get("guid"))
+                title = clean(j.get("title"))
+                company = clean(j.get("companyName")) or "Unknown"
+                locs = j.get("locationRestrictions") or []
+                loc_str = ", ".join(locs) if isinstance(locs, list) and locs else "Remote Worldwide"
+                if url and title:
+                    out.append({
+                        "title": title,
+                        "company": company,
+                        "url": url,
+                        "description": clean(j.get("excerpt") or j.get("description"))[:1200],
+                        "source": "himalayas_api",
+                        "location": loc_str,
+                    })
+    except Exception:
+        pass
+
+    # 3) RemoteOK API
+    try:
+        r = requests.get("https://remoteok.com/api", headers=headers, timeout=15)
+        if r.ok:
+            items = r.json()
+            if isinstance(items, list):
+                for j in items[1 : limit_per_source + 1]:
+                    if not isinstance(j, dict):
+                        continue
+                    url = clean(j.get("apply_url") or j.get("url"))
+                    title = clean(j.get("position"))
+                    company = clean(j.get("company")) or "Unknown"
+                    if url and title:
+                        out.append({
+                            "title": title,
+                            "company": company,
+                            "url": url,
+                            "description": clean(j.get("description"))[:1200],
+                            "source": "remoteok_api",
+                            "location": clean(j.get("location")) or "Remote Worldwide",
+                        })
+    except Exception:
+        pass
+
+    return out
+
+
 def main() -> None:
     profile = load_profile()
     queries = load_queries()
     blacklist = load_blacklist(queries)
     applied = load_applied_state()
+    seen_log_urls, seen_log_ids = load_seen_from_log()
+    company_counts: dict[str, int] = {}
 
     max_apps = int(os.getenv("CAREER_MAX_APPS_PER_RUN", str(queries.get("rules", {}).get("max_apply_per_run", 8))))
     dry_run = os.getenv("CAREER_DRY_RUN", "0") == "1"
@@ -345,6 +443,7 @@ def main() -> None:
         + fetch_public_remote_jobs(limit_per_source=60)
         + fetch_trulyremotework_jobs(limit=30)
         + fetch_ashby_jobs(limit_per_board=15)
+        + fetch_extra_remote_sources(limit_per_source=40)
     )
     jobs = [j for j in jobs if str(j.get("source", "")).lower() != "remoteok_api"]
     jobs = _select_remote_jobs(jobs)
@@ -376,7 +475,13 @@ def main() -> None:
             continue
 
         job_id = make_job_id(title, company, raw_url)
-        if is_applied(applied, raw_url, job_id):
+        if is_applied(applied, raw_url, job_id) or raw_url in seen_log_urls or job_id in seen_log_ids:
+            continue
+        comp_key = clean(company).lower()
+        if comp_key and company_counts.get(comp_key, 0) >= 1:
+            continue
+        company_counts[comp_key] = company_counts.get(comp_key, 0) + 1
+        if False:
             continue
 
         if not is_target_role(title):
