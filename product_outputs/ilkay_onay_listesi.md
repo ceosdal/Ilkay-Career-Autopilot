@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (27.12.2026 21:16)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (27.12.2026 21:32)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **15**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **16**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -12,6 +12,7 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **7** | 2026-12-25 12:04 | **Vultr** | Resident Network Engineer | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-resident-network-engineer-vultr-1139497) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Vultr+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-25 12:04 | **AllTrails** | Outdoor Data Operations Contractor | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-outdoor-data-operations-contractor-alltrails-1139499) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=AllTrails+recruiter+OR+talent+acquisition) |
 | **6** | 2026-12-27 11:20 | **Airtable** | Renewals Associate | `greenhouse_airtable` | [Başvur](https://job-boards.greenhouse.io/airtable/jobs/8905022002) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Airtable+recruiter+OR+talent+acquisition) |
+| **4** | 2026-12-27 21:32 | **American Income Life Insurance Company** | Client Support Specialist (Work From Home) | `himalayas_api` | [Başvur](https://himalayas.app/companies/american-income-life-insurance-company/jobs/client-support-specialist-work-from-home-1179000274?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=American+Income+Life+Insurance+Company+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-27 14:16 | **BJAK** | People Operations Specialist - Regional | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172138-people-operations-specialist-regional) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=BJAK+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-27 11:20 | **YNAB** | Relentlessly Curious Payments Operations Specialist | `remotive_api` | [Başvur](https://ynab.pinpointhq.com/jobs/638386/hiring-process) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=YNAB+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-25 12:05 | **Sardine** | Fraud Ops Analyst | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-fraud-ops-analyst-sardine-1139449) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Sardine+recruiter+OR+talent+acquisition) |
