@@ -429,6 +429,38 @@ def fetch_extra_remote_sources(limit_per_source: int = 40) -> list[dict[str, Any
 
 
 
+
+def is_truly_global_remote(title: str, location: str = "", description: str = "") -> bool:
+    """Ilani sadece basliktan degil lokasyon ve aciklama metninden de kontrol ederek US-only / tek ulke kisitlarini eler."""
+    loc = (location or "").lower()
+    desc = (description or "").lower()
+    blob = f"{title} {loc} {desc}".lower()
+
+    strict_region_bans = (
+        "us only", "usa only", "u.s. only", "u.s.a. only", "united states only",
+        "must reside in the us", "must live in the us", "based in the us",
+        "authorized to work in the us", "work authorization in the united states",
+        "must be located in the united states", "us citizens only", "us citizen only",
+        "us persons only", "remote - us", "remote (us)", "us remote", "usa remote",
+        "canada only", "must reside in canada", "uk only", "must reside in the uk",
+        "united kingdom only", "eu only", "eea only", "must be in the eu",
+        "germany only", "german based", "france only", "spain only", "australia only",
+        "brazil only", "latam only", "apac only", "americas only", "north america only",
+        "singapore only", "japan only", "south korea only", "india only",
+    )
+    if any(b in blob for b in strict_region_bans):
+        return False
+
+    # Acikca tek ulke yazan lokasyon alanlarini ele (worldwide/anywhere yoksa)
+    positive_global = ("worldwide", "anywhere", "global", "remote - global", "all countries", "work from anywhere", "distributed", "emea", "turkey", "t?rkiye")
+    if loc and not any(g in loc for g in positive_global):
+        single_country_locs = ("united states", "usa", "us,", ", us", "canada", "united kingdom", "uk,", ", uk", "germany", "france", "spain", "berlin", "london", "munich", "new york", "san francisco", "california", "texas")
+        if any(sc in loc for sc in single_country_locs):
+            return False
+
+    return True
+
+
 def sync_onay_listesi_md() -> None:
     """Sadece junior / yeni mezun / apprentice / fellowship / automation / AI / ops seviyesindeki worldwide ilanlari listeler."""
     from datetime import datetime
@@ -529,7 +561,9 @@ def sync_onay_listesi_md() -> None:
         seen_companies.add(comp_key)
 
         score = 0
-        for w in ("fellow", "fellowship", "apprentice", "residency", "trainee", "graduate", "new grad", "early career", "intern"):
+        if not is_truly_global_remote(r["title"], r.get("location", ""), ""):
+            continue
+        for w in ("fellow", "fellowship", "apprentice", "apprenticeship", "residency", "trainee", "graduate", "new grad", "early career", "intern", "academy", "bootcamp", "launchpad", "accelerator", "rotational"):
             if w in t_low:
                 score += 10
         for w in ("junior", "associate", "entry"):
