@@ -430,7 +430,7 @@ def fetch_extra_remote_sources(limit_per_source: int = 40) -> list[dict[str, Any
 
 
 def sync_onay_listesi_md() -> None:
-    """v2_application_log.csv icindeki ilanlari worldwide + sirket basina 1 ilan + profile uygunluk sirasiyla ilkay_onay_listesi.md tablosuna yazar."""
+    """Sadece junior / yeni mezun / apprentice / fellowship / automation / AI / ops seviyesindeki worldwide ilanlari listeler."""
     from datetime import datetime
     from urllib.parse import quote_plus
 
@@ -473,47 +473,40 @@ def sync_onay_listesi_md() -> None:
                         "url": url,
                     })
 
-    # 1) Istenmeyen roller ve bolge kisitlari (Turkiye'den remote uyumu icin)
-    ban_words = (
+    # KESIN ELEME: Kidemli / yonetici / tek ulke kisitli roller
+    hard_ban = (
+        "senior", "sr.", "sr ", "lead", "tech lead", "principal", "staff",
+        "architect", "director", "head of", "vp ", "vice president", "chief",
+        "manager", "5+ year", "5+ yr", "7+ year", "10+ year",
         "defense", "clearance", "us only", "usa only", "united states only",
-        "canada only", "uk only", "singapore", "netherlands", "south korea",
-        "japan", "germany only", "france only", "spain only", "brazil only",
         "us remote", "usa remote", "us based", "us-based", "usa based",
-        "german based", "germany based", "uk based", "uk-based", "canada based",
-        "eu only", "eu-only", "eea only", "apac only", "latam only", "americas only",
-        "north america only", "australia only", "berlin", "munich", "london",
-        "principal ", "staff ", "vp ", "vice president", "director", "head of",
-    )
-    # 2) Ilkay'in profiline ve gelisimine en uygun pozitif sinyaller
-    # Hem egitim/mentorship hem maas veren programlar (en yuksek oncelik: +8)
-    growth_school_words = (
-        "fellow", "fellowship", "apprentice", "apprenticeship", "residency", "resident",
-        "trainee", "graduate", "grad program", "rotational", "academy", "bootcamp",
-        "early career", "new grad", "university grad", "growth school", "paid intern",
-        "internship", "development program", "launchpad", "accelerator",
-    )
-    boost_words = (
-        "ai", "automation", "workflow", "operations", "ops", "associate", "junior",
-        "entry", "support", "specialist", "analyst", "growth", "python", "sql",
-        "data", "product", "customer success", "no-code", "developer", "engineer", "technical",
+        "canada only", "canada based", "uk only", "uk based", "uk-based",
+        "germany only", "german based", "germany based", "france only",
+        "spain only", "brazil only", "netherlands", "singapore", "south korea",
+        "japan", "eu only", "eu-only", "eea only", "apac only", "latam only",
+        "americas only", "north america only", "australia only", "berlin",
+        "munich", "london",
     )
 
-    def score_row(r: dict[str, str]) -> int:
-        t = (r["title"] + " " + r["source"]).lower()
-        s = 0
-        for w in growth_school_words:
-            if w in t:
-                s += 8
-        for w in boost_words:
-            if w in t:
-                s += 3
-        if "senior" in t:
-            s -= 5
-        if r["source"] in ("jobicy_api", "himalayas_api", "remoteok_api", "remotive_api", "arbeitnow_api"):
-            s += 4
-        return s
+    # SADECE BU SEVIYELERE UYANLAR (Junior, Yeni Mezun, Egitim+Maas programlari, Entry/Associate)
+    level_keywords = (
+        "junior", "jr.", "jr ", "associate", "entry", "entry-level", "new grad",
+        "graduate", "grad program", "university grad", "early career",
+        "intern", "internship", "paid intern", "trainee", "apprentice",
+        "apprenticeship", "fellow", "fellowship", "residency", "resident",
+        "rotational", "academy", "bootcamp", "launchpad", "accelerator",
+        "assistant", "coordinator", "specialist", "analyst", "support",
+        "operations", "ops",
+    )
 
-    # En yeniler once, sonra sirket basina KESINLIKLE MAKSIMUM 1 ILAN
+    # Ilkay'in teknik gucu (Mekatronik + Yazilim + Otomasyon + AI)
+    skill_boost = (
+        "ai", "automation", "workflow", "python", "sql", "data", "no-code",
+        "low-code", "api", "developer", "engineer", "technical", "software",
+        "backend", "qa", "testing", "robot", "embedded", "mechatronic",
+        "solutions", "implementation", "integration",
+    )
+
     raw_rows.reverse()
     seen_companies: set[str] = set()
     filtered_rows: list[dict[str, str]] = []
@@ -522,22 +515,43 @@ def sync_onay_listesi_md() -> None:
         comp_key = r["company"].strip().lower()
         if not comp_key or comp_key in seen_companies:
             continue
-        blob = (r["title"] + " " + r["company"]).lower()
-        if any(b in blob for b in ban_words):
+        t_low = r["title"].lower()
+        blob = (t_low + " " + r["company"].lower())
+
+        # 1) Kidemli / tek ulke / manager kesin eleme
+        if any(b in blob for b in hard_ban):
             continue
+
+        # 2) Junior / yeni mezun / apprentice / associate / specialist / ops seviyesi sarti
+        if not any(k in t_low for k in level_keywords):
+            continue
+
         seen_companies.add(comp_key)
-        r["score"] = str(score_row(r))
+
+        score = 0
+        for w in ("fellow", "fellowship", "apprentice", "residency", "trainee", "graduate", "new grad", "early career", "intern"):
+            if w in t_low:
+                score += 10
+        for w in ("junior", "associate", "entry"):
+            if w in t_low:
+                score += 6
+        for w in skill_boost:
+            if w in t_low:
+                score += 3
+        if r["source"] in ("jobicy_api", "himalayas_api", "remoteok_api", "remotive_api", "arbeitnow_api"):
+            score += 4
+
+        r["score"] = str(score)
         filtered_rows.append(r)
 
-    # En yuksek uyum puani + en guncel tarih siralamasi
     filtered_rows.sort(key=lambda x: (int(x["score"]), x["ts"]), reverse=True)
 
     now_str = datetime.now().strftime("%d.%m.%Y %H:%M")
-    baslik = "\u0130lkay Y\u0131ld\u0131z \u2014 7/24 Global Remote Onay & Outreach Listesi"
+    baslik = "\u0130lkay Y\u0131ld\u0131z \u2014 Junior / Yeni Mezun / Global Remote Liste"
     lines = [
         f"# {baslik} ({now_str})",
         "",
-        f"\u015eirket ba\u015f\u0131na **1 ilan** kural\u0131 aktif \u00b7 Toplam farkl\u0131 \u015firket: **{len(filtered_rows)}** (T\u00fcm kaynaklar: Jobicy, Himalayas, RemoteOK, Remotive, Arbeitnow, Greenhouse, Lever, Ashby)",
+        f"Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar \u00b7 \u015eirket ba\u015f\u0131na **1 ilan** \u00b7 Toplam farkl\u0131 \u015firket: **{len(filtered_rows)}**",
         "",
         "| Puan | Tarih | \u015eirket | Pozisyon | Kaynak | Ba\u015fvuru | Recruiter |",
         "| :---: | :--- | :--- | :--- | :--- | :--- | :--- |",
