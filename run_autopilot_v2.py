@@ -336,9 +336,10 @@ def load_seen_from_log() -> tuple[set[str], set[str]]:
     """v2_application_log.csv icindeki tum gorulmus URL ve job_id'leri yukler."""
     seen_urls: set[str] = set()
     seen_ids: set[str] = set()
-    if LOG_CSV.exists():
+    log_file = OUT / "v2_application_log.csv"
+    if log_file.exists():
         try:
-            with LOG_CSV.open("r", encoding="utf-8", errors="ignore", newline="") as f:
+            with log_file.open("r", encoding="utf-8", errors="ignore", newline="") as f:
                 reader = csv.DictReader(f)
                 for row in reader:
                     jid = clean(row.get("job_id"))
