@@ -1,12 +1,8 @@
 # Career Brief
 
-- generated_at: 2026-12-25T16:02:11.816393+00:00
-- jobs_seen: 0
-- jobs_scored: 0
-- queue_size: 0
-- applications_ready: 0
-- applications_sent: 0
-- followups_ready: 0
-- inbox_events: 50
-- auto_apply: True
-- dry_run: False
+Generated at: 2026-12-27T11:19:55.816328+00:00
+Jobs seen: 12
+Packets created: 1
+
+## Top packets
+- Senior React Full-stack Developer @ Lemon.io — score 0

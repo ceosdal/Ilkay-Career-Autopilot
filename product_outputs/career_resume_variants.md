@@ -1,6 +1,8 @@
-# Resume Variants for İlkay Yıldız
+# Resume Variants
 
-## Product engineer
+# İlkay Yıldız — Tailored Resume Notes
+
+## Senior React Full-stack Developer
 - Strong product thinking
 - Integrations and automation
 - Portfolio: https://sites.google.com/view/ilkay-yildiz-portfolio/full-page-embed
@@ -13,4 +15,6 @@
 ## AI automation engineer
 - AI-assisted automation
 - Rapid iteration
-- Core skills: HTML, CSS, JavaScript, TypeScript, React, Git, GitHub, Figma
+- Core skills: ['Python', 'SQL', 'JavaScript', 'TypeScript', 'React', 'Node.js', 'HTML', 'CSS'], ['PostgreSQL', 'MongoDB', 'Document Intelligence', 'Retrieval Systems', 'Structured Outputs', 'Human Review'], ['Git', 'GitHub', 'Debugging', 'Problem-Solving', 'Documentation', 'Process Improvement'], ['Market Research', 'Competitor Research', 'Synthesis', 'Task Breakdown', 'Deadlines'], ['Client Communication', 'Operations Support', 'Follow-Up Routines', 'Clear Writing']
+
+---

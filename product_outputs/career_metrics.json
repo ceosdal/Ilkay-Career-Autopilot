@@ -1,10 +1,6 @@
 {
-  "generated_at": "2026-12-25T16:02:11.816410+00:00",
-  "applied_ids": [],
-  "reply_counts": {
-    "interview": 23,
-    "offer": 4,
-    "rejection": 0,
-    "received": 23
-  }
+  "generated_at": "2026-12-27T11:19:55.815405+00:00",
+  "jobs_seen": 12,
+  "packets_created": 1,
+  "remote_only": true
 }
