@@ -211,11 +211,26 @@ def is_blacklisted(text: str, blacklist: set[str]) -> bool:
 
 
 def is_target_role(title: str) -> bool:
-    low = title.lower()
-    if any(pat in low for pat in EXCLUDED_TITLE_PATTERNS):
+    low = clean(title).lower()
+    if not low:
         return False
-    return bool(TARGET_RE.search(low))
-
+    # Senior / Defense / Yonetici rollerini kesin ele
+    exclude_terms = (
+        "senior", "sr.", "sr ", "staff", "principal", "lead ", "tech lead",
+        "director", "head of", "vp ", "vice president", "architect",
+        "defense", "manager", "befristet", "phd", "10+ years", "8+ years"
+    )
+    if any(bad in low for bad in exclude_terms):
+        return False
+    include_terms = (
+        "junior", "jr", "associate", "entry", "trainee", "intern",
+        "automation", "workflow", "ai ", "n8n", "make", "zapier",
+        "growth", "revops", "operations", "support", "solutions",
+        "implementation", "onboarding", "qa", "test", "data", "sql",
+        "python", "frontend", "front-end", "full stack", "fullstack",
+        "web developer", "software engineer", "it ", "systems"
+    )
+    return any(good in low for good in include_terms)
 
 def fetch_trulyremotework_jobs(limit: int = 30) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
