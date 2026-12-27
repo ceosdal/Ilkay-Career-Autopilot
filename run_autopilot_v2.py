@@ -428,6 +428,52 @@ def fetch_extra_remote_sources(limit_per_source: int = 40) -> list[dict[str, Any
     return out
 
 
+
+def sync_onay_listesi_md() -> None:
+    """v2_application_log.csv icindeki tum ilanlari product_outputs/ilkay_onay_listesi.md tablosuna yazar."""
+    from datetime import datetime
+    from urllib.parse import quote_plus
+
+    log_file = OUT / "v2_application_log.csv"
+    md_file = OUT / "ilkay_onay_listesi.md"
+    if not log_file.exists():
+        return
+
+    rows: list[dict[str, str]] = []
+    with log_file.open("r", encoding="utf-8", errors="ignore", newline="") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            if row.get("company") and row.get("title") and (row.get("url") or row.get("resolved_url")):
+                rows.append(row)
+
+    # En yenisi en ustte
+    rows.reverse()
+
+    companies = {clean(r.get("company")).lower() for r in rows if r.get("company")}
+    now_str = datetime.now().strftime("%d.%m.%Y %H:%M")
+
+    lines = [
+        f"# ?lkay Y?ld?z ? 7/24 Global Remote Onay & Outreach Listesi ({now_str})",
+        "",
+        f"Toplam farkl? ilan: **{len(rows)}** ({len(companies)} farkl? ?irket)",
+        "",
+        "| Tarih | ?irket | Pozisyon | Kaynak | Ba?vuru | Recruiter |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+    ]
+
+    for r in rows[:60]:
+        ts = clean(r.get("timestamp"))[:16].replace("T", " ")
+        comp = clean(r.get("company")).replace("|", " ")
+        title = clean(r.get("title")).replace("|", " ")
+        src = clean(r.get("source")).replace("|", " ")
+        url = clean(r.get("resolved_url") or r.get("url"))
+        li_q = quote_plus(f"{comp} recruiter OR talent acquisition")
+        li_url = f"https://www.linkedin.com/search/results/people/?keywords={li_q}"
+        lines.append(f"| {ts} | **{comp}** | {title} | `{src}` | [Ba?vur]({url}) | [LinkedIn Ara]({li_url}) |")
+
+    md_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     profile = load_profile()
     queries = load_queries()
@@ -555,6 +601,11 @@ def main() -> None:
         f"Başarılı: {success_count} | Kayıtlı başvuru URL: {len(applied['submitted_urls'])}"
     )
 
+
+    try:
+        sync_onay_listesi_md()
+    except Exception as _e:
+        print(f'[v2] onay listesi sync hata: {_e}')
 
 if __name__ == "__main__":
     main()
