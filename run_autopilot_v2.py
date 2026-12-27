@@ -484,8 +484,8 @@ def sync_onay_listesi_md() -> None:
         "germany only", "german based", "germany based", "france only",
         "spain only", "brazil only", "netherlands", "singapore", "south korea",
         "japan", "eu only", "eu-only", "eea only", "apac only", "latam only",
-        "americas only", "north america only", "australia only", "berlin",
-        "munich", "london",
+        "americas only", "north america", "australia only", "berlin",
+        "munich", "london", "counsel", "legal", "attorney", "casino", "gambling",
     )
 
     # SADECE BU SEVIYELERE UYANLAR (Junior, Yeni Mezun, Egitim+Maas programlari, Entry/Associate)
