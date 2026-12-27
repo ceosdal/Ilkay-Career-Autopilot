@@ -485,16 +485,25 @@ def sync_onay_listesi_md() -> None:
         "principal ", "staff ", "vp ", "vice president", "director", "head of",
     )
     # 2) Ilkay'in profiline ve gelisimine en uygun pozitif sinyaller
+    # Hem egitim/mentorship hem maas veren programlar (en yuksek oncelik: +8)
+    growth_school_words = (
+        "fellow", "fellowship", "apprentice", "apprenticeship", "residency", "resident",
+        "trainee", "graduate", "grad program", "rotational", "academy", "bootcamp",
+        "early career", "new grad", "university grad", "growth school", "paid intern",
+        "internship", "development program", "launchpad", "accelerator",
+    )
     boost_words = (
         "ai", "automation", "workflow", "operations", "ops", "associate", "junior",
-        "graduate", "fellow", "intern", "entry", "support", "specialist", "analyst",
-        "growth", "python", "sql", "data", "product", "customer success", "no-code",
-        "developer", "engineer", "technical",
+        "entry", "support", "specialist", "analyst", "growth", "python", "sql",
+        "data", "product", "customer success", "no-code", "developer", "engineer", "technical",
     )
 
     def score_row(r: dict[str, str]) -> int:
         t = (r["title"] + " " + r["source"]).lower()
         s = 0
+        for w in growth_school_words:
+            if w in t:
+                s += 8
         for w in boost_words:
             if w in t:
                 s += 3
