@@ -401,6 +401,30 @@ def fetch_extra_remote_sources(limit_per_source: int = 40) -> list[dict[str, Any
     except Exception:
         pass
 
+    # 0) WeWorkRemotely RSS (global remote programming/devops)
+    try:
+        import xml.etree.ElementTree as ET
+        r = requests.get("https://weworkremotely.com/categories/remote-programming-jobs.rss", headers=headers, timeout=15)
+        if r.ok and r.text:
+            root = ET.fromstring(r.text)
+            for item in root.findall(".//item")[:limit_per_source]:
+                raw_title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                if ":" in raw_title:
+                    comp, role = [x.strip() for x in raw_title.split(":", 1)]
+                else:
+                    comp, role = "WeWorkRemotely", raw_title
+                if comp and role and link:
+                    out.append({
+                        "company": comp,
+                        "title": role,
+                        "source": "weworkremotely_rss",
+                        "location": "Remote Worldwide",
+                        "url": link,
+                    })
+    except Exception:
+        pass
+
     # 3) RemoteOK API
     try:
         r = requests.get("https://remoteok.com/api", headers=headers, timeout=15)
