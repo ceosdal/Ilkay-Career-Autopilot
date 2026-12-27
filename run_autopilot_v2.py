@@ -516,7 +516,7 @@ def sync_onay_listesi_md() -> None:
         "germany only", "german based", "germany based", "france only",
         "spain only", "brazil only", "netherlands", "singapore", "south korea",
         "japan", "eu only", "eu-only", "eea only", "apac only", "latam only",
-        "americas only", "north america", "australia only", "berlin",
+        "americas only", "north america", "australia only", "europe", "emea", "berlin",
         "munich", "london", "counsel", "legal", "attorney", "casino", "gambling",
     )
 
