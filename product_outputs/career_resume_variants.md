@@ -2,7 +2,7 @@
 
 # İlkay Yıldız — Tailored Resume Notes
 
-## Senior React Full-stack Developer
+## Relentlessly Curious Payments Operations Specialist
 - Strong product thinking
 - Integrations and automation
 - Portfolio: https://sites.google.com/view/ilkay-yildiz-portfolio/full-page-embed
