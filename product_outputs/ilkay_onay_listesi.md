@@ -1,10 +1,12 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (28.12.2026 01:16)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (28.12.2026 01:32)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **17**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **19**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| **13** | 2026-12-28 01:32 | **RealityJam** | Junior Game Developer | `himalayas_api` | [Başvur](https://himalayas.app/companies/realityjam/jobs/junior-game-developer?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=RealityJam+recruiter+OR+talent+acquisition) |
 | **12** | 2026-12-27 11:20 | **Gitlab** | Associate Backend Engineer | `greenhouse_gitlab` | [Başvur](https://job-boards.greenhouse.io/gitlab/jobs/8955474002) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Gitlab+recruiter+OR+talent+acquisition) |
+| **10** | 2026-12-28 01:32 | **Boomering Inc** | E-commerce Digital Marketing Associate | `himalayas_api` | [Başvur](https://himalayas.app/companies/boomering-inc/jobs/e-commerce-digital-marketing-associate?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Boomering+Inc+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-27 11:20 | **Circuithub** | Software Engineer, Operations Research | `arbeitnow_api` | [Başvur](https://www.arbeitnow.com/jobs/companies/circuithub/remote-software-engineer-operations-research-212898) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Circuithub+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-27 11:20 | **Anthropic** | Anthropic Fellows Program, ML Systems & Reinforcement Learning | `greenhouse_anthropic` | [Başvur](https://job-boards.greenhouse.io/anthropic/jobs/5183051008) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Anthropic+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-25 12:05 | **Thomson Reuters** | Audit/Accounting AI Solutions Specialist | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-audit-accounting-ai-solutions-specialist-thomson-reuters-1139431) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Thomson+Reuters+recruiter+OR+talent+acquisition) |
