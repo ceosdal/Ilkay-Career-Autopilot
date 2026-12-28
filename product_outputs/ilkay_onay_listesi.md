@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (28.12.2026 12:46)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (28.12.2026 13:02)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **25**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **26**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -8,6 +8,7 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **14** | 2026-12-28 11:47 | **Mondelēz International** | Project Intern, MDS | `himalayas_api` | [Başvur](https://himalayas.app/companies/mondelez-international/jobs/project-intern-mds?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Mondel%C4%93z+International+recruiter+OR+talent+acquisition) |
 | **13** | 2026-12-28 01:32 | **RealityJam** | Junior Game Developer | `himalayas_api` | [Başvur](https://himalayas.app/companies/realityjam/jobs/junior-game-developer?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=RealityJam+recruiter+OR+talent+acquisition) |
 | **12** | 2026-12-27 11:20 | **Gitlab** | Associate Backend Engineer | `greenhouse_gitlab` | [Başvur](https://job-boards.greenhouse.io/gitlab/jobs/8955474002) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Gitlab+recruiter+OR+talent+acquisition) |
+| **10** | 2026-12-28 13:02 | **SICODA GmbH** | Informationssicherheit - Junior (m/w/d) | `arbeitnow_api` | [Başvur](https://www.arbeitnow.com/jobs/companies/sicoda-gmbh/informationssicherheit-junior-berlin-462362) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=SICODA+GmbH+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-28 12:01 | **ANGI** | Sales Associate | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172426-sales-associate-2) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=ANGI+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-28 03:31 | **Bjak** | Business Operations Associate | `himalayas_api` | [Başvur](https://himalayas.app/companies/bjak/jobs/business-operations-associate-5189031964?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Bjak+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-28 03:31 | **Deeter Analytics** | Junior Quantitative Researcher | `himalayas_api` | [Başvur](https://himalayas.app/companies/deeter-analytics/jobs/junior-quantitative-researcher?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Deeter+Analytics+recruiter+OR+talent+acquisition) |
