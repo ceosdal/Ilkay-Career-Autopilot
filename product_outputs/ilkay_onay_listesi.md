@@ -1,10 +1,11 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (28.12.2026 17:02)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (28.12.2026 17:16)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **30**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **31**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
 | **19** | 2026-12-28 10:04 | **Evio Pharmacy Solutions** | Associate AI Software Engineer | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172402-associate-ai-software-engineer) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Evio+Pharmacy+Solutions+recruiter+OR+talent+acquisition) |
+| **14** | 2026-12-28 17:16 | **SPIRIT/21** | SAP Public Cloud Consultant (w/m/d) - intern | `himalayas_api` | [Başvur](https://himalayas.app/companies/spirit-21/jobs/sap-public-cloud-consultant-w-m-d-intern?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=SPIRIT%2F21+recruiter+OR+talent+acquisition) |
 | **14** | 2026-12-28 11:47 | **Mondelēz International** | Project Intern, MDS | `himalayas_api` | [Başvur](https://himalayas.app/companies/mondelez-international/jobs/project-intern-mds?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Mondel%C4%93z+International+recruiter+OR+talent+acquisition) |
 | **13** | 2026-12-28 01:32 | **RealityJam** | Junior Game Developer | `himalayas_api` | [Başvur](https://himalayas.app/companies/realityjam/jobs/junior-game-developer?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=RealityJam+recruiter+OR+talent+acquisition) |
 | **12** | 2026-12-27 11:20 | **Gitlab** | Associate Backend Engineer | `greenhouse_gitlab` | [Başvur](https://job-boards.greenhouse.io/gitlab/jobs/8955474002) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Gitlab+recruiter+OR+talent+acquisition) |
