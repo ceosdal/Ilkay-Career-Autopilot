@@ -1,6 +1,6 @@
 # Career Brief
 
-Generated at: 2026-12-28T10:46:14.477446+00:00
+Generated at: 2026-12-28T11:02:08.374603+00:00
 Jobs seen: 12
 Packets created: 1
 
