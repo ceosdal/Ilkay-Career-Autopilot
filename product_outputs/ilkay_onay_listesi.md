@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (28.12.2026 08:01)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (28.12.2026 08:16)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **21**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **22**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -13,6 +13,7 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **10** | 2026-12-27 11:20 | **Anthropic** | Anthropic Fellows Program, ML Systems & Reinforcement Learning | `greenhouse_anthropic` | [Başvur](https://job-boards.greenhouse.io/anthropic/jobs/5183051008) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Anthropic+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-25 12:05 | **Thomson Reuters** | Audit/Accounting AI Solutions Specialist | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-audit-accounting-ai-solutions-specialist-thomson-reuters-1139431) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Thomson+Reuters+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-25 12:04 | **Unisys** | Associate Systems Admin | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-associate-systems-admin-unisys-1139481) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Unisys+recruiter+OR+talent+acquisition) |
+| **7** | 2026-12-28 08:16 | **Commvault** | Implementation Specialist, Professional Services | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172378-implementation-specialist-professional-services) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Commvault+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-25 12:04 | **Vultr** | Resident Network Engineer | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-resident-network-engineer-vultr-1139497) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Vultr+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-25 12:04 | **AllTrails** | Outdoor Data Operations Contractor | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-outdoor-data-operations-contractor-alltrails-1139499) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=AllTrails+recruiter+OR+talent+acquisition) |
 | **6** | 2026-12-27 11:20 | **Airtable** | Renewals Associate | `greenhouse_airtable` | [Başvur](https://job-boards.greenhouse.io/airtable/jobs/8905022002) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Airtable+recruiter+OR+talent+acquisition) |
