@@ -5,9 +5,9 @@ job_id,title,company,location,remote,source
 1680495,Remote Office Assistant,Coalition Technologies,Worldwide,True,remotive_api
 2091171,Customer Service Representative,ShyftOff,USA,True,remotive_api
 2086540,Inside Sales Contractor,"Credit Wellness, LLC",Worldwide,True,remotive_api
+1139538,Content Orchestrator,Mission Inbox,Remote,True,remoteok_api
 1139536,"Director, Federal PPS & Partner Delivery (Remote)",CrowdStrike,US Only,True,remoteok_api
 1139535,Professional Services Associate Project Manager (Remote),CrowdStrike,US Only,True,remoteok_api
 1139534,Professional Services Technical Operations Engineer- Agentic AI (Remote),CrowdStrike,US Only,True,remoteok_api
 1139533,Senior Marketing Orchestration Manager,Ping Identity,US Only,True,remoteok_api
 1139531,Staff Machine Learning Scientist (R14406),Oportun,Worldwide,True,remoteok_api
-1139530,Full Stack Software Engineer,SkyCell AG,Remote,True,remoteok_api
