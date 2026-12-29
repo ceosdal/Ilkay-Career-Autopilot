@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 05:16)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 05:32)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **41**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **42**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -23,6 +23,7 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **10** | 2026-12-27 11:20 | **Anthropic** | Anthropic Fellows Program, ML Systems & Reinforcement Learning | `greenhouse_anthropic` | [Başvur](https://job-boards.greenhouse.io/anthropic/jobs/5183051008) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Anthropic+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-25 12:05 | **Thomson Reuters** | Audit/Accounting AI Solutions Specialist | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-audit-accounting-ai-solutions-specialist-thomson-reuters-1139431) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Thomson+Reuters+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-25 12:04 | **Unisys** | Associate Systems Admin | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-associate-systems-admin-unisys-1139481) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Unisys+recruiter+OR+talent+acquisition) |
+| **7** | 2026-12-29 05:32 | **Fortive** | Technical Support Supervisor | `himalayas_api` | [Başvur](https://himalayas.app/companies/fortive/jobs/technical-support-supervisor?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Fortive+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-29 03:16 | **Turner & Townsend** | Technical Program Management Support | `himalayas_api` | [Başvur](https://himalayas.app/companies/turner-townsend/jobs/technical-program-management-support-4363379151?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Turner+%26+Townsend+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-28 14:16 | **Kinsta** | Support Engineer - AMERS - FTC | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172446-support-engineer-amers-ftc) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Kinsta+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-28 08:16 | **Commvault** | Implementation Specialist, Professional Services | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172378-implementation-specialist-professional-services) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Commvault+recruiter+OR+talent+acquisition) |
