@@ -84,6 +84,20 @@
     "currency": null
   },
   {
+    "job_id": "1139558",
+    "title": "Cloud Services Software Engineer",
+    "company": "NVIDIA",
+    "location": "US Only",
+    "remote": true,
+    "source": "remoteok_api",
+    "url": "https://remoteOK.com/remote-jobs/remote-cloud-services-software-engineer-nvidia-1139558",
+    "apply_url": "https://remoteOK.com/remote-jobs/remote-cloud-services-software-engineer-nvidia-1139558",
+    "description": " Joining NVIDIA's DGX Cloud Team means contributing to the infrastructure that powers our innovative AI research. This team focuses on optimizing efficiency and resiliency of ML workloads, as well as developing scalable AI infrastructure tools and services. Our objective is to deliver a stable, scalable environment for AI researchers, providing them with the vital resources and scale to champion innovation.    We are seeking a distributed software engineer to join our team! As a Senior engineer, you'll be instrumental in developing and optimizing AI infrastructure services to bring peak AI performance and high resiliency for DGX Cloud. Your expertise in cloud services software architecture that drives the full resilience stack that will deliver an AI platform that redefines what is possible. This is an exceptional opportunity to push the boundaries of technology and shape the future of AI and the Cloud, and work with a world-class team of like-minded engineers.     What You Will Be Doing:   As a software engineer specializing in backend development, you'll work in a dedicated team to enhance the infrastructure and products that underpin NVIDIA's AI platforms. Your work will be essential in enabling innovative AI research, focusing on:    Developing solutions at the intersection of machine learning, distributed systems, and high-performance computing, supplying to the advancement of AI technologies.    Designing, developing, and optimizing (micro-)services orchestrated by Kubernetes to provide large-scale AI training workflows on AI training supercomputers located at major CSPs, with resiliency and efficiency.    Co-designing and implementing the APIs that allow these services to integrate vertically with NVIDIA's resiliency stacks, ranging from tier-0 telemetry services to break/fix automation services to checkpoint and execution systems.    Crafting a submission abstraction that enables model engineers and training platforms/frameworks to seamlessly submit long-run",
+    "snippet": "",
+    "contact_email": null,
+    "currency": null
+  },
+  {
     "job_id": "1139549",
     "title": "Senior HPC Networking Engineer",
     "company": "Mirantis",
@@ -149,20 +163,6 @@
     "url": "https://remoteOK.com/remote-jobs/remote-senior-director-of-engineering-security-solutions-ai-first-pdi-technologies-1139541",
     "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-director-of-engineering-security-solutions-ai-first-pdi-technologies-1139541",
     "description": " At PDI Technologies, we empower some of the world's leading convenience retail and petroleum brands with cutting-edge technology solutions that drive growth and operational efficiency. By âConnecting Convenienceâ across the globe, we empower businesses to increase productivity, make more informed decisions, and engage faster with customers through loyalty programs, shopper insights, and unmatched real-time market intelligence via mobile applications, such as GasBuddy.Â Weâre a global team committed to excellence, collaboration, and driving real impact. Explore our opportunities and become part of a company that values diversity, integrity, and growth.    We are looking for an AI-First Senior Director of Engineering to lead the engineering organization for our Security Solutions segment. You will set the segment's engineering strategy and roadmap, lead a multi-level organization of directors, managers, and teams, and deliver secure, resilient, and scalable security products and services.   You will also change how that organization builds software. Our AI-First Engineers use tools such as Claude Code, GitHub Copilot, and agentic frameworks to ship complete products at 3x to 5x traditional velocity. Your job is to make that the way every team works, without lowering the bar on security, quality, or reliability.   This is a leadership role for someone who still builds. You will use these tools yourself, know where they fail, and make decisions from that experience. As a member of the Security Solutions leadership team, you will partner with executive stakeholders to shape the segment's direction and growth.    What You'll Do    Lead the AI-first shift   AI-First Operating Model:  Redesign how teams plan, build, review, test, and release software around AI agents, including team size, roles, and handoffs.  Measured Results:  Set a baseline, then track delivery speed, quality, and cost. Expand what works and stop what doesn't.  AI in Our Products:  Partner with Pr",
-    "snippet": "",
-    "contact_email": null,
-    "currency": null
-  },
-  {
-    "job_id": "1139540",
-    "title": "Senior Technical Support Representative",
-    "company": "Entrata",
-    "location": "US Only",
-    "remote": true,
-    "source": "remoteok_api",
-    "url": "https://remoteOK.com/remote-jobs/remote-senior-technical-support-representative-entrata-1139540",
-    "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-technical-support-representative-entrata-1139540",
-    "description": "  Since 2003, Entrata has evolved from a visionary, student-led startup into a global leader in AI-driven property management technology. Today, we power the industry's most essential operating system, serving owners and residents worldwide through a comprehensive suite of intelligent leasing, payment, and communication tools powered by cutting-edge AI. With a proven track record of sustained growth and a global team of more than 2,200 employees, we offer the rare combination of established stability and high-velocity innovation. Recognized by the Silicon Slopes Hall of Fame and the Utah Business Fast 50, Entrata fosters a culture of radical transparency and entrepreneurial energy. At Entrata, we create an environment where different perspectives are valued and respected. Those perspectives challenge assumptions, strengthen our decisions, and raise the bar as we reshape the global living experience through AI-powered solutions.   The Senior Technical Support Engineer provides advanced technical assistance to customers utilizing a suite of property management solutions. This role involves troubleshooting, diagnosing, and resolving complex software-related issues while maintaining a high level of professionalism and customer service. The Senior Technical Support Engineer applies substantial knowledge and expertise to handle a wide range of tasks, contributes to process improvements, and mentors junior team members.   Â    This role requires a Monday through Friday schedule from either 8:00 AMâ5:00 PM MT or 9:00 am-6:00 pm MT.  Responsibilities     Provide technical support and troubleshooting via telephone, ticketing systems, and chat, handling more complex and escalated issues.       Develop deep subject matter expertise in core technologies and multiple specialized technology areas.       Maintain ownership of assigned incidents from initial report through resolution, ensuring thorough communication and timely updates.       Educate customers on software functiona",
     "snippet": "",
     "contact_email": null,
     "currency": null
