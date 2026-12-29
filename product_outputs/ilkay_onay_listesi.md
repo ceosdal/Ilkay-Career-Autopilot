@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 21:01)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 21:16)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **58**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **59**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -40,6 +40,7 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **7** | 2026-12-25 12:04 | **Vultr** | Resident Network Engineer | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-resident-network-engineer-vultr-1139497) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Vultr+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-25 12:04 | **AllTrails** | Outdoor Data Operations Contractor | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-outdoor-data-operations-contractor-alltrails-1139499) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=AllTrails+recruiter+OR+talent+acquisition) |
 | **6** | 2026-12-27 11:20 | **Airtable** | Renewals Associate | `greenhouse_airtable` | [Başvur](https://job-boards.greenhouse.io/airtable/jobs/8905022002) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Airtable+recruiter+OR+talent+acquisition) |
+| **4** | 2026-12-29 21:16 | **Spreetail Inc.** | TikTok Shop Operations Specialist | `himalayas_api` | [Başvur](https://himalayas.app/companies/spreetail-inc/jobs/tiktok-shop-operations-specialist?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Spreetail+Inc.+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-29 19:31 | **Melita Group** | Employee Support Advocate | `himalayas_api` | [Başvur](https://himalayas.app/companies/melita-group/jobs/employee-support-advocate?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Melita+Group+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-29 19:31 | **ACD Connect** | Support Specialist - W | `himalayas_api` | [Başvur](https://himalayas.app/companies/acd-connect/jobs/support-specialist-w?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=ACD+Connect+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-29 11:46 | **Guidehouse** | ServiceNow Help Desk Support | `himalayas_api` | [Başvur](https://himalayas.app/companies/guidehouse/jobs/servicenow-help-desk-support-2067754072?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Guidehouse+recruiter+OR+talent+acquisition) |
@@ -53,4 +54,3 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **4** | 2026-12-28 15:32 | **Dedalus** | Applikationsspezialist:in (m/w/d) für den Fachsupport im Bereich Medizincontroll | `himalayas_api` | [Başvur](https://himalayas.app/companies/dedalus-com/jobs/applikationsspezialist-in-m-w-d-fur-den-fachsupport-im-bereich-medizincontroll?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Dedalus+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-28 14:16 | **Palmetto Clean Technology** | Tech Support Specialist I (Spanish Bilingual) | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172448-tech-support-specialist-i-spanish-bilingual-2) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Palmetto+Clean+Technology+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-28 07:16 | **2U** | Product Support Specialist I | `himalayas_api` | [Başvur](https://himalayas.app/companies/2u/jobs/product-support-specialist-i?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=2U+recruiter+OR+talent+acquisition) |
-| **4** | 2026-12-28 00:02 | **Unite Us** | Operations Analyst | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172278-operations-analyst-6) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Unite+Us+recruiter+OR+talent+acquisition) |
