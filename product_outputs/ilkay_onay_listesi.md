@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 00:31)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 00:46)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **33**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **34**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -26,6 +26,7 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **7** | 2026-12-25 12:04 | **Vultr** | Resident Network Engineer | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-resident-network-engineer-vultr-1139497) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Vultr+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-25 12:04 | **AllTrails** | Outdoor Data Operations Contractor | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-outdoor-data-operations-contractor-alltrails-1139499) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=AllTrails+recruiter+OR+talent+acquisition) |
 | **6** | 2026-12-27 11:20 | **Airtable** | Renewals Associate | `greenhouse_airtable` | [Başvur](https://job-boards.greenhouse.io/airtable/jobs/8905022002) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Airtable+recruiter+OR+talent+acquisition) |
+| **4** | 2026-12-29 00:46 | **Binance** | Techical Support | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172831-techical-support) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Binance+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-28 15:32 | **Dedalus** | Applikationsspezialist:in (m/w/d) für den Fachsupport im Bereich Medizincontroll | `himalayas_api` | [Başvur](https://himalayas.app/companies/dedalus-com/jobs/applikationsspezialist-in-m-w-d-fur-den-fachsupport-im-bereich-medizincontroll?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Dedalus+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-28 14:16 | **Palmetto Clean Technology** | Tech Support Specialist I (Spanish Bilingual) | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172448-tech-support-specialist-i-spanish-bilingual-2) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Palmetto+Clean+Technology+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-28 07:16 | **2U** | Product Support Specialist I | `himalayas_api` | [Başvur](https://himalayas.app/companies/2u/jobs/product-support-specialist-i?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=2U+recruiter+OR+talent+acquisition) |
