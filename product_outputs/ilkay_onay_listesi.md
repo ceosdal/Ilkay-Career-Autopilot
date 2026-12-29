@@ -1,4 +1,4 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 10:05)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 10:17)
 
 Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **47**
 
