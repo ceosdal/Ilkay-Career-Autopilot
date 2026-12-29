@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 06:02)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 06:16)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **42**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **43**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -45,4 +45,5 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **4** | 2026-12-25 12:04 | **PetVet Care Centers** | Information Technology Services Support Specialist | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-information-technology-services-support-specialist-petvet-care-centers-1139465) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=PetVet+Care+Centers+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-25 12:04 | **CDW** | Order Management Specialist | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-order-management-specialist-cdw-1139487) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=CDW+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-25 12:04 | **Juniper Square** | Order Operations Analyst | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-order-operations-analyst-juniper-square-1139501) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Juniper+Square+recruiter+OR+talent+acquisition) |
+| **3** | 2026-12-29 06:16 | **EVERSANA** | Email Marketing Operations Assistant - Salesforce Marketing Cloud experience REQUIRED - No 3rd party candidates | `weworkremotely_rss` | [Başvur](https://weworkremotely.com/remote-jobs/eversana-email-marketing-operations-assistant-salesforce-marketing-cloud-experience-required-no-3rd-party?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=EVERSANA+recruiter+OR+talent+acquisition) |
 | **3** | 2026-12-27 11:20 | **Vercel** | Customer Support Engineer | `greenhouse_vercel` | [Başvur](https://job-boards.greenhouse.io/vercel/jobs/6230763004) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Vercel+recruiter+OR+talent+acquisition) |
