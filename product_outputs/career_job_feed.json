@@ -84,6 +84,20 @@
     "currency": null
   },
   {
+    "job_id": "1139541",
+    "title": "Senior Director of Engineering, Security Solutions (AI-First)",
+    "company": "PDI Technologies",
+    "location": "US Only",
+    "remote": true,
+    "source": "remoteok_api",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-director-of-engineering-security-solutions-ai-first-pdi-technologies-1139541",
+    "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-director-of-engineering-security-solutions-ai-first-pdi-technologies-1139541",
+    "description": " At PDI Technologies, we empower some of the world's leading convenience retail and petroleum brands with cutting-edge technology solutions that drive growth and operational efficiency. By âConnecting Convenienceâ across the globe, we empower businesses to increase productivity, make more informed decisions, and engage faster with customers through loyalty programs, shopper insights, and unmatched real-time market intelligence via mobile applications, such as GasBuddy.Â Weâre a global team committed to excellence, collaboration, and driving real impact. Explore our opportunities and become part of a company that values diversity, integrity, and growth.    We are looking for an AI-First Senior Director of Engineering to lead the engineering organization for our Security Solutions segment. You will set the segment's engineering strategy and roadmap, lead a multi-level organization of directors, managers, and teams, and deliver secure, resilient, and scalable security products and services.   You will also change how that organization builds software. Our AI-First Engineers use tools such as Claude Code, GitHub Copilot, and agentic frameworks to ship complete products at 3x to 5x traditional velocity. Your job is to make that the way every team works, without lowering the bar on security, quality, or reliability.   This is a leadership role for someone who still builds. You will use these tools yourself, know where they fail, and make decisions from that experience. As a member of the Security Solutions leadership team, you will partner with executive stakeholders to shape the segment's direction and growth.    What You'll Do    Lead the AI-first shift   AI-First Operating Model:  Redesign how teams plan, build, review, test, and release software around AI agents, including team size, roles, and handoffs.  Measured Results:  Set a baseline, then track delivery speed, quality, and cost. Expand what works and stop what doesn't.  AI in Our Products:  Partner with Pr",
+    "snippet": "",
+    "contact_email": null,
+    "currency": null
+  },
+  {
     "job_id": "1139540",
     "title": "Senior Technical Support Representative",
     "company": "Entrata",
@@ -149,20 +163,6 @@
     "url": "https://remoteOK.com/remote-jobs/remote-professional-services-associate-project-manager-remote-crowdstrike-1139535",
     "apply_url": "https://remoteOK.com/remote-jobs/remote-professional-services-associate-project-manager-remote-crowdstrike-1139535",
     "description": " As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasnât changed â weâre here to stop breaches, and weâve redefined modern security with the worldâs most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffic is growing daily. Our customers span all industries, and they count on CrowdStrike to keep their businesses running, their communities safe and their lives moving forward. We're proud to work for a mission-driven company leveraging AI to transform the way we work. CrowdStrikers drive their careers through flexibility and autonomy while also being expected to contribute to a culture of responsible AI adoption, experimentation, and innovation. We use an AI-first mindset as a force multiplier to proactively and continuously accelerate execution, build expertise, uncover insights, and solve complex problems. Weâre always looking to add talented CrowdStrikers to the team who have limitless passion, a relentless focus on innovation and a fanatical commitment to our customers, our community and each other. Ready to join a mission that matters? The future of cybersecurity starts with you.    About the Role:   We are seeking an Associate Project Manager to support the deployment of Platform Services projects for our customers. The successful candidate will manage smaller-scale projects simultaneously while assisting with queue management and project coordination. This fast-paced role requires excellent organizational skills, the ability to context switch effectively, and basic understanding of Crowdstrike solutions. The associate project manager will work independently with support from the broader PMO, while coordinating with technical teams, sales, and customer stakeholders.    What You'll Do:    Simultaneously manage 30-40 smaller-scale implementation projects through their ",
-    "snippet": "",
-    "contact_email": null,
-    "currency": null
-  },
-  {
-    "job_id": "1139534",
-    "title": "Professional Services Technical Operations Engineer- Agentic AI (Remote)",
-    "company": "CrowdStrike",
-    "location": "US Only",
-    "remote": true,
-    "source": "remoteok_api",
-    "url": "https://remoteOK.com/remote-jobs/remote-professional-services-technical-operations-engineer-agentic-ai-remote-crowdstrike-1139534",
-    "apply_url": "https://remoteOK.com/remote-jobs/remote-professional-services-technical-operations-engineer-agentic-ai-remote-crowdstrike-1139534",
-    "description": " As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasnât changed â weâre here to stop breaches, and weâve redefined modern security with the worldâs most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffic is growing daily. Our customers span all industries, and they count on CrowdStrike to keep their businesses running, their communities safe and their lives moving forward. We're proud to work for a mission-driven company leveraging AI to transform the way we work. CrowdStrikers drive their careers through flexibility and autonomy while also being expected to contribute to a culture of responsible AI adoption, experimentation, and innovation. We use an AI-first mindset as a force multiplier to proactively and continuously accelerate execution, build expertise, uncover insights, and solve complex problems. Weâre always looking to add talented CrowdStrikers to the team who have limitless passion, a relentless focus on innovation and a fanatical commitment to our customers, our community and each other. Ready to join a mission that matters? The future of cybersecurity starts with you.    About the Role:   This is a Services TechOps Engineer position on the CrowdStrike Professional Services team, designing, building, and operating the agentic AI systems that amplify our consulting and internal operations teams. You'll own production AI tooling end-to-end, from open-ended stakeholder requests through architecture, security review, rollout, and ongoing operation, using AI agents as personal force multipliers to deliver at amplified velocity and scope. If you thrive where cross-functional collaboration cultivates budding ideas into flourishing production systems, this role is for you.    What You'll Do:    Lead agentic AI systems end-to-end through iterative refinement, owning",
     "snippet": "",
     "contact_email": null,
     "currency": null
