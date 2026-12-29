@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 16:46)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 17:01)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **52**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **53**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -12,6 +12,7 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **13** | 2026-12-29 03:31 | **Imprint** | Email Developer & QA Specialist | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172920-email-developer-qa-specialist) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Imprint+recruiter+OR+talent+acquisition) |
 | **13** | 2026-12-28 01:32 | **RealityJam** | Junior Game Developer | `himalayas_api` | [Başvur](https://himalayas.app/companies/realityjam/jobs/junior-game-developer?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=RealityJam+recruiter+OR+talent+acquisition) |
 | **12** | 2026-12-27 11:20 | **Gitlab** | Associate Backend Engineer | `greenhouse_gitlab` | [Başvur](https://job-boards.greenhouse.io/gitlab/jobs/8955474002) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Gitlab+recruiter+OR+talent+acquisition) |
+| **10** | 2026-12-29 17:01 | **Eneto GmbH** | Werkstudent Growth Associate (m/w/d) | `arbeitnow_api` | [Başvur](https://www.arbeitnow.com/jobs/companies/eneto-gmbh/werkstudent-growth-associate-berlin-341024) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Eneto+GmbH+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-29 15:17 | **CoinGecko** | Operations Associate | `jobicy_api` | [Başvur](https://jobicy.com/jobs/173110-operations-associate) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=CoinGecko+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-29 12:02 | **micro1** | Robotics Data Collection Specialist (California) | `himalayas_api` | [Başvur](https://himalayas.app/companies/micro1/jobs/robotics-data-collection-specialist-california?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=micro1+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-29 11:46 | **HFD** | Revenue Operations Associate | `himalayas_api` | [Başvur](https://himalayas.app/companies/hfd/jobs/revenue-operations-associate?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=HFD+recruiter+OR+talent+acquisition) |
@@ -53,4 +54,3 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **4** | 2026-12-25 12:05 | **Sardine** | Fraud Ops Analyst | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-fraud-ops-analyst-sardine-1139449) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Sardine+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-25 12:04 | **PetVet Care Centers** | Information Technology Services Support Specialist | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-information-technology-services-support-specialist-petvet-care-centers-1139465) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=PetVet+Care+Centers+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-25 12:04 | **CDW** | Order Management Specialist | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-order-management-specialist-cdw-1139487) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=CDW+recruiter+OR+talent+acquisition) |
-| **4** | 2026-12-25 12:04 | **Juniper Square** | Order Operations Analyst | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-order-operations-analyst-juniper-square-1139501) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Juniper+Square+recruiter+OR+talent+acquisition) |
