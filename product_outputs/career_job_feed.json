@@ -84,6 +84,20 @@
     "currency": null
   },
   {
+    "job_id": "1139549",
+    "title": "Senior HPC Networking Engineer",
+    "company": "Mirantis",
+    "location": "US Only",
+    "remote": true,
+    "source": "remoteok_api",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-hpc-networking-engineer-mirantis-1139549",
+    "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-hpc-networking-engineer-mirantis-1139549",
+    "description": " Company Description  Mirantis is the Kubernetes-native AI infrastructure company, enabling organizations to build and operate scalable, secure, and sovereign infrastructure for modern AI, machine learning, and data-intensive applications. By combining open source innovation with deep expertise in Kubernetes orchestration, Mirantis empowers platform engineering teams to deliver composable, production-ready developer platforms across any environmentâon-premises, in the cloud, at the edge, or in sovereign data centers. As enterprises navigate the growing complexity of AI-driven workloads, Mirantis delivers the automation, GPU orchestration, and policy-driven control needed to manage infrastructure with confidence and agility. Committed to open standards and freedom from lock-in, Mirantis ensures that customers retain full control of their infrastructure strategy.Â  https://www.mirantis.com/   Job Description  Location: US  Employment Type: Full-time   Role Overview:   We are seeking a highly skilled  Senior HPC Networking Engineer  to design, deploy, manage, and troubleshoot high-performance networking environments. The ideal candidate will have deep expertise in InfiniBand technologies, strong general networking knowledge, and hands-on experience with Fortinet solutions. You will play a critical role in ensuring the performance, reliability, and scalability of HPC infrastructure.Â    Key Responsibilities:     Design, deploy, and maintain high-performance network infrastructures for HPC environments, with a strong focus on InfiniBand fabrics.    Troubleshoot complex network issues across InfiniBand and Ethernet environments, ensuring minimal downtime and optimal performance.    Manage and optimize InfiniBand components, including switches, HCAs, subnet managers, and fabric configurations.    Perform performance tuning, monitoring, and capacity planning for HPC networking systems.    Implement and maintain network security using Fortinet solutions (FortiGate, FortiMa",
+    "snippet": "",
+    "contact_email": null,
+    "currency": null
+  },
+  {
     "job_id": "1139548",
     "title": "Principal Specialist Sales Engineer, Zero Trust Branch - South/East Majors",
     "company": "Zscaler",
@@ -149,20 +163,6 @@
     "url": "https://remoteOK.com/remote-jobs/remote-senior-technical-support-representative-entrata-1139540",
     "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-technical-support-representative-entrata-1139540",
     "description": "  Since 2003, Entrata has evolved from a visionary, student-led startup into a global leader in AI-driven property management technology. Today, we power the industry's most essential operating system, serving owners and residents worldwide through a comprehensive suite of intelligent leasing, payment, and communication tools powered by cutting-edge AI. With a proven track record of sustained growth and a global team of more than 2,200 employees, we offer the rare combination of established stability and high-velocity innovation. Recognized by the Silicon Slopes Hall of Fame and the Utah Business Fast 50, Entrata fosters a culture of radical transparency and entrepreneurial energy. At Entrata, we create an environment where different perspectives are valued and respected. Those perspectives challenge assumptions, strengthen our decisions, and raise the bar as we reshape the global living experience through AI-powered solutions.   The Senior Technical Support Engineer provides advanced technical assistance to customers utilizing a suite of property management solutions. This role involves troubleshooting, diagnosing, and resolving complex software-related issues while maintaining a high level of professionalism and customer service. The Senior Technical Support Engineer applies substantial knowledge and expertise to handle a wide range of tasks, contributes to process improvements, and mentors junior team members.   Â    This role requires a Monday through Friday schedule from either 8:00 AMâ5:00 PM MT or 9:00 am-6:00 pm MT.  Responsibilities     Provide technical support and troubleshooting via telephone, ticketing systems, and chat, handling more complex and escalated issues.       Develop deep subject matter expertise in core technologies and multiple specialized technology areas.       Maintain ownership of assigned incidents from initial report through resolution, ensuring thorough communication and timely updates.       Educate customers on software functiona",
-    "snippet": "",
-    "contact_email": null,
-    "currency": null
-  },
-  {
-    "job_id": "1139539",
-    "title": "Senior Network Success Manager",
-    "company": "Salsify",
-    "location": "US Only",
-    "remote": true,
-    "source": "remoteok_api",
-    "url": "https://remoteOK.com/remote-jobs/remote-senior-network-success-manager-salsify-1139539",
-    "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-network-success-manager-salsify-1139539",
-    "description": "   Come join a company who is a key leader in the industry scaling the next core commerce infrastructure and on the path from $100M to $500M! Founded in 2012, Salsify helps brand manufacturers, distributors, and retailers in over 80 countries collaborate to win on the digital shelf. As the market leader globally, our products are shopper-centric, frictionless, and create memorable commerce experiences.   Our products provide a competitive edge through experiences that improve brand trust, amplify product differentiation and assortments, increase conversion rate, improve profit margins, and speed time to market.     Learn how the worldâs largest brands, including Mars, L'Oreal, Coca-Cola, Bosch, and GSK, as well as retailers and distributors such as E.Leclerc, Carrefour, Metro, and IntermarchÃ© use Salsify everyday to stand out on the digital shelf.     At Salsify, we strive to embody an equitable, diverse, and inclusive company culture. We are united across countries, levels, tenures, and a host of other dimensions of diversity. We understand that while work is just one aspect of who we are, a truly inclusive culture accounts for the full authenticity of every single human being that works here.Â       About the Opportunity     Salsify is looking for an experienced, driven customer success program manager to support account strategies with some of the largest retailers &amp; distributors in North America. This is a key strategic position with high visibility across the company and with the executive team.    How You'll Make an Impact:      Manage the business relationship between Salsify &amp; a named set of Retail &amp; Distributor customers   Create and manage an account success plan that is managed jointly across the customer stakeholders and internal stakeholders.   Grow close relationships with executives and key stakeholders within named accounts, including product management, assortment growth, retail media and content strategy teams to (a) optimize and gro",
     "snippet": "",
     "contact_email": null,
     "currency": null
