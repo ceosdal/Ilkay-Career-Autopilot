@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 22:02)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 22:16)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **59**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **60**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -30,6 +30,7 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **10** | 2026-12-27 11:20 | **Anthropic** | Anthropic Fellows Program, ML Systems & Reinforcement Learning | `greenhouse_anthropic` | [Başvur](https://job-boards.greenhouse.io/anthropic/jobs/5183051008) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Anthropic+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-25 12:05 | **Thomson Reuters** | Audit/Accounting AI Solutions Specialist | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-audit-accounting-ai-solutions-specialist-thomson-reuters-1139431) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Thomson+Reuters+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-25 12:04 | **Unisys** | Associate Systems Admin | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-associate-systems-admin-unisys-1139481) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Unisys+recruiter+OR+talent+acquisition) |
+| **7** | 2026-12-29 22:16 | **TELUS** | Systems Analyst II - Health & Welfare Benefits Implementations | `himalayas_api` | [Başvur](https://himalayas.app/companies/telus/jobs/systems-analyst-ii-health-welfare-benefits-implementations?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=TELUS+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-29 19:31 | **Description Ciklum** | Support Engineer (Unique) | `himalayas_api` | [Başvur](https://himalayas.app/companies/description-ciklum/jobs/support-engineer-unique?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Description+Ciklum+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-29 15:32 | **Oscar** | Provider Data Operations Supervisor | `jobicy_api` | [Başvur](https://jobicy.com/jobs/171955-provider-data-operations-supervisor) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Oscar+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-29 06:32 | **Supabase** | Support Engineer (APAC - Weekends) | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172965-support-engineer-apac-weekends-2) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Supabase+recruiter+OR+talent+acquisition) |
@@ -53,4 +54,3 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **4** | 2026-12-29 00:46 | **Binance** | Techical Support | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172831-techical-support) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Binance+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-28 15:32 | **Dedalus** | Applikationsspezialist:in (m/w/d) für den Fachsupport im Bereich Medizincontroll | `himalayas_api` | [Başvur](https://himalayas.app/companies/dedalus-com/jobs/applikationsspezialist-in-m-w-d-fur-den-fachsupport-im-bereich-medizincontroll?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Dedalus+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-28 14:16 | **Palmetto Clean Technology** | Tech Support Specialist I (Spanish Bilingual) | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172448-tech-support-specialist-i-spanish-bilingual-2) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Palmetto+Clean+Technology+recruiter+OR+talent+acquisition) |
-| **4** | 2026-12-28 07:16 | **2U** | Product Support Specialist I | `himalayas_api` | [Başvur](https://himalayas.app/companies/2u/jobs/product-support-specialist-i?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=2U+recruiter+OR+talent+acquisition) |
