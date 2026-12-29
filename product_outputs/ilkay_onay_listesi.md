@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 00:02)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (29.12.2026 00:21)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **32**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **33**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -9,6 +9,7 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **14** | 2026-12-28 11:47 | **Mondelēz International** | Project Intern, MDS | `himalayas_api` | [Başvur](https://himalayas.app/companies/mondelez-international/jobs/project-intern-mds?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Mondel%C4%93z+International+recruiter+OR+talent+acquisition) |
 | **13** | 2026-12-28 01:32 | **RealityJam** | Junior Game Developer | `himalayas_api` | [Başvur](https://himalayas.app/companies/realityjam/jobs/junior-game-developer?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=RealityJam+recruiter+OR+talent+acquisition) |
 | **12** | 2026-12-27 11:20 | **Gitlab** | Associate Backend Engineer | `greenhouse_gitlab` | [Başvur](https://job-boards.greenhouse.io/gitlab/jobs/8955474002) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Gitlab+recruiter+OR+talent+acquisition) |
+| **10** | 2026-12-29 00:21 | **Fresh Prints** | Influencer Marketing Coordinator (Jr. Associate) | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172713-influencer-marketing-coordinator-jr-associate) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Fresh+Prints+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-28 20:16 | **Oscar** | Associate, Insurance Product Strategy & Innovation | `jobicy_api` | [Başvur](https://jobicy.com/jobs/171925-associate-insurance-product-strategy-innovation) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Oscar+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-28 15:32 | **Sage** | Associate Managing Editor | `himalayas_api` | [Başvur](https://himalayas.app/companies/sage/jobs/associate-managing-editor?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Sage+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-28 13:02 | **SICODA GmbH** | Informationssicherheit - Junior (m/w/d) | `arbeitnow_api` | [Başvur](https://www.arbeitnow.com/jobs/companies/sicoda-gmbh/informationssicherheit-junior-berlin-462362) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=SICODA+GmbH+recruiter+OR+talent+acquisition) |
