@@ -84,6 +84,20 @@
     "currency": null
   },
   {
+    "job_id": "1139560",
+    "title": "Specialist Adoption Architect",
+    "company": "Red Hat",
+    "location": "US Only",
+    "remote": true,
+    "source": "remoteok_api",
+    "url": "https://remoteOK.com/remote-jobs/remote-specialist-adoption-architect-red-hat-1139560",
+    "apply_url": "https://remoteOK.com/remote-jobs/remote-specialist-adoption-architect-red-hat-1139560",
+    "description": " The Specialist Adoption Architect works independently to resolve complex adoption challenges through creative solutioning, ensuring successful product deployment and consumption growth.    This role assesses technical and organizational barriers, designs tailored enablement strategies, and collaborates with Account Solution Architects (ASAs) and Customer Success Executives (CSEs) to define success plans.    The Specialist Adoption Architect may coordinate activities of other team members (team lead), mentor junior staff, and influence adoption best practices across the organization. Key stakeholders include account teams, product leaders, and customers.    What you will do:    Provide adoption expertise to Account Solution Architects (ASAs) and Customer Success Executives (CSEs) by reviewing account plans, facilitating workshops, and defining success plan initiatives.  Execute technical engagements that drive product adoption, resolve blockers, and align with customer success metrics (e.g., ARR growth, consumption).  Review solution architectures to ensure alignment with product best practices and optimize customer environments for adoption.  Identify systemic adoption blockers across customers, transforming insights into scalable best practices and sales play resources.  Collaborate with Account Executives (AEs), Account Solution Architects (ASAs), and Customer Success Executives (CSEs) to overcome technical adoption challenges and ensure customer success.  Engage with product teams to share Voice of the Customer (VoC) insights, influence roadmap priorities, and align best practices with customer needs.  Track and report on engagement outcomes, adoption metrics, and success plan progress.     What you will bring:     Serve as the primary contact for key accounts, regarding OpenShift technical knowledge overseeing sales activities and account management    Build and maintain strong relationships with key decision-makers within each account    Act as a team leader f",
+    "snippet": "",
+    "contact_email": null,
+    "currency": null
+  },
+  {
     "job_id": "1139558",
     "title": "Cloud Services Software Engineer",
     "company": "NVIDIA",
@@ -149,20 +163,6 @@
     "url": "https://remoteOK.com/remote-jobs/remote-senior-manager-of-public-sector-professional-services-gitlab-1139545",
     "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-manager-of-public-sector-professional-services-gitlab-1139545",
     "description": "  GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster.   The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily workflows to drive efficiency, innovation, and impact. GitLab is where careers accelerate, innovation flourishes, and every voice is valued. Our high-performance culture is driven by our valuesÂ and continuous knowledge exchange, enabling our team members to reach their full potential while collaborating with industry leaders to solve complex problems.  Co-create the future with us  as we build technology that transforms how the world develops software.   * Fortune 500Â® is a registered trademark of Fortune Media IP Limited, used under license. Claim based on GitLab data. Fortune 100 refers to the top 20% ranked companies in the 2025 Fortune 500 list, published in June 2025. Fortune and Fortune Media IP Limited are not affiliated with, and do not endorse products or services of GitLab.     An overview of this role    As Senior Manager of Public Sector Professional Services, you'll own GitLab's regional services bookings target. Growing bookings comes first: you'll coach Engagement Managers to turn customer goals into well-scoped, well-priced work, and lead the Professional Services Engineers who deliver installations, migrations, training, and advisory services. You'll partner with Sales, Solutions Architecture, and Customer Success to build pipeline and help customers get value from GitLab sooner. You'll report to the Director of Professional Services.    What youâll do      Own public sector Profession",
-    "snippet": "",
-    "contact_email": null,
-    "currency": null
-  },
-  {
-    "job_id": "1139541",
-    "title": "Senior Director of Engineering, Security Solutions (AI-First)",
-    "company": "PDI Technologies",
-    "location": "US Only",
-    "remote": true,
-    "source": "remoteok_api",
-    "url": "https://remoteOK.com/remote-jobs/remote-senior-director-of-engineering-security-solutions-ai-first-pdi-technologies-1139541",
-    "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-director-of-engineering-security-solutions-ai-first-pdi-technologies-1139541",
-    "description": " At PDI Technologies, we empower some of the world's leading convenience retail and petroleum brands with cutting-edge technology solutions that drive growth and operational efficiency. By âConnecting Convenienceâ across the globe, we empower businesses to increase productivity, make more informed decisions, and engage faster with customers through loyalty programs, shopper insights, and unmatched real-time market intelligence via mobile applications, such as GasBuddy.Â Weâre a global team committed to excellence, collaboration, and driving real impact. Explore our opportunities and become part of a company that values diversity, integrity, and growth.    We are looking for an AI-First Senior Director of Engineering to lead the engineering organization for our Security Solutions segment. You will set the segment's engineering strategy and roadmap, lead a multi-level organization of directors, managers, and teams, and deliver secure, resilient, and scalable security products and services.   You will also change how that organization builds software. Our AI-First Engineers use tools such as Claude Code, GitHub Copilot, and agentic frameworks to ship complete products at 3x to 5x traditional velocity. Your job is to make that the way every team works, without lowering the bar on security, quality, or reliability.   This is a leadership role for someone who still builds. You will use these tools yourself, know where they fail, and make decisions from that experience. As a member of the Security Solutions leadership team, you will partner with executive stakeholders to shape the segment's direction and growth.    What You'll Do    Lead the AI-first shift   AI-First Operating Model:  Redesign how teams plan, build, review, test, and release software around AI agents, including team size, roles, and handoffs.  Measured Results:  Set a baseline, then track delivery speed, quality, and cost. Expand what works and stop what doesn't.  AI in Our Products:  Partner with Pr",
     "snippet": "",
     "contact_email": null,
     "currency": null

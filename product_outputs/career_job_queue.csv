@@ -5,9 +5,9 @@ job_id,title,company,location,remote,source
 2091171,Customer Service Representative,ShyftOff,USA,True,remotive_api
 2086540,Inside Sales Contractor,"Credit Wellness, LLC",Worldwide,True,remotive_api
 2091045,Tier III Service Desk Engineer,Unio Digital,Worldwide,True,remotive_api
+1139560,Specialist Adoption Architect,Red Hat,US Only,True,remoteok_api
 1139558,Cloud Services Software Engineer,NVIDIA,US Only,True,remoteok_api
 1139549,Senior HPC Networking Engineer,Mirantis,US Only,True,remoteok_api
 1139548,"Principal Specialist Sales Engineer, Zero Trust Branch - South/East Majors",Zscaler,US Only,True,remoteok_api
 1139547,Customer Experience Manager,Protective Life,US Only,True,remoteok_api
 1139545,"Senior Manager of Public Sector, Professional Services",GitLab,US Only,True,remoteok_api
-1139541,"Senior Director of Engineering, Security Solutions (AI-First)",PDI Technologies,US Only,True,remoteok_api
