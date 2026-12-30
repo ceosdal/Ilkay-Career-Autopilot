@@ -84,6 +84,20 @@
     "currency": null
   },
   {
+    "job_id": "1139575",
+    "title": "Senior Compliance & Risk Advisor, EMEA",
+    "company": "Fiserv",
+    "location": "UK Only",
+    "remote": true,
+    "source": "remoteok_api",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-compliance-risk-advisor-emea-fiserv-1139575",
+    "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-compliance-risk-advisor-emea-fiserv-1139575",
+    "description": "  Calling all innovators â find your future at Fiserv.     Weâre Fiserv, a global leader in Fintech and payments, and we move money and information in a way that moves the world. We connect financial institutions, corporations, merchants, and consumers to one another millions of times a day â quickly, reliably, and securely. Any time you swipe your credit card, pay through a mobile app, or withdraw money from the bank, weâre involved. If you want to make an impact on a global scale, come make a difference at Fiserv.       Job Title    Senior Compliance &amp; Risk Advisor, EMEA          Role Overview      Fiserv is seeking a senior compliance and risk advisor to provide specialist expertise and dedicated support for a defined term, working collaboratively with regional Risk and Compliance leadership and relevant regional and global stakeholders. For AML related matters, working collaboratively with the Global Head of Financial Crimes &amp; Sanctions.     This engagement is designed to support the existing leadership structure and provide focused capacity to help the region manage a broad and evolving portfolio of regulatory and remediation priorities. Accountability for the regional Risk and Compliance function remains with existing leadership, while the advisor will have an independent mandate to provide objective advice, oversight and challenge within the scope of the engagement.     The advisor will provide oversight, advice and practical support (as the case may be) on (i) Fiservâs engagement with PricewaterhouseCoopers (PwC) on AML issue consolidation, prioritization and remediation planning for EMEA, (ii) the Germany AML remediation efforts, (iii) broader regional regulatory matters and compliance governance, and (iv) compliance and risk considerations associated with Fiservâs platform globalization strategy. Drawing on deep EMEA compliance knowledge and industry experience, the advisor will collaborate closely with existing leadership and teams to ",
+    "snippet": "",
+    "contact_email": null,
+    "currency": null
+  },
+  {
     "job_id": "1139573",
     "title": "System Software Engineer",
     "company": "NVIDIA",
@@ -149,20 +163,6 @@
     "url": "https://remoteOK.com/remote-jobs/remote-product-manager-ai-inference-model-serving-mirantis-1139563",
     "apply_url": "https://remoteOK.com/remote-jobs/remote-product-manager-ai-inference-model-serving-mirantis-1139563",
     "description": " Company Description  Mirantis is the Kubernetes-native AI infrastructure company, enabling organizations to build and operate scalable, secure, and sovereign infrastructure for modern AI, machine learning, and data-intensive applications. By combining open source innovation with deep expertise in Kubernetes orchestration, Mirantis empowers platform engineering teams to deliver composable, production-ready developer platforms across any environmentâon-premises, in the cloud, at the edge, or in sovereign data centers. As enterprises navigate the growing complexity of AI-driven workloads, Mirantis delivers the automation, GPU orchestration, and policy-driven control needed to manage infrastructure with confidence and agility. Committed to open standards and freedom from lock-in, Mirantis ensures that customers retain full control of their infrastructure strategy.  Job Description  Mirantis is looking for a commercially driven, deeply technical Product Manager to own AI inference and model serving for k0rdent AI, our control plane for GPU infrastructure and distributed AI workloads. This role sits at the intersection of AI inference, cloud-native infrastructure, distributed systems, and performance engineering. You will define how NeoClouds and Enterprise customers deploy, scale, and operate production inference services while extracting maximum performance from the underlying GPU, network, and storage infrastructure.  This role owns product strategy and solution development for inference products across on-premises, cloud, and edge environments. The scope includes serverless inference, dedicated endpoints, workload placement, autoscaling, routing, lifecycle management, observability, and full-stack performance optimization. This person will define how customers run production model-serving workloads at scale while improving latency, throughput, utilization, reliability, cost, and operational control.  The ideal candidate has experience with high-performance infrastr",
-    "snippet": "",
-    "contact_email": null,
-    "currency": null
-  },
-  {
-    "job_id": "1139562",
-    "title": "Product Manager, AI Inference Infrastructure",
-    "company": "Mirantis",
-    "location": "US Only",
-    "remote": true,
-    "source": "remoteok_api",
-    "url": "https://remoteOK.com/remote-jobs/remote-product-manager-ai-inference-infrastructure-mirantis-1139562",
-    "apply_url": "https://remoteOK.com/remote-jobs/remote-product-manager-ai-inference-infrastructure-mirantis-1139562",
-    "description": " Company Description   About Mirantis &amp; the Role   Mirantis builds  k0rdent AI , a Kubernetes-native control plane for operating GPU infrastructure and distributed AI workloads across on-premises, cloud, edge, and sovereign data centers.  Weâre hiring a  Product Manager  to own  AI inference and model serving on k0rdent AI âspanning both product technology and go-to-market. You will define how neoclouds, sovereign clouds, and enterprises deploy, scale, and operate production inference, balancing latency, throughput, reliability, and cost across the full stack while driving how we price, position, and win in the market.  Job Description  What Youâll Do:     Own the roadmap:  Define product direction and lifecycle for serverless inference, dedicated endpoints, autoscaling, routing, workload placement, KV cache management, and observability.     Work with customers:  Run discovery with neoclouds, sovereign clouds, and enterprise platform teams, turning real production constraints into clear product requirements and solution architectures.     Partner with engineering:  Navigate system design trade-offs across runtime integration, GPU scheduling, networking, storage, and serving topologies.     Own positioning &amp; metrics:  Anchor product messaging and value around measurable outcomesâTTFT, latency distributions, throughput per GPU, utilization, tail reliability, and cost per token.     Drive go-to-market:  Lead pricing, packaging, reference architectures, sizing guides, and PoC playbooks alongside sales, solutions engineering, analysts, and ecosystem partners.    Qualifications  What You Bring:    5+ years in  product management  across cloud, compute/GPU, or AI/ML infrastructureâincluding hands-on experience owning  AI inference or model-serving products  across both technical definition and go-to-market execution.     Production inference depth:  Working knowledge of runtimes ( vLLM, SGLang, TensorRT-LLM, Dynamo, Triton ) and core optimization pattern",
     "snippet": "",
     "contact_email": null,
     "currency": null

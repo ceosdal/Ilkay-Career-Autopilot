@@ -1,4 +1,4 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (30.12.2026 15:31)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (30.12.2026 15:46)
 
 Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **67**
 
@@ -14,7 +14,7 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **13** | 2026-12-29 03:31 | **Imprint** | Email Developer & QA Specialist | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172920-email-developer-qa-specialist) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Imprint+recruiter+OR+talent+acquisition) |
 | **13** | 2026-12-28 01:32 | **RealityJam** | Junior Game Developer | `himalayas_api` | [Başvur](https://himalayas.app/companies/realityjam/jobs/junior-game-developer?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=RealityJam+recruiter+OR+talent+acquisition) |
 | **12** | 2026-12-27 11:20 | **Gitlab** | Associate Backend Engineer | `greenhouse_gitlab` | [Başvur](https://job-boards.greenhouse.io/gitlab/jobs/8955474002) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Gitlab+recruiter+OR+talent+acquisition) |
-| **10** | 2026-12-30 15:31 | **Lyra Health** | Intake Associate - Philippines | `jobicy_api` | [Başvur](https://jobicy.com/jobs/173468-intake-associate-philippines) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Lyra+Health+recruiter+OR+talent+acquisition) |
+| **10** | 2026-12-30 15:46 | **Lyra Health** | Intake Associate - Malaysia | `jobicy_api` | [Başvur](https://jobicy.com/jobs/173466-intake-associate-malaysia) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Lyra+Health+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-30 12:47 | **The University of Texas MD Anderson Cancer Center** | Associate Cybersecurity Analyst | `himalayas_api` | [Başvur](https://himalayas.app/companies/the-university-of-texas-md-anderson-cancer-center/jobs/associate-cybersecurity-analyst?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=The+University+of+Texas+MD+Anderson+Cancer+Center+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-30 11:02 | **EVERSANA** | Associate Programmatic Media Trader | `himalayas_api` | [Başvur](https://himalayas.app/companies/eversana/jobs/associate-programmatic-media-trader?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=EVERSANA+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-30 01:31 | **Rithum** | Advertising Operations Associate | `jobicy_api` | [Başvur](https://jobicy.com/jobs/173264-advertising-operations-associate) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Rithum+recruiter+OR+talent+acquisition) |
