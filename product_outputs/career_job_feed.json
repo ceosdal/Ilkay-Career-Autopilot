@@ -84,6 +84,20 @@
     "currency": null
   },
   {
+    "job_id": "1139563",
+    "title": "Product Manager - AI Inference & Model Serving",
+    "company": "Mirantis",
+    "location": "US Only",
+    "remote": true,
+    "source": "remoteok_api",
+    "url": "https://remoteOK.com/remote-jobs/remote-product-manager-ai-inference-model-serving-mirantis-1139563",
+    "apply_url": "https://remoteOK.com/remote-jobs/remote-product-manager-ai-inference-model-serving-mirantis-1139563",
+    "description": " Company Description  Mirantis is the Kubernetes-native AI infrastructure company, enabling organizations to build and operate scalable, secure, and sovereign infrastructure for modern AI, machine learning, and data-intensive applications. By combining open source innovation with deep expertise in Kubernetes orchestration, Mirantis empowers platform engineering teams to deliver composable, production-ready developer platforms across any environmentâon-premises, in the cloud, at the edge, or in sovereign data centers. As enterprises navigate the growing complexity of AI-driven workloads, Mirantis delivers the automation, GPU orchestration, and policy-driven control needed to manage infrastructure with confidence and agility. Committed to open standards and freedom from lock-in, Mirantis ensures that customers retain full control of their infrastructure strategy.  Job Description  Mirantis is looking for a commercially driven, deeply technical Product Manager to own AI inference and model serving for k0rdent AI, our control plane for GPU infrastructure and distributed AI workloads. This role sits at the intersection of AI inference, cloud-native infrastructure, distributed systems, and performance engineering. You will define how NeoClouds and Enterprise customers deploy, scale, and operate production inference services while extracting maximum performance from the underlying GPU, network, and storage infrastructure.  This role owns product strategy and solution development for inference products across on-premises, cloud, and edge environments. The scope includes serverless inference, dedicated endpoints, workload placement, autoscaling, routing, lifecycle management, observability, and full-stack performance optimization. This person will define how customers run production model-serving workloads at scale while improving latency, throughput, utilization, reliability, cost, and operational control.  The ideal candidate has experience with high-performance infrastr",
+    "snippet": "",
+    "contact_email": null,
+    "currency": null
+  },
+  {
     "job_id": "1139562",
     "title": "Product Manager, AI Inference Infrastructure",
     "company": "Mirantis",
@@ -149,20 +163,6 @@
     "url": "https://remoteOK.com/remote-jobs/remote-principal-specialist-sales-engineer-zero-trust-branch-south-east-majors-zscaler-1139548",
     "apply_url": "https://remoteOK.com/remote-jobs/remote-principal-specialist-sales-engineer-zero-trust-branch-south-east-majors-zscaler-1139548",
     "description": "  Zscaler (NASDAQ: ZS) accelerates digital transformation so customers can be more agile, efficient, resilient, and secure. The Zscaler Zero Trust Exchange platform protects thousands of customers from cyberattacks and data loss by securely connecting users, devices, and applications in any location. Distributed across 200+ public data centers globally and thousands of private sites at the edge, the SASE-based Zero Trust Exchange is the worldâs largest in-line cloud security platform.   We believe the future of work is Human + AI and are building an AI-native enterprise where human potential is amplified by machine intelligence to solve the worldâs hardest security challenges. Driven by deep customer obsession, we are committed to the mission, outcome, and to each other. We bring these commitments to life through three core behaviors: ownership and collaboration, trust through outcomes and impact, and a challenge culture with ongoing feedback. Ready to make an impact at the company pioneering security transformation in the AI era? Join us at Zscaler.    Role    We are looking for a Principal Specialist Sales Engineer to join our South/East Majors team. This is a remote role, reporting to the Director of Specialists Solutions Architects in the Zero Trust Branch department. The Speciality Sales team is a global group of professionals who are passionate about delighting our customers, nurturing trusted partnerships, and sharing their expertise to drive a secure, cloud-enabled digital future and further cement our position as the world leader in cloud security. Sales, Customer Success, Sales Enablement, Solution Architects, Business Development, Transformation, and Technology Partnerships all work together to demonstrate the power and agility of Zscaler cloud transformation to the world, and we are looking for your expertise to elevate our Exposure Management team.    What youâll do (Role Expectations)      Create and deliver technical product presentations to pro",
-    "snippet": "",
-    "contact_email": null,
-    "currency": null
-  },
-  {
-    "job_id": "1139547",
-    "title": "Customer Experience Manager",
-    "company": "Protective Life",
-    "location": "US Only",
-    "remote": true,
-    "source": "remoteok_api",
-    "url": "https://remoteOK.com/remote-jobs/remote-customer-experience-manager-protective-life-1139547",
-    "apply_url": "https://remoteOK.com/remote-jobs/remote-customer-experience-manager-protective-life-1139547",
-    "description": "  The work we do has an impact on millions of lives, and you can be a part of it.    WeÂ help protect our customers against lifeâs uncertainties.Â Regardless ofÂ where you work within theÂ company, youâll beÂ helping provide protection and peace of mind when our customers need it most.    The  Customer Experience Manager  leads a team of Customer Experience Advocates responsible for delivering accurate, responsive, and high-quality service to Protective Life customers.   This role oversees team performance, employee development, and operational efficiency while driving continuous improvement across people, processes, and technology. The manager uses performance data, customer insights, and operational trends to improve service delivery and support departmental goals.   Â   Responsibilities  Success in this role requires strong people leadership, analytical decision-making, and a commitment to operational excellence. The ideal candidate effectively develops employees, uses performance insights to improve results, and drives meaningful improvements in customer experience, processes, and technology.   Team Leadership &amp; DevelopmentÂ   Lead, coach, and develop a team of 15â25 remote Customer Experience Advocates Monitor key performance indicators (KPIs) to identify performance trends and improvement opportunities Conduct regular one-on-one meetings, performance reviews, and coaching sessions Develop action plans to address performance gaps and support employee growth Partner with leadership to implement operational best practices Gather employee feedback and address recurring operational challenges Support individual development plans and continuous employee development  Process Improvement &amp; Operational ExcellenceÂ   Identify, prioritize, and implement continuous improvement initiatives Analyze operational trends and conduct root cause analysis to improve service delivery Evaluate and measure the effectiveness of process improvements Maintain standard oper",
     "snippet": "",
     "contact_email": null,
     "currency": null
