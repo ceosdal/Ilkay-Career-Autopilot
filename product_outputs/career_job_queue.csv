@@ -5,9 +5,9 @@ job_id,title,company,location,remote,source
 2091171,Customer Service Representative,ShyftOff,USA,True,remotive_api
 2086540,Inside Sales Contractor,"Credit Wellness, LLC",Worldwide,True,remotive_api
 2091045,Tier III Service Desk Engineer,Unio Digital,Worldwide,True,remotive_api
+1139566,Marketing Analytics Manager,Keeper Security,US Only,True,remoteok_api
+1139565,Analyst Relations Manager,Rubrik Job Board,US Only,True,remoteok_api
 1139563,Product Manager - AI Inference & Model Serving,Mirantis,US Only,True,remoteok_api
 1139562,"Product Manager, AI Inference Infrastructure",Mirantis,US Only,True,remoteok_api
 1139560,Specialist Adoption Architect,Red Hat,US Only,True,remoteok_api
 1139558,Cloud Services Software Engineer,NVIDIA,US Only,True,remoteok_api
-1139549,Senior HPC Networking Engineer,Mirantis,US Only,True,remoteok_api
-1139548,"Principal Specialist Sales Engineer, Zero Trust Branch - South/East Majors",Zscaler,US Only,True,remoteok_api
