@@ -84,6 +84,20 @@
     "currency": null
   },
   {
+    "job_id": "1139568",
+    "title": "Accountant- Netsuite",
+    "company": "Uvation",
+    "location": "Asia",
+    "remote": true,
+    "source": "remoteok_api",
+    "url": "https://remoteOK.com/remote-jobs/remote-accountant-netsuite-uvation-1139568",
+    "apply_url": "https://remoteOK.com/remote-jobs/remote-accountant-netsuite-uvation-1139568",
+    "description": "   Job Summary    Uvation is looking for an Accountant with strong hands-on NetSuite experience to manage day-to-day accounting across Accounts Receivable, Accounts Payable and the General Ledger. The role covers month-end close, reconciliations and multi-currency and intercompany accounting, along with reporting for management and support for audit and tax preparation.     Key Responsibilities      Manage day-to-day accounting in NetSuite across AR, AP and the General Ledger.    Accounts receivable: raise invoices, apply cash and review AR ageing.    Accounts payable: process vendor bills, manage approvals and reconcile vendor accounts.    General ledger: prepare journal entries, accruals and prepayments, and own assigned month-end close tasks in NetSuite, including GL reconciliations.    Perform bank and balance sheet reconciliations, including multi-currency accounts.    Record and review multi-currency transactions, including foreign exchange revaluations and intercompany entries.    Prepare schedules, financials and reports from NetSuite and Excel for management review.    Support audit and tax preparation and period-end information requests.    Identify process gaps and suggest practical improvements.      Qualifications and Experience      Must have      5â7 years of accounting experience.    Hands-on NetSuite experience across AR, AP and GL (day-to-day use, not reporting only).    Experience completing month-end close in NetSuite, including balance sheet reconciliations and intercompany entries.    Experience in a multi-currency accounting environment.    B.Com, CA Inter/Final, CPA (pursuing) or ACCA.    Strong Microsoft Excel and Office skills (pivot tables, lookups, reconciliations).    Good written and spoken English.    Strong problem-solving and critical thinking, with a team-first approach.    Available at least 4 hours per day (10:00 AM â 2:00 PM IST), able to work independently, and able to join occasional pre-scheduled evening calls with US team",
+    "snippet": "",
+    "contact_email": null,
+    "currency": null
+  },
+  {
     "job_id": "1139566",
     "title": "Marketing Analytics Manager",
     "company": "Keeper Security",
@@ -149,20 +163,6 @@
     "url": "https://remoteOK.com/remote-jobs/remote-specialist-adoption-architect-red-hat-1139560",
     "apply_url": "https://remoteOK.com/remote-jobs/remote-specialist-adoption-architect-red-hat-1139560",
     "description": " The Specialist Adoption Architect works independently to resolve complex adoption challenges through creative solutioning, ensuring successful product deployment and consumption growth.    This role assesses technical and organizational barriers, designs tailored enablement strategies, and collaborates with Account Solution Architects (ASAs) and Customer Success Executives (CSEs) to define success plans.    The Specialist Adoption Architect may coordinate activities of other team members (team lead), mentor junior staff, and influence adoption best practices across the organization. Key stakeholders include account teams, product leaders, and customers.    What you will do:    Provide adoption expertise to Account Solution Architects (ASAs) and Customer Success Executives (CSEs) by reviewing account plans, facilitating workshops, and defining success plan initiatives.  Execute technical engagements that drive product adoption, resolve blockers, and align with customer success metrics (e.g., ARR growth, consumption).  Review solution architectures to ensure alignment with product best practices and optimize customer environments for adoption.  Identify systemic adoption blockers across customers, transforming insights into scalable best practices and sales play resources.  Collaborate with Account Executives (AEs), Account Solution Architects (ASAs), and Customer Success Executives (CSEs) to overcome technical adoption challenges and ensure customer success.  Engage with product teams to share Voice of the Customer (VoC) insights, influence roadmap priorities, and align best practices with customer needs.  Track and report on engagement outcomes, adoption metrics, and success plan progress.     What you will bring:     Serve as the primary contact for key accounts, regarding OpenShift technical knowledge overseeing sales activities and account management    Build and maintain strong relationships with key decision-makers within each account    Act as a team leader f",
-    "snippet": "",
-    "contact_email": null,
-    "currency": null
-  },
-  {
-    "job_id": "1139558",
-    "title": "Cloud Services Software Engineer",
-    "company": "NVIDIA",
-    "location": "US Only",
-    "remote": true,
-    "source": "remoteok_api",
-    "url": "https://remoteOK.com/remote-jobs/remote-cloud-services-software-engineer-nvidia-1139558",
-    "apply_url": "https://remoteOK.com/remote-jobs/remote-cloud-services-software-engineer-nvidia-1139558",
-    "description": " Joining NVIDIA's DGX Cloud Team means contributing to the infrastructure that powers our innovative AI research. This team focuses on optimizing efficiency and resiliency of ML workloads, as well as developing scalable AI infrastructure tools and services. Our objective is to deliver a stable, scalable environment for AI researchers, providing them with the vital resources and scale to champion innovation.    We are seeking a distributed software engineer to join our team! As a Senior engineer, you'll be instrumental in developing and optimizing AI infrastructure services to bring peak AI performance and high resiliency for DGX Cloud. Your expertise in cloud services software architecture that drives the full resilience stack that will deliver an AI platform that redefines what is possible. This is an exceptional opportunity to push the boundaries of technology and shape the future of AI and the Cloud, and work with a world-class team of like-minded engineers.     What You Will Be Doing:   As a software engineer specializing in backend development, you'll work in a dedicated team to enhance the infrastructure and products that underpin NVIDIA's AI platforms. Your work will be essential in enabling innovative AI research, focusing on:    Developing solutions at the intersection of machine learning, distributed systems, and high-performance computing, supplying to the advancement of AI technologies.    Designing, developing, and optimizing (micro-)services orchestrated by Kubernetes to provide large-scale AI training workflows on AI training supercomputers located at major CSPs, with resiliency and efficiency.    Co-designing and implementing the APIs that allow these services to integrate vertically with NVIDIA's resiliency stacks, ranging from tier-0 telemetry services to break/fix automation services to checkpoint and execution systems.    Crafting a submission abstraction that enables model engineers and training platforms/frameworks to seamlessly submit long-run",
     "snippet": "",
     "contact_email": null,
     "currency": null
