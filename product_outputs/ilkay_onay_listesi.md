@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (30.12.2026 02:02)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (30.12.2026 02:16)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **62**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **63**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -43,6 +43,7 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **7** | 2026-12-25 12:04 | **Vultr** | Resident Network Engineer | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-resident-network-engineer-vultr-1139497) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Vultr+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-25 12:04 | **AllTrails** | Outdoor Data Operations Contractor | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-outdoor-data-operations-contractor-alltrails-1139499) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=AllTrails+recruiter+OR+talent+acquisition) |
 | **6** | 2026-12-27 11:20 | **Airtable** | Renewals Associate | `greenhouse_airtable` | [Başvur](https://job-boards.greenhouse.io/airtable/jobs/8905022002) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Airtable+recruiter+OR+talent+acquisition) |
+| **4** | 2026-12-30 02:16 | **Strategic Education, Inc.** | Advising Support Representative | `himalayas_api` | [Başvur](https://himalayas.app/companies/strategic-education-inc/jobs/advising-support-representative?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Strategic+Education%2C+Inc.+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-29 21:16 | **Spreetail Inc.** | TikTok Shop Operations Specialist | `himalayas_api` | [Başvur](https://himalayas.app/companies/spreetail-inc/jobs/tiktok-shop-operations-specialist?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Spreetail+Inc.+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-29 19:31 | **Melita Group** | Employee Support Advocate | `himalayas_api` | [Başvur](https://himalayas.app/companies/melita-group/jobs/employee-support-advocate?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Melita+Group+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-29 19:31 | **ACD Connect** | Support Specialist - W | `himalayas_api` | [Başvur](https://himalayas.app/companies/acd-connect/jobs/support-specialist-w?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=ACD+Connect+recruiter+OR+talent+acquisition) |
@@ -53,4 +54,3 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **4** | 2026-12-29 02:32 | **Ashby** | Sales Strategy & Operations Analyst | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172894-sales-strategy-operations-analyst) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Ashby+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-29 02:32 | **Avetta, LLC** | Supplier Success Professional (B2B Customer Support) - Bilingual Norwegian/English | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172898-supplier-success-professional-b2b-customer-support-bilingual-norwegian-english) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Avetta%2C+LLC+recruiter+OR+talent+acquisition) |
 | **4** | 2026-12-29 01:16 | **Natera** | Regional Customer Support Specialist - Temp-to-Hire Opportunity | `himalayas_api` | [Başvur](https://himalayas.app/companies/natera/jobs/regional-customer-support-specialist-temp-to-hire-opportunity?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Natera+recruiter+OR+talent+acquisition) |
-| **4** | 2026-12-29 00:46 | **Binance** | Techical Support | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172831-techical-support) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Binance+recruiter+OR+talent+acquisition) |
