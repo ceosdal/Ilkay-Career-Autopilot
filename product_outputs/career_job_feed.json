@@ -84,6 +84,20 @@
     "currency": null
   },
   {
+    "job_id": "1139573",
+    "title": "System Software Engineer",
+    "company": "NVIDIA",
+    "location": "US Only",
+    "remote": true,
+    "source": "remoteok_api",
+    "url": "https://remoteOK.com/remote-jobs/remote-system-software-engineer-nvidia-1139573",
+    "apply_url": "https://remoteOK.com/remote-jobs/remote-system-software-engineer-nvidia-1139573",
+    "description": " NVIDIA has been transforming computer graphics, PC gaming, and accelerated computing for more than 25 years. Itâs a unique legacy of innovation thatâs fueled by great technologyâand amazing people. Today, weâre tapping into the unlimited potential of AI to define the next era of computing. An era in which our GPU acts as the brains of computers, robots, and self-driving cars that can understand the world. Doing whatâs never been done before takes vision, innovation, and the worldâs best talent. As an NVIDIAN, youâll be immersed in an inclusive, supportive environment where everyone is inspired to do their best work. Come join the team and see how you can make a lasting impact on the world.   We are looking for a System Software Engineer to join our Linux kernel team and improve the performance, reliability, and scalability of GPU-accelerated computing. You will help develop kernel and operating system capabilities that support AI and high-performance computing workloads across large-scale infrastructure. Working alongside experienced engineers, you will gain hands-on experience with accelerated computing hardware and software and collaborate with specialists in operating systems, CPUs, networking, storage, and GPU computing.    What you'll be doing:    Develop and validate Linux kernel and OS features for GPU-accelerated infrastructure, with guidance from experienced engineers.  Build tools, tests, and microbenchmarks to identify performance bottlenecks, reproduce failures, and validate improvements.  Investigate issues across kernel, driver, and user-space boundaries and contribute fixes.  Participate in design discussions and code reviews, and prepare patches for internal or upstream projects.  Help develop tracing and monitoring capabilities for accelerated workloads.  Collaborate with software and hardware teams to improve at-scale systems.     What we need to see:    BS in Computer Science, Computer Engineering, or a related technical field, or e",
+    "snippet": "",
+    "contact_email": null,
+    "currency": null
+  },
+  {
     "job_id": "1139568",
     "title": "Accountant- Netsuite",
     "company": "Uvation",
@@ -149,20 +163,6 @@
     "url": "https://remoteOK.com/remote-jobs/remote-product-manager-ai-inference-infrastructure-mirantis-1139562",
     "apply_url": "https://remoteOK.com/remote-jobs/remote-product-manager-ai-inference-infrastructure-mirantis-1139562",
     "description": " Company Description   About Mirantis &amp; the Role   Mirantis builds  k0rdent AI , a Kubernetes-native control plane for operating GPU infrastructure and distributed AI workloads across on-premises, cloud, edge, and sovereign data centers.  Weâre hiring a  Product Manager  to own  AI inference and model serving on k0rdent AI âspanning both product technology and go-to-market. You will define how neoclouds, sovereign clouds, and enterprises deploy, scale, and operate production inference, balancing latency, throughput, reliability, and cost across the full stack while driving how we price, position, and win in the market.  Job Description  What Youâll Do:     Own the roadmap:  Define product direction and lifecycle for serverless inference, dedicated endpoints, autoscaling, routing, workload placement, KV cache management, and observability.     Work with customers:  Run discovery with neoclouds, sovereign clouds, and enterprise platform teams, turning real production constraints into clear product requirements and solution architectures.     Partner with engineering:  Navigate system design trade-offs across runtime integration, GPU scheduling, networking, storage, and serving topologies.     Own positioning &amp; metrics:  Anchor product messaging and value around measurable outcomesâTTFT, latency distributions, throughput per GPU, utilization, tail reliability, and cost per token.     Drive go-to-market:  Lead pricing, packaging, reference architectures, sizing guides, and PoC playbooks alongside sales, solutions engineering, analysts, and ecosystem partners.    Qualifications  What You Bring:    5+ years in  product management  across cloud, compute/GPU, or AI/ML infrastructureâincluding hands-on experience owning  AI inference or model-serving products  across both technical definition and go-to-market execution.     Production inference depth:  Working knowledge of runtimes ( vLLM, SGLang, TensorRT-LLM, Dynamo, Triton ) and core optimization pattern",
-    "snippet": "",
-    "contact_email": null,
-    "currency": null
-  },
-  {
-    "job_id": "1139560",
-    "title": "Specialist Adoption Architect",
-    "company": "Red Hat",
-    "location": "US Only",
-    "remote": true,
-    "source": "remoteok_api",
-    "url": "https://remoteOK.com/remote-jobs/remote-specialist-adoption-architect-red-hat-1139560",
-    "apply_url": "https://remoteOK.com/remote-jobs/remote-specialist-adoption-architect-red-hat-1139560",
-    "description": " The Specialist Adoption Architect works independently to resolve complex adoption challenges through creative solutioning, ensuring successful product deployment and consumption growth.    This role assesses technical and organizational barriers, designs tailored enablement strategies, and collaborates with Account Solution Architects (ASAs) and Customer Success Executives (CSEs) to define success plans.    The Specialist Adoption Architect may coordinate activities of other team members (team lead), mentor junior staff, and influence adoption best practices across the organization. Key stakeholders include account teams, product leaders, and customers.    What you will do:    Provide adoption expertise to Account Solution Architects (ASAs) and Customer Success Executives (CSEs) by reviewing account plans, facilitating workshops, and defining success plan initiatives.  Execute technical engagements that drive product adoption, resolve blockers, and align with customer success metrics (e.g., ARR growth, consumption).  Review solution architectures to ensure alignment with product best practices and optimize customer environments for adoption.  Identify systemic adoption blockers across customers, transforming insights into scalable best practices and sales play resources.  Collaborate with Account Executives (AEs), Account Solution Architects (ASAs), and Customer Success Executives (CSEs) to overcome technical adoption challenges and ensure customer success.  Engage with product teams to share Voice of the Customer (VoC) insights, influence roadmap priorities, and align best practices with customer needs.  Track and report on engagement outcomes, adoption metrics, and success plan progress.     What you will bring:     Serve as the primary contact for key accounts, regarding OpenShift technical knowledge overseeing sales activities and account management    Build and maintain strong relationships with key decision-makers within each account    Act as a team leader f",
     "snippet": "",
     "contact_email": null,
     "currency": null
