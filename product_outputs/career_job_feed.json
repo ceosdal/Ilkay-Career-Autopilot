@@ -84,6 +84,20 @@
     "currency": null
   },
   {
+    "job_id": "1139562",
+    "title": "Product Manager, AI Inference Infrastructure",
+    "company": "Mirantis",
+    "location": "US Only",
+    "remote": true,
+    "source": "remoteok_api",
+    "url": "https://remoteOK.com/remote-jobs/remote-product-manager-ai-inference-infrastructure-mirantis-1139562",
+    "apply_url": "https://remoteOK.com/remote-jobs/remote-product-manager-ai-inference-infrastructure-mirantis-1139562",
+    "description": " Company Description   About Mirantis &amp; the Role   Mirantis builds  k0rdent AI , a Kubernetes-native control plane for operating GPU infrastructure and distributed AI workloads across on-premises, cloud, edge, and sovereign data centers.  Weâre hiring a  Product Manager  to own  AI inference and model serving on k0rdent AI âspanning both product technology and go-to-market. You will define how neoclouds, sovereign clouds, and enterprises deploy, scale, and operate production inference, balancing latency, throughput, reliability, and cost across the full stack while driving how we price, position, and win in the market.  Job Description  What Youâll Do:     Own the roadmap:  Define product direction and lifecycle for serverless inference, dedicated endpoints, autoscaling, routing, workload placement, KV cache management, and observability.     Work with customers:  Run discovery with neoclouds, sovereign clouds, and enterprise platform teams, turning real production constraints into clear product requirements and solution architectures.     Partner with engineering:  Navigate system design trade-offs across runtime integration, GPU scheduling, networking, storage, and serving topologies.     Own positioning &amp; metrics:  Anchor product messaging and value around measurable outcomesâTTFT, latency distributions, throughput per GPU, utilization, tail reliability, and cost per token.     Drive go-to-market:  Lead pricing, packaging, reference architectures, sizing guides, and PoC playbooks alongside sales, solutions engineering, analysts, and ecosystem partners.    Qualifications  What You Bring:    5+ years in  product management  across cloud, compute/GPU, or AI/ML infrastructureâincluding hands-on experience owning  AI inference or model-serving products  across both technical definition and go-to-market execution.     Production inference depth:  Working knowledge of runtimes ( vLLM, SGLang, TensorRT-LLM, Dynamo, Triton ) and core optimization pattern",
+    "snippet": "",
+    "contact_email": null,
+    "currency": null
+  },
+  {
     "job_id": "1139560",
     "title": "Specialist Adoption Architect",
     "company": "Red Hat",
@@ -149,20 +163,6 @@
     "url": "https://remoteOK.com/remote-jobs/remote-customer-experience-manager-protective-life-1139547",
     "apply_url": "https://remoteOK.com/remote-jobs/remote-customer-experience-manager-protective-life-1139547",
     "description": "  The work we do has an impact on millions of lives, and you can be a part of it.    WeÂ help protect our customers against lifeâs uncertainties.Â Regardless ofÂ where you work within theÂ company, youâll beÂ helping provide protection and peace of mind when our customers need it most.    The  Customer Experience Manager  leads a team of Customer Experience Advocates responsible for delivering accurate, responsive, and high-quality service to Protective Life customers.   This role oversees team performance, employee development, and operational efficiency while driving continuous improvement across people, processes, and technology. The manager uses performance data, customer insights, and operational trends to improve service delivery and support departmental goals.   Â   Responsibilities  Success in this role requires strong people leadership, analytical decision-making, and a commitment to operational excellence. The ideal candidate effectively develops employees, uses performance insights to improve results, and drives meaningful improvements in customer experience, processes, and technology.   Team Leadership &amp; DevelopmentÂ   Lead, coach, and develop a team of 15â25 remote Customer Experience Advocates Monitor key performance indicators (KPIs) to identify performance trends and improvement opportunities Conduct regular one-on-one meetings, performance reviews, and coaching sessions Develop action plans to address performance gaps and support employee growth Partner with leadership to implement operational best practices Gather employee feedback and address recurring operational challenges Support individual development plans and continuous employee development  Process Improvement &amp; Operational ExcellenceÂ   Identify, prioritize, and implement continuous improvement initiatives Analyze operational trends and conduct root cause analysis to improve service delivery Evaluate and measure the effectiveness of process improvements Maintain standard oper",
-    "snippet": "",
-    "contact_email": null,
-    "currency": null
-  },
-  {
-    "job_id": "1139545",
-    "title": "Senior Manager of Public Sector, Professional Services",
-    "company": "GitLab",
-    "location": "US Only",
-    "remote": true,
-    "source": "remoteok_api",
-    "url": "https://remoteOK.com/remote-jobs/remote-senior-manager-of-public-sector-professional-services-gitlab-1139545",
-    "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-manager-of-public-sector-professional-services-gitlab-1139545",
-    "description": "  GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster.   The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily workflows to drive efficiency, innovation, and impact. GitLab is where careers accelerate, innovation flourishes, and every voice is valued. Our high-performance culture is driven by our valuesÂ and continuous knowledge exchange, enabling our team members to reach their full potential while collaborating with industry leaders to solve complex problems.  Co-create the future with us  as we build technology that transforms how the world develops software.   * Fortune 500Â® is a registered trademark of Fortune Media IP Limited, used under license. Claim based on GitLab data. Fortune 100 refers to the top 20% ranked companies in the 2025 Fortune 500 list, published in June 2025. Fortune and Fortune Media IP Limited are not affiliated with, and do not endorse products or services of GitLab.     An overview of this role    As Senior Manager of Public Sector Professional Services, you'll own GitLab's regional services bookings target. Growing bookings comes first: you'll coach Engagement Managers to turn customer goals into well-scoped, well-priced work, and lead the Professional Services Engineers who deliver installations, migrations, training, and advisory services. You'll partner with Sales, Solutions Architecture, and Customer Success to build pipeline and help customers get value from GitLab sooner. You'll report to the Director of Professional Services.    What youâll do      Own public sector Profession",
     "snippet": "",
     "contact_email": null,
     "currency": null
