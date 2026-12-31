@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (31.12.2026 23:01)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (31.12.2026 23:16)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **95**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **99**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -20,6 +20,7 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **13** | 2026-12-29 03:31 | **Imprint** | Email Developer & QA Specialist | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172920-email-developer-qa-specialist) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Imprint+recruiter+OR+talent+acquisition) |
 | **13** | 2026-12-28 01:32 | **RealityJam** | Junior Game Developer | `himalayas_api` | [Başvur](https://himalayas.app/companies/realityjam/jobs/junior-game-developer?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=RealityJam+recruiter+OR+talent+acquisition) |
 | **12** | 2026-12-27 11:20 | **Gitlab** | Associate Backend Engineer | `greenhouse_gitlab` | [Başvur](https://job-boards.greenhouse.io/gitlab/jobs/8955474002) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Gitlab+recruiter+OR+talent+acquisition) |
+| **10** | 2026-12-31 23:16 | **Touch Support** | Junior IT Support Specialist | `himalayas_api` | [Başvur](https://himalayas.app/companies/touch-support/jobs/junior-it-support-specialist-7096433945?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Touch+Support+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-31 11:02 | **Smartling** | Web Integrations Support Engineer | `jobicy_api` | [Başvur](https://jobicy.com/jobs/173774-web-integrations-support-engineer-2) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Smartling+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-31 10:16 | **Conduent** | Benefits Administration Services Associate IV | `himalayas_api` | [Başvur](https://himalayas.app/companies/conduent/jobs/benefits-administration-services-associate-iv?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Conduent+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-31 08:01 | **RWS Group** | AI Data Specialist - Maltese | `himalayas_api` | [Başvur](https://himalayas.app/companies/rws-group/jobs/ai-data-specialist-maltese?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=RWS+Group+recruiter+OR+talent+acquisition) |
@@ -53,4 +54,3 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **7** | 2026-12-29 22:16 | **TELUS** | Systems Analyst II - Health & Welfare Benefits Implementations | `himalayas_api` | [Başvur](https://himalayas.app/companies/telus/jobs/systems-analyst-ii-health-welfare-benefits-implementations?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=TELUS+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-29 19:31 | **Description Ciklum** | Support Engineer (Unique) | `himalayas_api` | [Başvur](https://himalayas.app/companies/description-ciklum/jobs/support-engineer-unique?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Description+Ciklum+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-29 15:32 | **Oscar** | Provider Data Operations Supervisor | `jobicy_api` | [Başvur](https://jobicy.com/jobs/171955-provider-data-operations-supervisor) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Oscar+recruiter+OR+talent+acquisition) |
-| **7** | 2026-12-29 06:32 | **Supabase** | Support Engineer (APAC - Weekends) | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172965-support-engineer-apac-weekends-2) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Supabase+recruiter+OR+talent+acquisition) |
