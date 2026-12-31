@@ -1,11 +1,12 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (31.12.2026 13:02)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (31.12.2026 13:16)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **86**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **89**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
 | **23** | 2026-12-29 17:31 | **Cologix, Inc.** | Data Center AI and Software Development Intern | `himalayas_api` | [Başvur](https://himalayas.app/companies/cologix-inc/jobs/data-center-ai-and-software-development-intern?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Cologix%2C+Inc.+recruiter+OR+talent+acquisition) |
 | **19** | 2026-12-28 10:04 | **Evio Pharmacy Solutions** | Associate AI Software Engineer | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172402-associate-ai-software-engineer) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Evio+Pharmacy+Solutions+recruiter+OR+talent+acquisition) |
+| **17** | 2026-12-31 13:16 | **U.S. Climate Alliance** | Intern, Federal and External Affairs, U.S. Climate Alliance | `himalayas_api` | [Başvur](https://himalayas.app/companies/u-s-climate-alliance/jobs/intern-federal-and-external-affairs-u-s-climate-alliance?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=U.S.+Climate+Alliance+recruiter+OR+talent+acquisition) |
 | **17** | 2026-12-30 23:31 | **Nutrient** | Internal Tools Engineer | `himalayas_api` | [Başvur](https://himalayas.app/companies/nutrient/jobs/internal-tools-engineer?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Nutrient+recruiter+OR+talent+acquisition) |
 | **17** | 2026-12-29 03:16 | **GE Vernova** | Field Engineer Intern | `himalayas_api` | [Başvur](https://himalayas.app/companies/ge-vernova/jobs/field-engineer-intern-3015673767?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=GE+Vernova+recruiter+OR+talent+acquisition) |
 | **16** | 2026-12-31 02:46 | **MKS2 Technologies** | Junior DataOps Engineer | `jobicy_api` | [Başvur](https://jobicy.com/jobs/173634-junior-dataops-engineer) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=MKS2+Technologies+recruiter+OR+talent+acquisition) |
@@ -53,4 +54,3 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **7** | 2026-12-29 03:16 | **Turner & Townsend** | Technical Program Management Support | `himalayas_api` | [Başvur](https://himalayas.app/companies/turner-townsend/jobs/technical-program-management-support-4363379151?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Turner+%26+Townsend+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-28 14:16 | **Kinsta** | Support Engineer - AMERS - FTC | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172446-support-engineer-amers-ftc) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Kinsta+recruiter+OR+talent+acquisition) |
 | **7** | 2026-12-28 08:16 | **Commvault** | Implementation Specialist, Professional Services | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172378-implementation-specialist-professional-services) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Commvault+recruiter+OR+talent+acquisition) |
-| **7** | 2026-12-25 12:04 | **Vultr** | Resident Network Engineer | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-resident-network-engineer-vultr-1139497) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Vultr+recruiter+OR+talent+acquisition) |
