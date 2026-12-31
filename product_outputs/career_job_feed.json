@@ -84,6 +84,20 @@
     "currency": null
   },
   {
+    "job_id": "1139587",
+    "title": "Insider Threat Investigator",
+    "company": "Robinhood",
+    "location": "US Only",
+    "remote": true,
+    "source": "remoteok_api",
+    "url": "https://remoteOK.com/remote-jobs/remote-insider-threat-investigator-robinhood-1139587",
+    "apply_url": "https://remoteOK.com/remote-jobs/remote-insider-threat-investigator-robinhood-1139587",
+    "description": "  Join us in building the future of finance.   Our mission is to democratize finance for all.  An estimated $124 trillion of assets  will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If youâre ready to be at the epicenter of this historic cultural and financial shift, keep reading.   We are building an elite team, applying frontier technologies to the worldâs biggest financial problems. Weâre looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isnât a place for complacency, itâs where ambitious people do the best work of their careers. Weâre a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards.Â    Â     About the Team    The Insider Threat team protects Robinhood and our customers from risks that originate inside the perimeter, whether malicious or negligent. Our team combines investigators, who run sensitive, cross-functional insider risk investigations and dig deep into logs and data to establish the facts, with engineers who build the detections, automations and AI agents that power them. We work across Security, People, Legal, Compliance and Enterprise Technology to detect, investigate and mitigate insider risk. We are building an AI-native insider risk program. Agents take on triage, enrichment and evidence gathering. Behavioral detections surface real risk. We hold ourselves to the highest standards of discretion, fairness and rigor.Â    Â     About the Role    As an Insider Threat Investigator (IC4) on the Insider Threat team, you will lead insider risk investigations from first alert to final report. In this high-impact role, you will combine deep log analysis with sound investigative judgment to establish the facts on sensitive cases, and use AI to move faster and go deeper while helping shape the detections and processes that strengthen our program. You wi",
+    "snippet": "",
+    "contact_email": null,
+    "currency": null
+  },
+  {
     "job_id": "1139586",
     "title": "Lead Salesforce Developer",
     "company": "Fundingo",
@@ -149,20 +163,6 @@
     "url": "https://remoteOK.com/remote-jobs/remote-staff-devops-eng-ad-hoc-1139577",
     "apply_url": "https://remoteOK.com/remote-jobs/remote-staff-devops-eng-ad-hoc-1139577",
     "description": " Ad Hoc is a technology company that empowers organizations to deliver scalable, impactful digital services. Using modern, agile methods, our team creates products that meet peopleâs needs and transform their experience of government.   Work on things that matter   Our collaborations have shaped some of the defining moments in public-sector service delivery. Weâve helped build products that connect Veterans to tailored services, help millions access affordable health care, and support important programs like Head Start. As we work with agencies to deliver critical services, weâre also changing how the government approaches technology.   Built for a remote life   Our culture, communications, and tools are built for remote work, enabling us to bring together top talent nationwide. At Ad Hoc, remote life empowers our teams to design work environments that fit their lives and that foster flexibility and collaboration to achieve positive outcomes for our customers.   Committed to high expectations and a welcoming culture   Ad Hoc values acceptance, accountability, and humility. We arenât heroes. We learn from our mistakes and improve the process for the next time. We build small, inclusive teams to collaborate closely with our partners to solve the right problems and deliver software that works.  Primary Responsibilities  As a Staff DevOps Engineer, you will serve as an emerging subject matter expert and highly trusted individual contributor, exercising significant autonomy and technical judgment while providing leadership across complex infrastructure and software engineering initiatives. With minimal oversight from leadership, you will be responsible for leading and monitoring technical activities to ensure alignment with established program scope, schedule, and delivery requirements. You may also provide technical expertise and support to adjacent programs within the Business Unit.  In this role, you will serve as a primary technical lead and representative of",
-    "snippet": "",
-    "contact_email": null,
-    "currency": null
-  },
-  {
-    "job_id": "1139576",
-    "title": "Senior Software Engineer - Distributed Systems Engineer, EDA Infrastructure",
-    "company": "NVIDIA",
-    "location": "US Only",
-    "remote": true,
-    "source": "remoteok_api",
-    "url": "https://remoteOK.com/remote-jobs/remote-senior-software-engineer-distributed-systems-engineer-eda-infrastructure-nvidia-1139576",
-    "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-software-engineer-distributed-systems-engineer-eda-infrastructure-nvidia-1139576",
-    "description": "  Sr Software Engineer - Distributed Systems Engineer, EDA Infrastructure    NVIDIA is hiring engineers to build and scale the infrastructure that supports our Electronic Design Automation (EDA) workloads. We are looking for engineers with strong programming skills, a deep understanding of distributed systems, experience operating large-scale production infrastructure, and excellent communication and planning abilities. You will help design reliable automation and platform services that manage large fleets of GPU-based and CPU-based compute systems used by engineering teams across NVIDIA.      The ideal candidate is comfortable working across software, operating systems, cluster schedulers, networking, storage, and physical hardware. You should enjoy solving complex operational problems, eliminating repetitive work through automation, and building systems that remain reliable as infrastructure grows. If you are creative, pragmatic, and motivated to improve how critical engineering workloads are delivered, we would like to hear from you.       What You Will Be Doing:       Design and build platforms that automate the provisioning, configuration, operation, and lifecycle management of large-scale GPU and CPU compute infrastructure.      Develop monitoring, health-management, and remediation systems that improve the reliability, availability, and utilization of EDA compute environments.      Automate hardware deployment, operating-system configuration, firmware and software updates, cluster enrollment, and recovery workflows.      Build reliable services and workflows that integrate with workload schedulers, infrastructure management systems, and observability platforms.      Use hardware diagnostics, operating-system signals, scheduler data, and network and storage telemetry to identify failures and return unhealthy systems to service.      Work with EDA, infrastructure, networking, storage, and hardware engineering teams to deliver scalable solutions for critical chi",
     "snippet": "",
     "contact_email": null,
     "currency": null
