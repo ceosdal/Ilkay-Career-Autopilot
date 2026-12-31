@@ -84,6 +84,20 @@
     "currency": null
   },
   {
+    "job_id": "1139594",
+    "title": "Senior COBOL Programmer, zOS Mainframe",
+    "company": "Unisys",
+    "location": "US Only",
+    "remote": true,
+    "source": "remoteok_api",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-cobol-programmer-zos-mainframe-unisys-1139594",
+    "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-cobol-programmer-zos-mainframe-unisys-1139594",
+    "description": "     What success looks like in this role:       Senior COBOL developer supporting legacy manufacturing applications (AMAPS and MSS, including MSS Aftermarket) on IBM z/OS. The role is the most experienced technical voice on the Unisys team: it absorbs knowledge from long-tenured subject matter experts, captures it in code-level documentation, and supports and maintains the applications.   Responsibilities   Lead knowledge transfer for assigned application areas: work with SMEs, and capture program, batch-chain, data-flow and interface knowledge into runbooks and system documentation.  Maintain AMAPS and MSS COBOL programs, including defect correction, root-cause analysis of abends and data issues, and small enhancements under change control.  Support and troubleshoot batch job streams (JCL and scheduler dependencies), and coordinate with mainframe, DB2 and security teams.  Design and build application changes in COBOL against DB2, IMS and VSAM/sequential files; work on online CICS and IMS transactions for MSS.  Read and explain undocumented or poorly documented legacy code, including MSS Aftermarket, and document how data moves through batch and online processes.  Answer questions from the SAP implementation team about how AMAPS and MSS data and logic work.  Help establish test inputs and expected outputs for critical programs, and follow the release process.  Mentor mid-level engineers on the team and review their code and documentation.  Keep tickets and time reporting current so the monthly governance review and invoicing reflect reality.        You will be successful in this role if you have:    10+ years of COBOL development and production support.  Hands-on experience with COBOL on IBM z/OS with DB2, IMS, VSAM and sequential files, CICS and JCL.  Experience owning support of a mission-critical batch and online application estate, including abend diagnosis and resolution.  Hands-on experience with batch scheduling.  Experience leading application transitions o",
+    "snippet": "",
+    "contact_email": null,
+    "currency": null
+  },
+  {
     "job_id": "1139593",
     "title": "Senior Account Executive - Inbound Sales",
     "company": "BrowserStack",
@@ -149,20 +163,6 @@
     "url": "https://remoteOK.com/remote-jobs/remote-insider-threat-investigator-robinhood-1139587",
     "apply_url": "https://remoteOK.com/remote-jobs/remote-insider-threat-investigator-robinhood-1139587",
     "description": "  Join us in building the future of finance.   Our mission is to democratize finance for all.  An estimated $124 trillion of assets  will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If youâre ready to be at the epicenter of this historic cultural and financial shift, keep reading.   We are building an elite team, applying frontier technologies to the worldâs biggest financial problems. Weâre looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isnât a place for complacency, itâs where ambitious people do the best work of their careers. Weâre a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards.Â    Â     About the Team    The Insider Threat team protects Robinhood and our customers from risks that originate inside the perimeter, whether malicious or negligent. Our team combines investigators, who run sensitive, cross-functional insider risk investigations and dig deep into logs and data to establish the facts, with engineers who build the detections, automations and AI agents that power them. We work across Security, People, Legal, Compliance and Enterprise Technology to detect, investigate and mitigate insider risk. We are building an AI-native insider risk program. Agents take on triage, enrichment and evidence gathering. Behavioral detections surface real risk. We hold ourselves to the highest standards of discretion, fairness and rigor.Â    Â     About the Role    As an Insider Threat Investigator (IC4) on the Insider Threat team, you will lead insider risk investigations from first alert to final report. In this high-impact role, you will combine deep log analysis with sound investigative judgment to establish the facts on sensitive cases, and use AI to move faster and go deeper while helping shape the detections and processes that strengthen our program. You wi",
-    "snippet": "",
-    "contact_email": null,
-    "currency": null
-  },
-  {
-    "job_id": "1139586",
-    "title": "Lead Salesforce Developer",
-    "company": "Fundingo",
-    "location": "Remote",
-    "remote": true,
-    "source": "remoteok_api",
-    "url": "https://remoteOK.com/remote-jobs/remote-lead-salesforce-developer-fundingo-1139586",
-    "apply_url": "https://remoteOK.com/remote-jobs/remote-lead-salesforce-developer-fundingo-1139586",
-    "description": "  ABOUT THE ROLE   Fundingo is a loan servicing platform built natively on Salesforce. Our customers are lenders and loan servicers who use Fundingo to run their day-to-day operations. Our delivery team works directly with those customers, building custom implementations, integrations, and data migrations that fit Fundingo to how each customer runs their business.  As a Lead Salesforce Developer, you'll set the technical direction for our delivery projects. You'll make the architecture decisions, own our Git-based development process and code standards, review the team's code, and direct the work of the Salesforce developers on each project. You'll also take part in internal strategy discussions and join sales conversations with prospective clients who need integration expertise.  This is a hands-on technical leadership role, with development in Apex and Lightning Web Components as the primary focus. Youâll also lead technical design, review code, and guide developers on assigned delivery projects. The balance will vary based on project complexity and team needs.  You'll direct the developers' work on your projects, but this isn't a people-management role: developers don't report to you, and you won't handle things like time-off requests. It is also not an admin or configuration role.     WHAT YOUâLL DO    Architecture and technical direction     Own the technical design for delivery projects, including automation, integration patterns, and how custom work extends Fundingo without fighting it. Document and communicate these designs so the team and the customer can understand them.    Choose the right tool for each requirement, whether that's Apex, Flow, Lightning Web Components, or configuration, and know when not to write code.    Weigh speed, scalability, and maintainability against each other, and communicate these considerations to the team.    Design integrations with outside systems like payment processors, accounting systems, and document providers that a",
     "snippet": "",
     "contact_email": null,
     "currency": null
