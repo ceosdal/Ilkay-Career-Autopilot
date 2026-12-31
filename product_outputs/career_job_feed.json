@@ -84,6 +84,20 @@
     "currency": null
   },
   {
+    "job_id": "1139608",
+    "title": "Senior Technical Recruiter (Remote Opportunity)",
+    "company": "VetsEZ",
+    "location": "US Only",
+    "remote": true,
+    "source": "remoteok_api",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-technical-recruiter-remote-opportunity-vetsez-1139608",
+    "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-technical-recruiter-remote-opportunity-vetsez-1139608",
+    "description": "  VetsEZ is currently looking for a    Senior Technical Recruiter    for a 100% remote position supporting a growing portfolio of federal government healthcare technology programs. You will recruit for a wide range of Information Technology positions supporting cloud, software engineering, artificial intelligence (AI), machine learning (ML), data engineering, DevSecOps, cybersecurity, interoperability, enterprise architecture, and healthcare technology initiatives in a fast-paced, fully remote environment.    The ideal candidate is self-motivated, organized, and enjoys working in a virtual team environment. You should be comfortable taking ownership of multiple technical requisitions from intake through offer acceptance, to identify and hire top technical talent.    The candidate must reside within the continental US.     Responsibilities      Manage the full recruitment lifecycle for technical positions, including sourcing, screening, interview coordination, offer negotiations, and onboarding support.    Source qualified technical candidates using LinkedIn Recruiter, job boards, Boolean search techniques, employee referrals, networking, and other recruiting channels.    Conduct phone and video pre-screen interviews to evaluate candidates' technical backgrounds, qualifications, communication skills, and overall fit.    Build and maintain pipelines of qualified technical candidates for current openings, proposal efforts, and future hiring needs.    Coordinate interviews, maintain proactive candidate communications, and deliver a positive candidate experience throughout the hiring process.    Manage a high volume of technical requisitions simultaneously while maintaining exceptional organization, accurate recruiting activity within the Applicant Tracking System (ATS), and consistent delivery against hiring goals.    Support proposal staffing efforts by identifying and engaging qualified technical candidates for current and anticipated opportunities.    Take on additio",
+    "snippet": "",
+    "contact_email": null,
+    "currency": null
+  },
+  {
     "job_id": "1139604",
     "title": "Practice Growth Specialist",
     "company": "Fullscript",
@@ -149,20 +163,6 @@
     "url": "https://remoteOK.com/remote-jobs/remote-ui-ux-designer-remote-opportunity-mind-computing-1139595",
     "apply_url": "https://remoteOK.com/remote-jobs/remote-ui-ux-designer-remote-opportunity-mind-computing-1139595",
     "description": "  Mind Computing is seeking a fulltime, 100% remote    UI/UX Designer    to support a project with the Department of Veterans Affairs (VA). The ideal candidate will apply Human-Centered Design (HCD) principles to develop and enhance user-centric applications that prioritize usability, accessibility, and high availability.    The candidate must reside within the continental US.     Responsibilities:      Collaborate with Business Analysts, developers, and stakeholders to translate requirements into intuitive design solutions.    Design wireframes, mockups, and prototypes using tools such as Figma to communicate design intent.    Translate complex workflows into user-friendly, accessible interfaces.    Contribute to and maintain design systems, UI patterns, and documentation.    Conduct user research, usability testing, and analysis to inform design decisions.    Formulate research-driven questions to support indirect user discovery when direct access is limited.    Synthesize research insights into actionable design improvements.    Design applications in alignment with Section 508 accessibility standards and best practices.    Serve as a resource for accessibility guidance across teams, including developers and testers.    Support accessibility testing, audits, and remediation efforts.    Translate accessibility requirements and findings into clear, actionable guidance.    Work within Agile teams, incorporating iterative feedback from stakeholders and developers.    Additional tasks as needed to support project success.      Qualifications:      Bachelorâs degree in Graphic Design, Interaction Design, HCI, or related field.    Minimum of 5 years of proven experience as a UI/UX Designer with a strong portfolio showcasing user-centered and accessible design work.    Strong understanding of Human-Centered Design (HCD) principles.    Demonstrated experience designing accessible interfaces and supporting Section 508 compliance.    Ability to collaborate cross-functiona",
-    "snippet": "",
-    "contact_email": null,
-    "currency": null
-  },
-  {
-    "job_id": "1139594",
-    "title": "Senior COBOL Programmer, zOS Mainframe",
-    "company": "Unisys",
-    "location": "US Only",
-    "remote": true,
-    "source": "remoteok_api",
-    "url": "https://remoteOK.com/remote-jobs/remote-senior-cobol-programmer-zos-mainframe-unisys-1139594",
-    "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-cobol-programmer-zos-mainframe-unisys-1139594",
-    "description": "     What success looks like in this role:       Senior COBOL developer supporting legacy manufacturing applications (AMAPS and MSS, including MSS Aftermarket) on IBM z/OS. The role is the most experienced technical voice on the Unisys team: it absorbs knowledge from long-tenured subject matter experts, captures it in code-level documentation, and supports and maintains the applications.   Responsibilities   Lead knowledge transfer for assigned application areas: work with SMEs, and capture program, batch-chain, data-flow and interface knowledge into runbooks and system documentation.  Maintain AMAPS and MSS COBOL programs, including defect correction, root-cause analysis of abends and data issues, and small enhancements under change control.  Support and troubleshoot batch job streams (JCL and scheduler dependencies), and coordinate with mainframe, DB2 and security teams.  Design and build application changes in COBOL against DB2, IMS and VSAM/sequential files; work on online CICS and IMS transactions for MSS.  Read and explain undocumented or poorly documented legacy code, including MSS Aftermarket, and document how data moves through batch and online processes.  Answer questions from the SAP implementation team about how AMAPS and MSS data and logic work.  Help establish test inputs and expected outputs for critical programs, and follow the release process.  Mentor mid-level engineers on the team and review their code and documentation.  Keep tickets and time reporting current so the monthly governance review and invoicing reflect reality.        You will be successful in this role if you have:    10+ years of COBOL development and production support.  Hands-on experience with COBOL on IBM z/OS with DB2, IMS, VSAM and sequential files, CICS and JCL.  Experience owning support of a mission-critical batch and online application estate, including abend diagnosis and resolution.  Hands-on experience with batch scheduling.  Experience leading application transitions o",
     "snippet": "",
     "contact_email": null,
     "currency": null
