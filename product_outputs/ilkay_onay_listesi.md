@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (01.01.2027 22:51)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (01.01.2027 23:02)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **114**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **115**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -51,6 +51,6 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **10** | 2026-12-27 11:20 | **Anthropic** | Anthropic Fellows Program, ML Systems & Reinforcement Learning | `greenhouse_anthropic` | [Başvur](https://job-boards.greenhouse.io/anthropic/jobs/5183051008) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Anthropic+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-25 12:05 | **Thomson Reuters** | Audit/Accounting AI Solutions Specialist | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-audit-accounting-ai-solutions-specialist-thomson-reuters-1139431) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Thomson+Reuters+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-25 12:04 | **Unisys** | Associate Systems Admin | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-associate-systems-admin-unisys-1139481) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Unisys+recruiter+OR+talent+acquisition) |
+| **7** | 2027-01-01 23:02 | **CareDx, Inc.** | Support Systems Engineer | `jobicy_api` | [Başvur](https://jobicy.com/jobs/174377-support-systems-engineer) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=CareDx%2C+Inc.+recruiter+OR+talent+acquisition) |
 | **7** | 2027-01-01 15:16 | **Centene Corporation** | Data Analyst III | `himalayas_api` | [Başvur](https://himalayas.app/companies/centene-corporation/jobs/data-analyst-iii?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Centene+Corporation+recruiter+OR+talent+acquisition) |
 | **7** | 2027-01-01 15:16 | **OneSource Virtual** | Tax Data Specialist | `himalayas_api` | [Başvur](https://himalayas.app/companies/onesource-virtual/jobs/tax-data-specialist?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=OneSource+Virtual+recruiter+OR+talent+acquisition) |
-| **7** | 2027-01-01 05:31 | **MKS2 Technologies** | Metadata/Data Governance Analyst | `jobicy_api` | [Başvur](https://jobicy.com/jobs/174088-metadata-data-governance-analyst) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=MKS2+Technologies+recruiter+OR+talent+acquisition) |
