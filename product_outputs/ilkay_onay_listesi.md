@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (01.01.2027 23:16)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (01.01.2027 23:31)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **115**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **116**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -18,6 +18,7 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **14** | 2026-12-29 17:31 | **Coalition** | Actuarial Analyst Intern | `himalayas_api` | [Başvur](https://himalayas.app/companies/coalition/jobs/actuarial-analyst-intern-3879985974?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Coalition+recruiter+OR+talent+acquisition) |
 | **14** | 2026-12-28 17:16 | **SPIRIT/21** | SAP Public Cloud Consultant (w/m/d) - intern | `himalayas_api` | [Başvur](https://himalayas.app/companies/spirit-21/jobs/sap-public-cloud-consultant-w-m-d-intern?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=SPIRIT%2F21+recruiter+OR+talent+acquisition) |
 | **14** | 2026-12-28 11:47 | **Mondelēz International** | Project Intern, MDS | `himalayas_api` | [Başvur](https://himalayas.app/companies/mondelez-international/jobs/project-intern-mds?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Mondel%C4%93z+International+recruiter+OR+talent+acquisition) |
+| **13** | 2027-01-01 23:31 | **Samsara** | Associate Sales Engineer, SE Desk- Mexico | `himalayas_api` | [Başvur](https://himalayas.app/companies/samsara/jobs/associate-sales-engineer-se-desk-mexico?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Samsara+recruiter+OR+talent+acquisition) |
 | **13** | 2026-12-29 15:17 | **DoiT International** | Associate Forward Deployed Engineer - Delivery | `himalayas_api` | [Başvur](https://himalayas.app/companies/doit-international/jobs/associate-forward-deployed-engineer-delivery?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=DoiT+International+recruiter+OR+talent+acquisition) |
 | **13** | 2026-12-29 03:31 | **Imprint** | Email Developer & QA Specialist | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172920-email-developer-qa-specialist) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Imprint+recruiter+OR+talent+acquisition) |
 | **13** | 2026-12-28 01:32 | **RealityJam** | Junior Game Developer | `himalayas_api` | [Başvur](https://himalayas.app/companies/realityjam/jobs/junior-game-developer?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=RealityJam+recruiter+OR+talent+acquisition) |
@@ -53,4 +54,3 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **10** | 2026-12-25 12:04 | **Unisys** | Associate Systems Admin | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-associate-systems-admin-unisys-1139481) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Unisys+recruiter+OR+talent+acquisition) |
 | **7** | 2027-01-01 23:02 | **CareDx, Inc.** | Support Systems Engineer | `jobicy_api` | [Başvur](https://jobicy.com/jobs/174377-support-systems-engineer) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=CareDx%2C+Inc.+recruiter+OR+talent+acquisition) |
 | **7** | 2027-01-01 15:16 | **Centene Corporation** | Data Analyst III | `himalayas_api` | [Başvur](https://himalayas.app/companies/centene-corporation/jobs/data-analyst-iii?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Centene+Corporation+recruiter+OR+talent+acquisition) |
-| **7** | 2027-01-01 15:16 | **OneSource Virtual** | Tax Data Specialist | `himalayas_api` | [Başvur](https://himalayas.app/companies/onesource-virtual/jobs/tax-data-specialist?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=OneSource+Virtual+recruiter+OR+talent+acquisition) |
