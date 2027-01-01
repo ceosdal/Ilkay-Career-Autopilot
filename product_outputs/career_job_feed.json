@@ -84,6 +84,20 @@
     "currency": null
   },
   {
+    "job_id": "1139611",
+    "title": "Enterprise Account Director, Department of Defense",
+    "company": "Yubico Inc.",
+    "location": "US Only",
+    "remote": true,
+    "source": "remoteok_api",
+    "url": "https://remoteOK.com/remote-jobs/remote-enterprise-account-director-department-of-defense-yubico-inc-1139611",
+    "apply_url": "https://remoteOK.com/remote-jobs/remote-enterprise-account-director-department-of-defense-yubico-inc-1139611",
+    "description": "   Meet Yubico    Yubico is a global leader in identity security and creator of the YubiKey, the original hardware-backed passkey. We are publicly traded on Nasdaq Stockholm; our global footprint includes headquarters in Stockholm, Sweden, Silicon Valley, California; and Singapore.    Why Join Our Mission?    At Yubico, we are guided by a shared belief that your work matters. We operate under a cultural philosophy of  Speed with Integrity , pushing the boundaries of technology to secure the AI frontierâprotecting both human and agentic AI interactionsâand leading the transition to post-quantum cryptography. In everything we do, we live by our core values:      Battle Friction:  We constantly look for new ways to simplify our products, our work, and the user experience.    Inspire Higher:  We think big, champion the open internet, and strive to do the right thing even when it is difficult.    One Team:  We are open, responsive, and collaborative, overcoming challenges and celebrating our successes together.     Aligned with our commitment to open standards, we foster a thriving builder ecosystem through the  Yubico Developer Program , offering free  open-source repositories , libraries, and SDKs to help developers rapidly integrate strong hardware authentication into any application. Through close collaborations with technical partners like Google, Microsoft, and Amazon, as well as newer frontiers like OpenAI, we continue to shape a safer digital world while donating security keys to protect vulnerable communities, journalists, and humanitarian groups worldwide through our   Secure it Forward   program.    At Yubico, we offer:     Freedom and Flexibility:  At Yubico, we want you to be your most productive selves whether you decide to work 100% from home or choose to work hybrid/onsite. The way we balance the fast-paced demands of a high-growth company and sustainability is making rest a priority.    Yubico Values:  We work to ensure that our employees have an ope",
+    "snippet": "",
+    "contact_email": null,
+    "currency": null
+  },
+  {
     "job_id": "1139610",
     "title": "Senior Advertising Account Executive",
     "company": "6sense",
@@ -149,20 +163,6 @@
     "url": "https://remoteOK.com/remote-jobs/remote-sr-principal-engineer-frontier-agentic-ai-remote-crowdstrike-1139602",
     "apply_url": "https://remoteOK.com/remote-jobs/remote-sr-principal-engineer-frontier-agentic-ai-remote-crowdstrike-1139602",
     "description": " As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasnât changed â weâre here to stop breaches, and weâve redefined modern security with the worldâs most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffic is growing daily. Our customers span all industries, and they count on CrowdStrike to keep their businesses running, their communities safe and their lives moving forward. We're proud to work for a mission-driven company leveraging AI to transform the way we work. CrowdStrikers drive their careers through flexibility and autonomy while also being expected to contribute to a culture of responsible AI adoption, experimentation, and innovation. We use an AI-first mindset as a force multiplier to proactively and continuously accelerate execution, build expertise, uncover insights, and solve complex problems. Weâre always looking to add talented CrowdStrikers to the team who have limitless passion, a relentless focus on innovation and a fanatical commitment to our customers, our community and each other. Ready to join a mission that matters? The future of cybersecurity starts with you.     About the Role:     CrowdStrike is seeking a Sr. Principal Engineer to research, define, and build the future of cybersecurity AI within our Cybersecurity Superintelligence Lab. This role brings together frontier AI research, deep cybersecurity expertise, and large-scale systems engineering. The mandate is broad: understand where AI is going, identify new approaches to cybersecurity, and build systems that fundamentally improve how defenders operate.      You will build against what is possible today while anticipating what advances in models and agentic systems could make possible over the next 12-24 months. That means thinking about the entire application and the systems behind it, from",
-    "snippet": "",
-    "contact_email": null,
-    "currency": null
-  },
-  {
-    "job_id": "1139601",
-    "title": "DevOps Engineer (US Remote)",
-    "company": "Motorola Solutions",
-    "location": "US Only",
-    "remote": true,
-    "source": "remoteok_api",
-    "url": "https://remoteOK.com/remote-jobs/remote-devops-engineer-us-remote-motorola-solutions-1139601",
-    "apply_url": "https://remoteOK.com/remote-jobs/remote-devops-engineer-us-remote-motorola-solutions-1139601",
-    "description": "  Company Overview   At Motorola Solutions, we believe that everything starts with our people. Weâre a global close-knit community, united by the relentless pursuit to help keep people safer everywhere. We build and connect technologies to help protect people, property and places. Our solutions foster the collaboration thatâs critical for safer communities, safer schools, safer hospitals, safer businesses, and ultimately, safer nations. Connect with a career that matters, and help us build a safer future.    Department Overview  The IT Product Enablement team serves as the engineering force multiplier for our global R&amp;D organization, empowering over 8,000 multidisciplinary software and hardware engineers to innovate rapidly and ship with confidence. We eliminate friction from the developer experience by modernizing toolchains, streamlining agile workflows, and engineering scalable platform solutions across a complex global ecosystem.  A core pillar of our mission is leading technical integration and pipeline optimization for strategic Mergers &amp; Acquisitions (M&amp;A). Rather than acting as traditional support or passive ticket-takers, we operate as trusted technical advisors and thought partners. We challenge assumptions, elevate our partners' ideas, and engineer creative solutions that directly accelerate business outcomes. If you are intellectually curious, thrive in dynamic environments, and want to turn complex engineering transitions into competitive advantages, this is where your work will have enterprise-wide impact.  Job Description  We are seeking an experienced  DevOps Engineer  to play a pivotal role in our Mergers &amp; Acquisitions (M&amp;A) technical integration strategy. In this role, you will focus on unifying engineering processes, optimizing CI/CD toolchains, and strengthening source code security across newly acquired and existing business units.   You will work across multi-cloud environments (AWS, Azure, GCP) and leading source code ",
     "snippet": "",
     "contact_email": null,
     "currency": null
