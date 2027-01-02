@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (02.01.2027 05:02)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (02.01.2027 05:16)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **118**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **120**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -53,4 +53,4 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **10** | 2026-12-27 11:20 | **Anthropic** | Anthropic Fellows Program, ML Systems & Reinforcement Learning | `greenhouse_anthropic` | [Başvur](https://job-boards.greenhouse.io/anthropic/jobs/5183051008) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Anthropic+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-25 12:05 | **Thomson Reuters** | Audit/Accounting AI Solutions Specialist | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-audit-accounting-ai-solutions-specialist-thomson-reuters-1139431) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Thomson+Reuters+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-25 12:04 | **Unisys** | Associate Systems Admin | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-associate-systems-admin-unisys-1139481) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Unisys+recruiter+OR+talent+acquisition) |
-| **7** | 2027-01-01 23:02 | **CareDx, Inc.** | Support Systems Engineer | `jobicy_api` | [Başvur](https://jobicy.com/jobs/174377-support-systems-engineer) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=CareDx%2C+Inc.+recruiter+OR+talent+acquisition) |
+| **7** | 2027-01-02 05:16 | **OCHIN** | SOLUTIONS ANALYST, CLEARINGHOUSE (3614) | `himalayas_api` | [Başvur](https://himalayas.app/companies/ochin/jobs/solutions-analyst-clearinghouse-3614?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=OCHIN+recruiter+OR+talent+acquisition) |
