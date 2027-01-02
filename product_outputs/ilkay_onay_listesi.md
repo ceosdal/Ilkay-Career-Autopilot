@@ -1,6 +1,6 @@
-# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (02.01.2027 07:16)
+# İlkay Yıldız — Junior / Yeni Mezun / Global Remote Liste (02.01.2027 07:22)
 
-Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **122**
+Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** seviyesindeki worldwide ilanlar · Şirket başına **1 ilan** · Toplam farklı şirket: **124**
 
 | Puan | Tarih | Şirket | Pozisyon | Kaynak | Başvuru | Recruiter |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -23,6 +23,7 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **13** | 2026-12-29 03:31 | **Imprint** | Email Developer & QA Specialist | `jobicy_api` | [Başvur](https://jobicy.com/jobs/172920-email-developer-qa-specialist) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Imprint+recruiter+OR+talent+acquisition) |
 | **13** | 2026-12-28 01:32 | **RealityJam** | Junior Game Developer | `himalayas_api` | [Başvur](https://himalayas.app/companies/realityjam/jobs/junior-game-developer?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=RealityJam+recruiter+OR+talent+acquisition) |
 | **12** | 2026-12-27 11:20 | **Gitlab** | Associate Backend Engineer | `greenhouse_gitlab` | [Başvur](https://job-boards.greenhouse.io/gitlab/jobs/8955474002) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Gitlab+recruiter+OR+talent+acquisition) |
+| **10** | 2027-01-02 07:22 | **Chomps** | Associate, AR | `himalayas_api` | [Başvur](https://himalayas.app/companies/chomps/jobs/associate-ar?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Chomps+recruiter+OR+talent+acquisition) |
 | **10** | 2027-01-02 01:31 | **Supplier.io** | Marketing Associate (Contract) | `himalayas_api` | [Başvur](https://himalayas.app/companies/supplier-io/jobs/marketing-associate-contract?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Supplier.io+recruiter+OR+talent+acquisition) |
 | **10** | 2027-01-01 17:31 | **Workday** | Provider Data Maintenance Specialist - Work From Home | `himalayas_api` | [Başvur](https://himalayas.app/companies/workday/jobs/provider-data-maintenance-specialist-work-from-home?utm_source=api) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Workday+recruiter+OR+talent+acquisition) |
 | **10** | 2027-01-01 15:31 | **Casa** | Recruiting Operations Associate | `jobicy_api` | [Başvur](https://jobicy.com/jobs/174228-recruiting-operations-associate) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Casa+recruiter+OR+talent+acquisition) |
@@ -53,4 +54,3 @@ Sadece **Junior / Yeni Mezun / Associate / Fellowship / Apprentice / Trainee** s
 | **10** | 2026-12-27 11:20 | **Anthropic** | Anthropic Fellows Program, ML Systems & Reinforcement Learning | `greenhouse_anthropic` | [Başvur](https://job-boards.greenhouse.io/anthropic/jobs/5183051008) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Anthropic+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-25 12:05 | **Thomson Reuters** | Audit/Accounting AI Solutions Specialist | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-audit-accounting-ai-solutions-specialist-thomson-reuters-1139431) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Thomson+Reuters+recruiter+OR+talent+acquisition) |
 | **10** | 2026-12-25 12:04 | **Unisys** | Associate Systems Admin | `remoteok_api` | [Başvur](https://remoteOK.com/remote-jobs/remote-associate-systems-admin-unisys-1139481) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Unisys+recruiter+OR+talent+acquisition) |
-| **7** | 2027-01-02 05:46 | **Instructure** | L1 Support Engineer - Spanish Bilingual | `jobicy_api` | [Başvur](https://jobicy.com/jobs/174486-l1-support-engineer-spanish-bilingual-2) | [LinkedIn Ara](https://www.linkedin.com/search/results/people/?keywords=Instructure+recruiter+OR+talent+acquisition) |
